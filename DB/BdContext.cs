@@ -1,0 +1,18 @@
+﻿using DB.Models;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
+
+namespace DB
+{
+    public class BdContext : IdentityDbContext<ApplicationUser>
+    {
+        public BdContext()
+        {
+
+        }
+
+        public BdContext(DbContextOptions<BdContext> options) : base(options) { }
+
+        public virtual DbSet<ApplicationUser> ApplicationUsers { get; set; }
+    }
+}
