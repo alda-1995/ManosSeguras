@@ -1,0 +1,73 @@
+/** @type {import('tailwindcss').Config} */
+const plugin = require('tailwindcss/plugin')
+
+module.exports = {
+    content: [
+        './Pages/**/*.cshtml',
+        './Views/**/*.cshtml'
+    ],
+    theme: {
+        extend: {
+            container: {
+                center: true,
+                padding: {
+                    DEFAULT: '1rem',
+                    sm: '2rem',
+                    lg: '2.5rem',
+                    xl: '3rem',
+                    '2xl': '5rem',
+                    '3xl': "8.4rem"
+                }
+            },
+            colors: {
+                red: '#f20000',
+                primary: '#1295b7',
+                accent: '#71c4ef',
+                neutral: "#4c4c4c",
+                primaryTransparent: "#f5f4f1",
+                bordercolor: "#edeae9"
+            }
+        },
+    },
+    plugins: [
+        plugin(function ({ addBase, theme }) {
+            addBase({
+                '.size-primary': {
+                    fontSize: "calc(32px + (36 - 32) * ((100vw - 300px) / (2300 - 300)))",
+                    fontWeight: 500,
+                    lineHeight: 1.2
+                },
+                '.size-secondary': {
+                    fontSize: "calc(24px + (28 - 24) * ((100vw - 300px) / (2300 - 300)))",
+                    fontWeight: 700,
+                    lineHeight: 1.2
+                },
+                '.size-medium': {
+                    fontSize: "calc(16px + (18 - 16) * ((100vw - 300px) / (2300 - 300)))",
+                    fontWeight: 500,
+                    lineHeight: 1.2
+                },
+                '.size-small': {
+                    fontSize: "calc(12px + (12 - 12) * ((100vw - 300px) / (2300 - 300)))",
+                    fontWeight: 500,
+                    lineHeight: 1.2
+                },
+                '.font-button': {
+                    fontSize: "calc(15px + (16 - 15) * ((100vw - 300px) / (2300 - 300)))",
+                    fontWeight: 500,
+                    lineHeight: 1.2
+                },
+                '.font-menu': {
+                    fontSize: "calc(14px + (15 - 14) * ((100vw - 300px) / (2300 - 300)))",
+                    fontWeight: 300,
+                    lineHeight: 1.2
+                },
+                '.parrafo': {
+                    fontSize: "calc(15px + (16 - 15) * ((100vw - 300px) / (2300 - 300)))",
+                    fontWeight: 400,
+                    lineHeight: 1.2
+                },
+            })
+        })
+    ],
+}
