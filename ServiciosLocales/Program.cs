@@ -1,4 +1,5 @@
 using DB;
+using DB.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 

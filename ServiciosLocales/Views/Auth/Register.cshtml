@@ -1,0 +1,39 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    Layout = "_Layout";
+}
+<div class="container-space-main">
+    <div class="container">
+        <div class="max-w-lg mx-auto">
+            <form>
+                <div class="flex flex-col">
+                    <h2 class="size-secondary mb-8">Registra tus datos</h2>
+                    <div class="flex flex-col mb-4">
+                        <label for="name" class="font-button font-bold block mb-2">Nombre Completo</label>
+                        <input class="input-primary" type="text" name="name" id="name" placeholder="escribe tu nombre completo" />
+                    </div>
+                    <div class="flex flex-col mb-4">
+                        <label for="email" class="font-button font-bold block mb-2">Correo electrónico</label>
+                        <input class="input-primary" type="email" name="email" id="email" placeholder="escribe tu correo" />
+                    </div>
+                    <div class="flex flex-col mb-4">
+                        <label for="password" class="font-button font-bold block mb-2">Contraseña</label>
+                        <input class="input-primary" type="password" name="password" id="password" placeholder="escribe tu contraseña" />
+                    </div>
+                    <div class="flex flex-col mb-4">
+                        <label for="confirmPassword" class="font-button font-bold block mb-2">Confirmar Contraseña</label>
+                        <input class="input-primary" type="password" name="confirmPassword" id="confirmPassword" placeholder="confirma tu contraseña" />
+                    </div>
+                    <div class="mt-8">
+                        <button type="submit" class="btn-primary">Registrar</button>
+                        <div class="mt-2">
+                            <p class="parrafo">¿Ya tienes una cuenta? <a href="@Url.Action("Login", "Auth")" class="link-underline">Ingresar</a></p>
+                        </div>
+                    </div>  
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

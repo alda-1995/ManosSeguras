@@ -1,0 +1,20 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    Layout = "_LayoutDrawer";
+}
+
+<div class="max-w-lg">
+    <h2 class="size-secondary text-neutral mb-4">Bienvenido <span class="text-primary">Aldair Reyes Sánchez</span></h2>
+    <p class="parrafo text-neutral mb-6 md:mb-8">La mejor comunidad para dar a conocer tus servicios</p>
+</div>
+<div class="max-w-md">
+    <div class="border border-bordercolor rounded-md flex flex-col p-4 md:p-8">
+        <h2 class="size-medium text-accent mb-4">Crear un perfil</h2>
+        <p class="parrafo text-neutral">Para continuar, completa la siguiente información.</p>
+        <div class="mt-4">
+            <a href="@Url.Action("CreateProfile", "Account")" class="btn-secondary">Comenzar</a>
+        </div>
+    </div>
+</div>

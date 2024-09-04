@@ -1,3 +1,160 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+html {
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+}
+
+body {
+    color: rgb(var(--foreground-rgb));
+}
+
+@layer utilities {
+    .text-balance {
+        text-wrap: balance;
+    }
+}
+
+.container-space-main {
+    @apply py-20 md:py-32;
+}
+
+.content-main-dashboard {
+    @apply lg:pl-[250px] py-20 w-full min-h-screen;
+}
+
+.input-primary, .textarea-primary {
+    @apply text-[1rem] border border-primary h-[50px] rounded-md py-2 px-3 disabled:bg-gray-100 disabled:cursor-not-allowed;
+}
+
+.textarea-primary {
+    @apply h-[80px] resize-none;
+}
+
+.btn-primary, .btn-cancel {
+    @apply text-white inline-flex justify-center items-center transition-all duration-300 hover:bg-accent text-center font-bold text-[1rem] h-[50px] bg-primary rounded-md py-2 px-8;
+}
+
+.btn-cancel {
+    @apply bg-white border border-red text-red;
+}
+
+.btn-secondary {
+    @apply text-neutral inline-flex justify-center items-center transition-all duration-300 hover:text-accent hover:border-accent text-center font-bold text-[0.8rem] border border-neutral rounded-md py-2 px-4;
+}
+
+.select-primary {
+    @apply relative appearance-none bg-transparent text-[1rem] border border-primary h-[50px] rounded-md py-2 px-3;
+}
+
+.link-primary, .link-underline {
+    @apply inline-flex items-center h-[50px] py-2 px-3 text-[1rem] text-neutral font-bold transition-all duration-300 hover:text-primary;
+}
+
+.link-secondary {
+    @apply inline-flex items-center text-[1rem] bg-primary rounded-md h-[50px] py-2 px-8 text-white font-bold transition-all duration-300 hover:bg-accent;
+}
+
+.link-underline {
+    @apply underline;
+}
+
+.text-error {
+    @apply text-red text-[12px] whitespace-nowrap mt-1 block;
+}
+
+.menu-hamburguer {
+    @apply bg-primary text-white h-[50px] w-[50px] rounded-full flex justify-center items-center;
+}
+
+.list-breadcrum {
+    @apply list-none mb-8 md:mb-12;
+}
+
+    .list-breadcrum li {
+        @apply inline-block;
+    }
+
+        .list-breadcrum li .breadcrum {
+            @apply inline-flex items-center text-[1.1rem] font-normal;
+        }
+
+            .list-breadcrum li .breadcrum.active {
+                @apply text-primary font-medium;
+            }
+
+.tabs-list {
+    @apply flex mb-6 md:mb-8;
+}
+
+    .tabs-list .tabs-items {
+        @apply text-neutral min-h-[80px] px-4 flex-1 text-[1.2] font-normal;
+    }
+
+        .tabs-list .tabs-items.active {
+            @apply border-b-primary border-b-[2px] text-black font-bold;
+        }
+
+.border-spacer {
+    @apply w-full my-6 md:my-8 border-b border-b-gray-300;
+}
+
+.link-section {
+    @apply text-primary pl-4 md:pl-5 py-4 hover:bg-primaryTransparent rounded-md font-bold relative pr-12;
+}
+
+    .link-section .icon-section {
+        @apply absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none;
+    }
+
+.links-category {
+    @apply hidden md:flex gap-4 md:gap-6;
+}
+
+    .links-category a {
+        @apply transition-all duration-300 text-[16px] font-medium inline-block px-4 py-3 rounded-md bg-primaryTransparent border-[2px] border-primaryTransparent hover:border-primary;
+    }
+
+        .links-category a.active {
+            @apply bg-primary text-white;
+        }
+
+/* cards */
+.card-beneficiet {
+    @apply px-4 py-6 md:py-12 md:px-8 rounded-md md:min-h-[300px];
+}
+
+    .card-beneficiet:nth-child(1) {
+        @apply bg-base100;
+    }
+
+    .card-beneficiet:nth-child(2) {
+        @apply bg-base200;
+    }
+
+    .card-beneficiet:nth-child(3) {
+        @apply bg-base300;
+    }
+
+.label-required{
+    @apply text-red;
+}
+
+.label-optional{
+    @apply text-bordercolor;
+}
+
+.radio-parent {
+    @apply inline-flex items-center cursor-pointer;
+}
+
+    .radio-parent input {
+        @apply sr-only;
+    }
+
+    .radio-parent .circle-button {
+        @apply relative w-11 h-8 bg-gray-200 rounded-full after:absolute after:top-[50%] after:-translate-y-[50%] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all;
+    }

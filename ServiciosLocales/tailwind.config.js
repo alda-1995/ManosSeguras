@@ -22,10 +22,13 @@ module.exports = {
             colors: {
                 red: '#f20000',
                 primary: '#1295b7',
-                accent: '#71c4ef',
+                accent: '#22577a',
                 neutral: "#4c4c4c",
                 primaryTransparent: "#f5f4f1",
-                bordercolor: "#edeae9"
+                bordercolor: "#edeae9",
+                base100: "#fbf7c2",
+                base200: "#d1d5c1",
+                base300: "#e0c7ab",
             }
         },
     },
@@ -43,7 +46,7 @@ module.exports = {
                     lineHeight: 1.2
                 },
                 '.size-medium': {
-                    fontSize: "calc(16px + (18 - 16) * ((100vw - 300px) / (2300 - 300)))",
+                    fontSize: "calc(18px + (22 - 18) * ((100vw - 300px) / (2300 - 300)))",
                     fontWeight: 500,
                     lineHeight: 1.2
                 },

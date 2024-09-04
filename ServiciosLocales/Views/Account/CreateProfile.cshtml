@@ -1,0 +1,40 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    Layout = "_LayoutDrawer";
+}
+
+<div class="flex flex-col max-w-xl">
+    <h2 class="size-secondary text-neutral mb-6 md:mb-8">Información personal</h2>
+    <form>
+        <div class="flex flex-col mb-4">
+            <label class="font-button font-bold block mb-2">Categoria <span class="label-required">(requerido)</span></label>
+            <select class="select-primary" id="category" name="category">
+                <option disabled selected>Elige la categoría</option>
+                <option value="Plomeria">Plomeria</option>
+            </select>
+        </div>
+        <div class="flex flex-col mb-4">
+            <label class="font-button font-bold block mb-2">Nombre completo <span class="label-required">(requerido)</span></label>
+            <input class="input-primary" id="fullname" name="fullname" placeholder="escribe tu nombre completo" />
+        </div>
+        <div class="flex flex-col mb-4">
+            <label class="font-button font-bold block mb-2">Numero télefono <span class="label-optional">(opcional)</span></label>
+            <input class="input-primary" id="fullname" name="fullname" placeholder="escribe tu nombre completo" />
+        </div>
+        <label class="radio-parent mb-4">
+            <input type="checkbox" name="visiblePhone" value="" class="peer">
+            <div class="circle-button peer-checked:bg-primary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full after:content-['']"></div>
+            <span class="ml-4 inline-block font-button font-bold text-neutral">Permitir que mi número de teléfono sea visible públicamente.</span>
+        </label>
+        <label class="radio-parent">
+            <input type="checkbox" name="sendAvaible" value="" class="peer">
+            <div class="circle-button peer-checked:bg-primary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full after:content-['']"></div>
+            <span class="ml-4 inline-block font-button font-bold text-neutral">Ofreces servicio a domicilio</span>
+        </label>
+        <div class="mt-8">
+            <button type="submit" class="btn-primary">Guardar</button>
+        </div>
+    </form>
+</div>
