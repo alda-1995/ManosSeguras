@@ -65,5 +65,18 @@ namespace Services.Servicio
                 return (false, ConstErrors.Error);
             }
         }
+
+        public async Task<ApplicationUser?> GetUserById(string idUser)
+        {
+            try
+            {
+                var user = await _userManager.FindByIdAsync(idUser);
+                return user;
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
     }
 }
