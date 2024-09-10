@@ -14,5 +14,6 @@ namespace DB
         public BdContext(DbContextOptions<BdContext> options) : base(options) { }
 
         public virtual DbSet<ApplicationUser> ApplicationUsers { get; set; }
+        public virtual DbSet<UserProfile> UserProfiles { get; set; }
     }
 }

@@ -17,6 +17,7 @@
 
 	<ItemGroup>
 		<ProjectReference Include="..\DB\DB.csproj" />
+		<ProjectReference Include="..\Services\Services.csproj" />
 	</ItemGroup>
 	<ItemGroup>
 		<UpToDateCheckBuilt Include="wwwroot/css/site.css" Set="Css" />

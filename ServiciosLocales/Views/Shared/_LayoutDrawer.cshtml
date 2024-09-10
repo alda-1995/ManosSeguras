@@ -11,6 +11,18 @@
     <link rel="stylesheet" href="~/css/styles.css" asp-append-version="true" />
 </head>
 <body>
+    @if (TempData["SuccessGlobal"] != null)
+    {
+        <div class="alert-control alert-success">
+            @TempData["SuccessGlobal"]
+        </div>
+    }
+    @if (TempData["ErrorGlobal"] != null)
+    {
+        <div class="alert-control alert-error">
+            @TempData["ErrorGlobal"]
+        </div>
+    }
     <partial name="~/Views/Shared/Components/_Sidebar.cshtml" />
     <div class="content-main-dashboard">
         <div class="container">
@@ -20,6 +32,7 @@
         </div>
     </div>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/js/gsap.min.js" asp-append-version="true"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>

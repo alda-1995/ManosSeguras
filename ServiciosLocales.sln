@@ -3,9 +3,11 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.9.34902.65
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ServiciosLocales", "ServiciosLocales\ServiciosLocales.csproj", "{AB735DB5-707B-4538-A607-07D8DD08AB0F}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ServiciosLocales", "ServiciosLocales\ServiciosLocales.csproj", "{AB735DB5-707B-4538-A607-07D8DD08AB0F}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DB", "DB\DB.csproj", "{A3AD8662-F460-4B76-A317-558AD01DA0C2}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DB", "DB\DB.csproj", "{A3AD8662-F460-4B76-A317-558AD01DA0C2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Services", "Services\Services.csproj", "{2CB98E93-BFEE-4E37-A697-DC8F7326B130}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -21,6 +23,10 @@ Global
 		{A3AD8662-F460-4B76-A317-558AD01DA0C2}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A3AD8662-F460-4B76-A317-558AD01DA0C2}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{A3AD8662-F460-4B76-A317-558AD01DA0C2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2CB98E93-BFEE-4E37-A697-DC8F7326B130}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2CB98E93-BFEE-4E37-A697-DC8F7326B130}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2CB98E93-BFEE-4E37-A697-DC8F7326B130}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2CB98E93-BFEE-4E37-A697-DC8F7326B130}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

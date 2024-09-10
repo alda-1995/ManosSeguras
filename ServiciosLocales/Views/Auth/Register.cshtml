@@ -1,32 +1,36 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model Services.ViewModels.RegisterAuthViewModel;
+
 @{
     Layout = "_Layout";
 }
 <div class="container-space-main">
     <div class="container">
         <div class="max-w-lg mx-auto">
-            <form>
+            <form asp-controller="Auth" asp-action="RegisterUser" method="post" id="registerForm">
                 <div class="flex flex-col">
-                    <h2 class="size-secondary mb-8">Registra tus datos</h2>
+                    <h2 class="size-secondary mb-6">Registra tus datos</h2>
+                    <div asp-validation-summary="ModelOnly" class="errors-list"></div>
                     <div class="flex flex-col mb-4">
                         <label for="name" class="font-button font-bold block mb-2">Nombre Completo</label>
-                        <input class="input-primary" type="text" name="name" id="name" placeholder="escribe tu nombre completo" />
+                        <input asp-for="UserName" class="input-primary" type="text" placeholder="escribe tu nombre completo" />
+                        <span asp-validation-for="UserName" class="label-required"></span>
                     </div>
                     <div class="flex flex-col mb-4">
                         <label for="email" class="font-button font-bold block mb-2">Correo electrónico</label>
-                        <input class="input-primary" type="email" name="email" id="email" placeholder="escribe tu correo" />
+                        <input asp-for="Email" class="input-primary" type="email" placeholder="escribe tu correo" />
+                        <span asp-validation-for="Email" class="label-required"></span>
                     </div>
                     <div class="flex flex-col mb-4">
                         <label for="password" class="font-button font-bold block mb-2">Contraseña</label>
-                        <input class="input-primary" type="password" name="password" id="password" placeholder="escribe tu contraseña" />
+                        <input asp-for="Password" class="input-primary" type="password" placeholder="escribe tu contraseña" />
+                        <span asp-validation-for="Password" class="label-required"></span>
                     </div>
                     <div class="flex flex-col mb-4">
                         <label for="confirmPassword" class="font-button font-bold block mb-2">Confirmar Contraseña</label>
-                        <input class="input-primary" type="password" name="confirmPassword" id="confirmPassword" placeholder="confirma tu contraseña" />
+                        <input asp-for="ConfirmPassword" class="input-primary" type="password" placeholder="confirma tu contraseña" />
+                        <span asp-validation-for="ConfirmPassword" class="label-required"></span>
                     </div>
-                    <div class="mt-8">
+                    <div class="mt-4">
                         <button type="submit" class="btn-primary">Registrar</button>
                         <div class="mt-2">
                             <p class="parrafo">¿Ya tienes una cuenta? <a href="@Url.Action("Login", "Auth")" class="link-underline">Ingresar</a></p>
@@ -37,3 +41,9 @@
         </div>
     </div>
 </div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

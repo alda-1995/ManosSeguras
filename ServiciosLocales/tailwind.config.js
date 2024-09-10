@@ -29,6 +29,9 @@ module.exports = {
                 base100: "#fbf7c2",
                 base200: "#d1d5c1",
                 base300: "#e0c7ab",
+                success: "#30CB83",
+                warning: "#F39C12",
+                error: "#E74C3C"
             }
         },
     },

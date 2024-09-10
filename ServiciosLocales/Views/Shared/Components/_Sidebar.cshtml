@@ -8,7 +8,7 @@
         </div>
         <ul class="flex flex-col space-y-6">
             <li>
-                <a href="@Url.Action("Index", "Dashboard")" class="inline-flex items-center font-menu group transition-all duration-300">
+                <a asp-action="Index" asp-controller="Dashboard" class="inline-flex items-center font-menu group transition-all duration-300">
                     <div class="mr-4 h-9 w-9 flex items-center justify-center rounded-md bg-primaryTransparent group-hover:bg-primary group-hover:text-white">
                         <svg class="w-6 h-6 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>home-outline</title><path d="M12 5.69L17 10.19V18H15V12H9V18H7V10.19L12 5.69M12 3L2 12H5V20H11V14H13V20H19V12H22" /></svg>
                     </div>
@@ -16,7 +16,7 @@
                 </a>
             </li>
             <li>
-                <a href="@Url.Action("Profile", "Account")" class="inline-flex items-center font-menu group transition-all duration-300">
+                <a asp-action="Profile" asp-controller="Account" class="inline-flex items-center font-menu group transition-all duration-300">
                     <div class="mr-4 h-9 w-9 flex items-center justify-center rounded-md bg-primaryTransparent group-hover:bg-primary group-hover:text-white">
                         <svg class="w-6 h-6 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>account-outline</title><path d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,6A2,2 0 0,0 10,8A2,2 0 0,0 12,10A2,2 0 0,0 14,8A2,2 0 0,0 12,6M12,13C14.67,13 20,14.33 20,17V20H4V17C4,14.33 9.33,13 12,13M12,14.9C9.03,14.9 5.9,16.36 5.9,17V18.1H18.1V17C18.1,16.36 14.97,14.9 12,14.9Z" /></svg>
                     </div>
@@ -25,12 +25,12 @@
             </li>
         </ul>
         <div class="mt-8">
-            <button type="button" class="inline-flex items-center font-menu">
+            <a asp-action="SignOutUser" asp-controller="Auth" class="inline-flex items-center font-menu">
                 <div class="mr-4">
                     <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>logout</title><path d="M17 7L15.59 8.41L18.17 11H8V13H18.17L15.59 15.58L17 17L22 12M4 5H12V3H4C2.9 3 2 3.9 2 5V19C2 20.1 2.9 21 4 21H12V19H4V5Z" /></svg>
                 </div>
                 <span class="inline-block">Salir</span>
-            </button>
+            </a>
         </div>
     </div>
     <div class="absolute right-0 top-1/2 -translate-y-1/2 h-[90%] border-r border-gray-300"></div>
