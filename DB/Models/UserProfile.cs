@@ -3,16 +3,16 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
+using System.Reflection.Metadata;
 using System.Text;
 using System.Threading.Tasks;
 
 namespace DB.Models
 {
-    [NotMapped]
     public class UserProfile
     {
         [Key]
-        public string UserId { get; set; }
+        public int Id { get; set; }
         [MaxLength(500)]
         public string Description { get; set; }
         [MaxLength(15)]
@@ -23,6 +23,12 @@ namespace DB.Models
         public bool ShowAddressPublicly { get; set; }
 
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+        [ForeignKey(nameof(User))]
+        public string UserId { get; set; }
+        [ForeignKey(nameof(Category))]
+        public int CategoryId { get; set; }
+
         public virtual ApplicationUser User { get; set; }
+        public Category Category { get; set; }
     }
 }

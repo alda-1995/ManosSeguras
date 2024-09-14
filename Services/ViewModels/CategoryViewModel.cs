@@ -1,0 +1,19 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Services.ViewModels
+{
+    public class CategoryViewModel
+    {
+        public int Id { get; set; }
+        [MaxLength(350)]
+        [Required(ErrorMessage = "El nombre es obligatorio.")]
+        public string Name { get; set; }
+
+        public bool IsActive { get; set; }
+    }
+}

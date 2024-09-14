@@ -12,5 +12,7 @@ namespace DB.Models
     {
         [MaxLength(300)]
         public string FullName { get; set; }
+
+        public virtual UserProfile Profile { get; set; }
     }
 }

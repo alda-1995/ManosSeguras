@@ -9,12 +9,15 @@
     <h2 class="size-secondary text-neutral mb-4">Bienvenido <span class="text-primary">@ViewBag.FullName</span></h2>
     <p class="parrafo text-neutral mb-6 md:mb-8">La mejor comunidad para dar a conocer tus servicios</p>
 </div>
-<div class="max-w-md">
-    <div class="border border-bordercolor rounded-md flex flex-col p-4 md:p-8">
-        <h2 class="size-medium text-accent mb-4">Crear un perfil</h2>
-        <p class="parrafo text-neutral">Para continuar, completa la siguiente información.</p>
-        <div class="mt-4">
-            <a href="@Url.Action("CreateProfile", "Account")" class="btn-secondary">Comenzar</a>
+@if (User.IsInRole("Member"))
+{
+    <div class="max-w-md">
+        <div class="border border-bordercolor rounded-md flex flex-col p-4 md:p-8">
+            <h2 class="size-medium text-accent mb-4">Crear un perfil</h2>
+            <p class="parrafo text-neutral">Para continuar, completa la siguiente información.</p>
+            <div class="mt-4">
+                <a href="@Url.Action("CreateProfile", "Account")" class="btn-secondary">Comenzar</a>
+            </div>
         </div>
     </div>
-</div>
+}

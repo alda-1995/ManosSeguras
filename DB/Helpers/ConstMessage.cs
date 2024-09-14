@@ -6,9 +6,11 @@ using System.Threading.Tasks;
 
 namespace DB.Helpers
 {
-    public class ConstErrors
+    public class ConstMessage
     {
         public const string Deleted = "Se elimino correctamente la información";
+        public const string Duplicated = "Ya existe la información";
+        public const string NotFound = "No se encontró";
         public const string Error = "Ha ocurrido un error inesperado, intente más tarde";
         public const string Saved = "Se guardo correctamente la información";
         public const string NoDeleted = "No se elimino la información";

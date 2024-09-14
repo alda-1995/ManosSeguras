@@ -33,7 +33,7 @@ namespace ServiciosLocales.Controllers
                 if (!result.result)
                 {
                     ModelState.AddModelError("", result.message);
-                    return View("Register", userAuth);
+                    return View("Login", userAuth);
                 }
                 TempData["SuccessGlobal"] = "Inicio de sesión exitoso.";
                 return RedirectToAction("Index", "Dashboard");

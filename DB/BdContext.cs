@@ -15,5 +15,7 @@ namespace DB
 
         public virtual DbSet<ApplicationUser> ApplicationUsers { get; set; }
         public virtual DbSet<UserProfile> UserProfiles { get; set; }
+
+        public virtual DbSet<Category> Category { get; set; }
     }
 }

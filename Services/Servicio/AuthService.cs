@@ -32,7 +32,7 @@ namespace Services.Servicio
             }
             catch (Exception)
             {
-                return (false, ConstErrors.Error);
+                return (false, ConstMessage.Error);
             }
         }
 
@@ -43,13 +43,13 @@ namespace Services.Servicio
                 var result = await _signInManager.PasswordSignInAsync(userAuthViewModel.Email, userAuthViewModel.Password, userAuthViewModel.RememberMe, lockoutOnFailure: false);
                 if (!result.Succeeded)
                 {
-                    return (false, "Credenciales incorrectas");
+                    return (false, "Usuario o contraseña incorrectos.");
                 }
                 return (true, "");
             }
             catch (Exception)
             {
-                return (false, ConstErrors.Error);
+                return (false, ConstMessage.Error);
             }
         }
 
@@ -62,7 +62,7 @@ namespace Services.Servicio
             }
             catch (Exception)
             {
-                return (false, ConstErrors.Error);
+                return (false, ConstMessage.Error);
             }
         }
 
