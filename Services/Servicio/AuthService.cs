@@ -28,6 +28,7 @@ namespace Services.Servicio
                 {
                     return (false, string.Join(", ", result.Errors.Select(e => e.Description)));
                 }
+                await _userManager.AddToRoleAsync(user, ConstRols.Member);
                 return (true, "");
             }
             catch (Exception)

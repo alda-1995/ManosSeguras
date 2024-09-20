@@ -11,6 +11,7 @@ namespace Services.Interface
     {
         Task<List<CategoryViewModel>> GetAllCategories();
         Task<(bool result, string message)> AddCategory(CategoryViewModel categoryView);
+        Task<CategoryViewModel?> DetailCategory(int ?id);
         Task<(bool result, string message)> UpdateCategory(CategoryViewModel categoryView);
         Task<(bool result, string message)> DeleteCategory(int id);
     }

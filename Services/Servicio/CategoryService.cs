@@ -15,16 +15,18 @@ namespace Services.Servicio
     public class CategoryService : ICategory
     {
         private readonly BdContext _bdContext;
-        public CategoryService(BdContext bdContext) {
+        public CategoryService(BdContext bdContext)
+        {
             _bdContext = bdContext;
         }
         public async Task<(bool result, string message)> AddCategory(CategoryViewModel categoryView)
         {
             try
             {
-                var exist = _bdContext.Category.Where(c => c.Name.ToLower() == categoryView.Name.ToLower()).FirstOrDefaultAsync();
+                var exist = await _bdContext.Category.Where(c => c.Name.ToLower() == categoryView.Name.ToLower()).FirstOrDefaultAsync();
 
-                if (exist != null) {
+                if (exist != null)
+                {
                     return (false, ConstMessage.Duplicated);
                 }
 
@@ -38,7 +40,7 @@ namespace Services.Servicio
 
                 return (true, ConstMessage.Saved);
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 return (false, ConstMessage.NoSaved);
             }
@@ -49,16 +51,36 @@ namespace Services.Servicio
             try
             {
                 var categoryDelete = await _bdContext.Category.Where(c => c.Id == id).FirstOrDefaultAsync();
-                if (categoryDelete == null) { 
-                    return(false, ConstMessage.NotFound);
+                if (categoryDelete == null)
+                {
+                    return (false, ConstMessage.NotFound);
                 }
                 _bdContext.Category.Remove(categoryDelete);
                 await _bdContext.SaveChangesAsync();
 
                 return (true, ConstMessage.Saved);
-            }catch(Exception ex)
+            }
+            catch (Exception ex)
             {
                 return (false, ConstMessage.NoSaved);
+            }
+        }
+
+        public async Task<CategoryViewModel?> DetailCategory(int ?id)
+        {
+            try
+            {
+                return await _bdContext.Category.Where(c => c.Id == id)
+                .Select(c => new CategoryViewModel
+                {
+                    Id = c.Id,
+                    Name = c.Name,
+                    IsActive = c.IsActive
+                }).FirstOrDefaultAsync();
+            }
+            catch (Exception ex)
+            {
+                return null;
             }
         }
 
@@ -69,7 +91,7 @@ namespace Services.Servicio
                 return await _bdContext.Category.Select(c => new CategoryViewModel
                 {
                     Id = c.Id,
-                    Name= c.Name,
+                    Name = c.Name,
                     IsActive = c.IsActive
                 }).ToListAsync();
             }
@@ -89,17 +111,10 @@ namespace Services.Servicio
                     return (false, ConstMessage.NotFound);
                 }
 
-                var existDuplicated = _bdContext.Category.Where(c => c.Name.ToLower() == categoryView.Name.ToLower()).FirstOrDefaultAsync();
-
-                if (existDuplicated != null)
-                {
-                    return (false, ConstMessage.NotFound);
-                }
-
                 categoryUpdate.Name = categoryView.Name;
                 categoryUpdate.IsActive = categoryView.IsActive;
 
-                await _bdContext.Category.AddAsync(categoryUpdate);
+                _bdContext.Category.Update(categoryUpdate);
                 await _bdContext.SaveChangesAsync();
 
                 return (true, ConstMessage.Updated);

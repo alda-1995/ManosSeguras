@@ -21,18 +21,12 @@ function hideAlert() {
     tlHide.set(".alert-control", { display: "none" });
 }
 
-//$("#registerForm").validate({
-//    rules: {
-//        Password: {
-//            required: true,
-//            minlength: 6,
-//            pwcheck: true
-//        }
-//    },
-//    messages: {
-//        Password: {
-//            required: "La contraseña es requeridad.",
-//            minlength: "La contraseña debe tener al menos 6 caracteres."
-//        }
-//    }
-//});
+if (document.getElementById("descriptionWysing")) {
+    const quillDescriptionWysing = new Quill('#descriptionWysing', {
+        theme: 'snow',
+        placeholder: 'Como te describes en tu servicio, detalles de tu servicio',
+    });
+    quillDescriptionWysing.on('text-change', function (delta, oldDelta, source) {
+        document.getElementById("Description").value = quillDescriptionWysing.root.innerHTML;
+    });
+}

@@ -13,12 +13,12 @@ namespace DB.Models
     {
         [Key]
         public int Id { get; set; }
-        [MaxLength(500)]
+        [MaxLength(4000)]
         public string Description { get; set; }
         [MaxLength(15)]
-        public string PhoneNumber { get; set; }
+        public string? PhoneNumber { get; set; }
         [MaxLength (255)]
-        public string Address { get; set; }
+        public string? Address { get; set; }
         public bool ShowPhoneNumberPublicly { get; set; }
         public bool ShowAddressPublicly { get; set; }
 
@@ -27,7 +27,6 @@ namespace DB.Models
         public string UserId { get; set; }
         [ForeignKey(nameof(Category))]
         public int CategoryId { get; set; }
-
         public virtual ApplicationUser User { get; set; }
         public Category Category { get; set; }
     }

@@ -1,0 +1,25 @@
+﻿@model Services.ViewModels.CategoryViewModel;
+
+@{
+    Layout = "_LayoutDrawer";
+}
+
+<div class="flex flex-col max-w-xl">
+    <h2 class="text-center size-primary text-neutral mb-6 md:mb-8">Nueva categoría</h2>
+    <form asp-action="AddCategory" asp-controller="Category" novalidate>
+        <div asp-validation-summary="ModelOnly" class="errors-list"></div>
+        <div class="flex flex-col mb-4">
+            <label for="name" class="font-button font-bold block mb-2">Nombre</label>
+            <input asp-for="Name" class="input-primary" type="text" placeholder="escribe el nombre" />
+            <span asp-validation-for="Name" class="label-required"></span>
+        </div>
+        <label class="radio-parent mb-4">
+            <input asp-for="IsActive" type="checkbox" class="peer">
+            <div class="circle-button peer-checked:bg-primary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full after:content-['']"></div>
+            <span class="ml-4 inline-block font-button font-bold text-neutral">Activo</span>
+        </label>
+        <div class="mt-4">
+            <button type="submit" class="btn-primary">Guardar</button>
+        </div>
+    </form>
+</div>

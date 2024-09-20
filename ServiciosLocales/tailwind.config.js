@@ -31,7 +31,7 @@ module.exports = {
                 base300: "#e0c7ab",
                 success: "#30CB83",
                 warning: "#F39C12",
-                error: "#E74C3C"
+                danger: "#E74C3C"
             }
         },
     },

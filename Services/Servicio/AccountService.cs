@@ -1,0 +1,66 @@
+﻿using DB;
+using DB.Helpers;
+using DB.Models;
+using Microsoft.EntityFrameworkCore;
+using Services.Interface;
+using Services.ViewModels;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Services.Servicio
+{
+
+    public class AccountService : IAccount
+    {
+        private readonly BdContext _bdContext;
+        public AccountService(BdContext bdContext)
+        {
+            _bdContext = bdContext;
+        }
+
+        public async Task<(bool result, string message)> AddProfileMember(ProfileViewModel profileView, string idUser)
+        {
+            try
+            {
+                var profileNew = new UserProfile()
+                {
+                    Address = profileView.Address,
+                    Description = profileView.Description,
+                    CategoryId = profileView.CategoryId,
+                    PhoneNumber = profileView.PhoneNumber,
+                    ShowAddressPublicly = profileView.ShowAddressPublicly,
+                    ShowPhoneNumberPublicly = profileView.ShowPhoneNumberPublicly,
+                    UserId = idUser
+                };
+                await _bdContext.UserProfiles.AddAsync(profileNew);
+                await _bdContext.SaveChangesAsync();
+
+                return (true, ConstMessage.Saved);
+            }
+            catch (Exception ex)
+            {
+                return (false, ConstMessage.NoSaved);
+            }
+        }
+
+        public async Task<DetailsProfileUserViewModel?> GetProfileByUserId(string userId)
+        {
+            try
+            {
+                var getProfileAccount = await _bdContext.UserProfiles.Where(p => p.UserId == userId)
+                    .Select(p => new DetailsProfileUserViewModel
+                    {
+                        Id = p.Id,
+                        Description = p.Description
+                    }).FirstOrDefaultAsync();
+                return getProfileAccount;
+            }
+            catch (Exception ex) {
+                return null;
+            }
+        }
+    }
+}

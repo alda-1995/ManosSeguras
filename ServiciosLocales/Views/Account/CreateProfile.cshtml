@@ -1,40 +1,53 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model Services.ViewModels.ProfileViewModel;
 @{
     Layout = "_LayoutDrawer";
 }
-
+@section Styles {
+    <link rel="stylesheet" href="~/css/quillsnow.css" />
+}
 <div class="flex flex-col max-w-xl">
     <h2 class="size-secondary text-neutral mb-6 md:mb-8">Información personal</h2>
-    <form>
+    <form asp-action="SaveProfile" asp-controller="Account" novalidate>
+        <div asp-validation-summary="ModelOnly" class="errors-list"></div>
         <div class="flex flex-col mb-4">
             <label class="font-button font-bold block mb-2">Categoria <span class="label-required">(requerido)</span></label>
-            <select class="select-primary" id="category" name="category">
+            <select class="select-primary" asp-for="CategoryId" asp-items="ViewBag.Categories">
                 <option disabled selected>Elige la categoría</option>
-                <option value="Plomeria">Plomeria</option>
             </select>
+            <span asp-validation-for="CategoryId" class="label-required"></span>
         </div>
         <div class="flex flex-col mb-4">
-            <label class="font-button font-bold block mb-2">Nombre completo <span class="label-required">(requerido)</span></label>
-            <input class="input-primary" id="fullname" name="fullname" placeholder="escribe tu nombre completo" />
+            <label class="font-button font-bold block mb-2">Descripción <span class="label-required">(requerido)</span></label>
+            <div id="descriptionWysing">
+            </div>
+            <textarea class="textarea-primary hidden" asp-for="Description"></textarea>
+            <span asp-validation-for="Description" class="label-required"></span>
         </div>
         <div class="flex flex-col mb-4">
-            <label class="font-button font-bold block mb-2">Numero télefono <span class="label-optional">(opcional)</span></label>
-            <input class="input-primary" id="fullname" name="fullname" placeholder="escribe tu nombre completo" />
+            <label class="font-button font-bold block mb-2">Dirección <span class="label-optional">(opcional)</span></label>
+            <input asp-for="Address" type="text" class="input-primary" placeholder="escribe tu nombre completo" />
+            <span asp-validation-for="Address" class="label-required"></span>
         </div>
         <label class="radio-parent mb-4">
-            <input type="checkbox" name="visiblePhone" value="" class="peer">
+            <input type="checkbox" asp-for="ShowAddressPublicly" class="peer">
+            <div class="circle-button peer-checked:bg-primary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full after:content-['']"></div>
+            <span class="ml-4 inline-block font-button font-bold text-neutral">Permitir que mi dirección sea visible públicamente.</span>
+        </label>
+        <div class="flex flex-col mb-4">
+            <label class="font-button font-bold block mb-2">Numero télefono <span class="label-optional">(opcional)</span></label>
+            <input asp-for="PhoneNumber" type="text" class="input-primary" placeholder="escribe tu nombre completo" />
+            <span asp-validation-for="PhoneNumber" class="label-required"></span>
+        </div>
+        <label class="radio-parent mb-4">
+            <input type="checkbox" asp-for="ShowPhoneNumberPublicly" class="peer">
             <div class="circle-button peer-checked:bg-primary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full after:content-['']"></div>
             <span class="ml-4 inline-block font-button font-bold text-neutral">Permitir que mi número de teléfono sea visible públicamente.</span>
-        </label>
-        <label class="radio-parent">
-            <input type="checkbox" name="sendAvaible" value="" class="peer">
-            <div class="circle-button peer-checked:bg-primary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full after:content-['']"></div>
-            <span class="ml-4 inline-block font-button font-bold text-neutral">Ofreces servicio a domicilio</span>
         </label>
         <div class="mt-8">
             <button type="submit" class="btn-primary">Guardar</button>
         </div>
     </form>
 </div>
+@section BeforeScripts {
+    <script src="~/js/quill.js"></script>
+}

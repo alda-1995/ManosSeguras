@@ -13,6 +13,7 @@ builder.Services.AddDbContext<BdContext>(options => options.UseSqlServer(builder
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options => options.SignIn.RequireConfirmedAccount = false).AddEntityFrameworkStores<BdContext>();
 builder.Services.AddScoped<IAuth, AuthService>();
 builder.Services.AddScoped<ICategory, CategoryService>();
+builder.Services.AddScoped<IAccount, AccountService>();
 
 builder.Services.Configure<IdentityOptions>(options =>
 {
