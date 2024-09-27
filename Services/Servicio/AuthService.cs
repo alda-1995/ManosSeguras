@@ -1,9 +1,11 @@
 ﻿
 using DB.Helpers;
 using DB.Models;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Services.Interface;
 using Services.ViewModels;
+using System;
 
 namespace Services.Servicio
 {
@@ -85,6 +87,46 @@ namespace Services.Servicio
             catch (Exception)
             {
                 return null;
+            }
+        }
+
+        public async Task<(bool result, string message, string token)> GenerateResetPasswordToken(string email)
+        {
+            try
+            {
+                var user = await _userManager.FindByEmailAsync(email);
+                if(user == null)
+                {
+                    return (false, "No se encontro el usuario.", "");
+                }
+                var token = await _userManager.GeneratePasswordResetTokenAsync(user);
+                return (true, "", token);
+            }
+            catch (Exception)
+            {
+                return (false, ConstMessage.Error, "");
+            }
+        }
+
+        public async Task<(bool result, string message)> ResetPassword(ResetPasswordViewModel resetPassword)
+        {
+            try
+            {
+                var user = await _userManager.FindByEmailAsync(resetPassword.Email);
+                if (user == null)
+                {
+                    return (false, "No se encontro el usuario.");
+                }
+                var result = await _userManager.ResetPasswordAsync(user, resetPassword.Token, resetPassword.Password);
+                if (!result.Succeeded)
+                {
+                    return (false, string.Join(", ", result.Errors.Select(e => e.Description)));
+                }
+                return (true, "");
+            }
+            catch (Exception)
+            {
+                return (false, ConstMessage.Error);
             }
         }
     }

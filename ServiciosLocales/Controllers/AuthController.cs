@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Newtonsoft.Json.Linq;
 using Services.Interface;
 using Services.ViewModels;
 
@@ -7,10 +8,12 @@ namespace ServiciosLocales.Controllers
     public class AuthController : Controller
     {
         private readonly IAuth auth;
+        private readonly IEmailSender emailSender;
 
-        public AuthController(IAuth auth)
+        public AuthController(IAuth auth, IEmailSender emailSender)
         {
             this.auth = auth;
+            this.emailSender = emailSender;
         }
 
         public IActionResult Login()
@@ -69,6 +72,66 @@ namespace ServiciosLocales.Controllers
                 TempData["ErrorGlobal"] = "Error al cerrar sesión. Inténtalo de nuevo.";
             }
             return RedirectToAction("Index", "Home");
+        }
+
+        [HttpGet]
+        public IActionResult ForgotPassword()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> ForgotPassword(ForgotPasswordViewModel forgotPassword)
+        {
+            if (ModelState.IsValid)
+            {
+                var tokenResponse = await auth.GenerateResetPasswordToken(forgotPassword.Email);
+                if (!tokenResponse.result)
+                {
+                    ModelState.AddModelError("", tokenResponse.message);
+                    return View("ForgotPassword", forgotPassword);
+                }
+                var callbackUrl = Url.Action("ResetPassword", "Auth", new { tokenResponse.token, email = forgotPassword.Email }, protocol: HttpContext.Request.Scheme);
+                var textMessage = $"Por favor restablezca su contraseña haciendo <a href='{callbackUrl}'>clic aquí</a>.";
+                var responseEmailSend = await emailSender.SendEmailAsync(forgotPassword.Email, "Restablecer contraseña | Manos seguras", textMessage);
+                if (!responseEmailSend.result)
+                {
+                    ModelState.AddModelError("", responseEmailSend.message);
+                    return View("ForgotPassword", forgotPassword);
+                }
+                TempData["SuccessMessage"] = "Se envio el correo para restablecer la contraseña.";
+                return RedirectToAction("Login", "Auth");
+            }
+            ModelState.AddModelError("", "Lo campos son inválidos.");
+            return View("ForgotPassword", forgotPassword);
+        }
+
+        [HttpGet]
+        public IActionResult ResetPassword(string token = null)
+        {
+            if (token == null)
+            {
+                return BadRequest("Un token es necesario para restablecer la contraseña.");
+            }
+            var model = new ResetPasswordViewModel { Token = token };
+            return View(model);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> ResetPassword(ResetPasswordViewModel resetPassword)
+        {
+            if (ModelState.IsValid)
+            {
+                var response = await auth.ResetPassword(resetPassword);
+                if (!response.result)
+                {
+                    ModelState.AddModelError("", response.message);
+                    return View("ResetPassword", resetPassword);
+                }
+                TempData["SuccessMessage"] = "Se restablecio correctamente la contraseña.";
+                return RedirectToAction("Login", "Auth");
+            }
+            return View("ResetPassword", resetPassword);
         }
     }
 }

@@ -20,5 +20,6 @@ namespace DB.Helpers
         public const string PasswordWrong = "La contraseña actual no es correcta";
         public const string PasswordUpdated = "Se actualizo correctamente la información";
         public const string Updated = "Se actualizo correctamente la información";
+        public const string NotSendEmail = "Ha ocurrido un error al enviar el mensaje";
     }
 }

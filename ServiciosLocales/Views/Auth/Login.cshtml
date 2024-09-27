@@ -26,7 +26,10 @@
                         <input asp-for="Password" class="input-primary" type="password" placeholder="escribe tu contraseña" />
                         <span asp-validation-for="Password" class="label-required"></span>
                     </div>
-                    <div class="mt-4">
+                    <div class="flex items-center justify-end">
+                        <a asp-action="ForgotPassword" asp-controller="Auth" class="link-primary">¿Olvide mi contraseña?</a>
+                    </div>
+                    <div class="mt-2">
                         <button type="submit" class="btn-primary">Entrar</button>
                         <div class="mt-2">
                             <p class="parrafo">¿No tienes una cuenta? <a href="@Url.Action("Register", "Auth")" class="link-underline">Registrarse</a></p>
