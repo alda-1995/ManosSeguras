@@ -67,12 +67,20 @@ namespace Services.Servicio
             }
         }
 
-        public async Task<ApplicationUser?> GetUserById(string idUser)
+        public async Task<UserProfileViewModel?> GetUserById(string idUser)
         {
             try
             {
                 var user = await _userManager.FindByIdAsync(idUser);
-                return user;
+                if(user == null)
+                {
+                    return null;
+                }
+                return new UserProfileViewModel()
+                {
+                    Id = user.Id,
+                    FullName = user.FullName
+                };
             }
             catch (Exception)
             {

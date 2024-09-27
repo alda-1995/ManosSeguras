@@ -54,12 +54,33 @@ namespace Services.Servicio
                     .Select(p => new DetailsProfileUserViewModel
                     {
                         Id = p.Id,
-                        Description = p.Description
+                        Description = p.Description,
+                        ImageUrl = p.ProfileImageUrl
                     }).FirstOrDefaultAsync();
                 return getProfileAccount;
             }
             catch (Exception ex) {
                 return null;
+            }
+        }
+
+        public async Task<(bool result, string message)> UpdateImage(byte[]? imgByte, string idUser)
+        {
+            try
+            {
+                var profileFind = await _bdContext.UserProfiles.Where(u => u.UserId == idUser).FirstOrDefaultAsync();
+                if (profileFind == null) {
+                    return (false, ConstMessage.NotFound);
+                }
+                profileFind.ProfileImageUrl = imgByte;
+                _bdContext.UserProfiles.Update(profileFind);
+                await _bdContext.SaveChangesAsync();
+
+                return (true, ConstMessage.Saved);
+            }
+            catch (Exception ex)
+            {
+                return (false, ConstMessage.NoSaved);
             }
         }
     }

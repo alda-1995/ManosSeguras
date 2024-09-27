@@ -10,7 +10,7 @@
 @if (User.IsInRole("Member"))
 {
     <div class="max-w-md">
-        @* @if (Model.DetailsProfileUser == null)
+        @if (Model.DetailsProfileUser == null)
         {
             <div class="border border-bordercolor rounded-md flex flex-col p-4 md:p-8">
                 <h2 class="size-medium text-accent mb-4">Crear un perfil</h2>
@@ -19,13 +19,6 @@
                     <a asp-action="CreateProfile" asp-controller="Account" class="btn-secondary">Comenzar</a>
                 </div>
             </div>
-        } *@
-        <div class="border border-bordercolor rounded-md flex flex-col p-4 md:p-8">
-            <h2 class="size-medium text-accent mb-4">Crear un perfil</h2>
-            <p class="parrafo text-neutral">Para continuar, completa la siguiente información.</p>
-            <div class="mt-4">
-                <a asp-action="CreateProfile" asp-controller="Account" class="btn-secondary">Comenzar</a>
-            </div>
-        </div>
+        }
     </div>
 }

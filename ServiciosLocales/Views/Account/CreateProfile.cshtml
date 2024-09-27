@@ -30,7 +30,7 @@
         </div>
         <label class="radio-parent mb-4">
             <input type="checkbox" asp-for="ShowAddressPublicly" class="peer">
-            <div class="circle-button peer-checked:bg-primary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full after:content-['']"></div>
+            <span class="block circle-button peer-checked:bg-primary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full after:content-['']"></span>
             <span class="ml-4 inline-block font-button font-bold text-neutral">Permitir que mi dirección sea visible públicamente.</span>
         </label>
         <div class="flex flex-col mb-4">
@@ -39,8 +39,8 @@
             <span asp-validation-for="PhoneNumber" class="label-required"></span>
         </div>
         <label class="radio-parent mb-4">
-            <input type="checkbox" asp-for="ShowPhoneNumberPublicly" class="peer">
-            <div class="circle-button peer-checked:bg-primary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full after:content-['']"></div>
+            <input type="checkbox" asp-for="ShowPhoneNumberPublicly" class="peer" />
+            <span class="block circle-button peer-checked:bg-primary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full after:content-['']"></span>
             <span class="ml-4 inline-block font-button font-bold text-neutral">Permitir que mi número de teléfono sea visible públicamente.</span>
         </label>
         <div class="mt-8">

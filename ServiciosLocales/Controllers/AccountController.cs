@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using DB.Helpers;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Services.Interface;
@@ -44,10 +45,33 @@ namespace ServiciosLocales.Controllers
                     return View("CreateProfile", profileView);
                 }
                 TempData["SuccessGlobal"] = "Se creo tu perfil correctamente.";
-                return RedirectToAction("Index", "Dashboard");
+                return RedirectToAction("UploadProfileImage", "Account");
             }
             ModelState.AddModelError("", "Completa los campos requeridos.");
             return View("CreateProfile", profileView);
+        }
+
+        public IActionResult UploadProfileImage()
+        {
+            return View();
+        }
+
+        public async Task<IActionResult> UpdateImageProfile(ProfileImageViewModel profileImage)
+        {
+            if (ModelState.IsValid)
+            {
+                var idUser = User.FindFirstValue(ClaimTypes.NameIdentifier);
+                var imgData = FileImageHelper.ConvertImageToByte(profileImage.ImageFile);
+                var response = await _account.UpdateImage(imgData, idUser);
+                if (!response.result)
+                {
+                    ModelState.AddModelError("", response.message);
+                    return View("UploadProfileImage", profileImage);
+                }
+                TempData["SuccessGlobal"] = "Se actualizó tu imagen del perfil correctamente.";
+                return RedirectToAction("Index", "Dashboard");
+            }
+            return View("UploadProfileImage", profileImage);
         }
     }
 }

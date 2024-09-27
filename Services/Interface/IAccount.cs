@@ -11,5 +11,7 @@ namespace Services.Interface
     {
         Task<(bool result, string message)> AddProfileMember(ProfileViewModel profileView, string idUser);
         Task<DetailsProfileUserViewModel?> GetProfileByUserId(string userId);
+
+        Task<(bool result, string message)> UpdateImage(byte[]? imgByte, string idUser);
     }
 }

@@ -140,6 +140,9 @@ namespace DB.Migrations
                         .HasMaxLength(15)
                         .HasColumnType("nvarchar(15)");
 
+                    b.Property<byte[]>("ProfileImageUrl")
+                        .HasColumnType("varbinary(max)");
+
                     b.Property<bool>("ShowAddressPublicly")
                         .HasColumnType("bit");
 

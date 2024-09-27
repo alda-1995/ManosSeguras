@@ -12,7 +12,7 @@ namespace Services.Interface
     {
         Task<(bool result, string message)> RegisterUser(RegisterAuthViewModel userAuthViewModel);
         Task<(bool result, string message)> SignIn(UserAuthViewModel userAuthViewModel);
-        Task<ApplicationUser?> GetUserById(string idUser);
+        Task<UserProfileViewModel?> GetUserById(string idUser);
         Task<(bool result, string message)> Logout();
     }
 }

@@ -27,6 +27,8 @@ namespace DB.Models
         public string UserId { get; set; }
         [ForeignKey(nameof(Category))]
         public int CategoryId { get; set; }
+
+        public byte[]? ProfileImageUrl { get; set; }
         public virtual ApplicationUser User { get; set; }
         public Category Category { get; set; }
     }

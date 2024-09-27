@@ -43,8 +43,12 @@ body {
 }
 
 .btn-secondary {
-    @apply text-neutral inline-flex justify-center items-center transition-all duration-300 hover:text-accent hover:border-accent text-center font-bold text-[0.8rem] border border-neutral rounded-md py-2 px-4;
+    @apply text-neutral inline-flex justify-center items-center transition-all duration-300 hover:text-accent hover:border-accent text-center font-bold text-[1rem] h-[50px] border border-neutral rounded-md py-2 px-8;
 }
+
+    .btn-secondary.small {
+        @apply text-[0.8rem] px-4 h-auto;
+    }
 
 .select-primary {
     @apply relative appearance-none bg-transparent text-[1rem] border border-primary h-[50px] rounded-md py-2 px-3;
@@ -69,10 +73,6 @@ body {
     .icon-link-g svg {
         @apply fill-current w-6 h-6;
     }
-
-.link-secondary {
-    @apply inline-flex items-center text-[1rem] bg-primary rounded-md h-[50px] py-2 px-8 text-white font-bold transition-all duration-300 hover:bg-accent;
-}
 
 .link-underline {
     @apply underline;
@@ -197,3 +197,19 @@ body {
     .alert-control.aler-error {
         @apply before:bg-danger;
     }
+
+.label-file{
+    @apply inline-flex items-center p-2 bg-white border border-primary text-neutral rounded-md mt-2;
+}
+
+.label-file button{
+    @apply h-[25px] w-[25px] rounded-full bg-white flex items-center justify-center ml-2 text-primary cursor-pointer;
+}
+
+.label-file button svg{
+    @apply size-6 text-neutral;
+}
+
+.preview-files{
+    @apply flex flex-wrap gap-2;
+}
