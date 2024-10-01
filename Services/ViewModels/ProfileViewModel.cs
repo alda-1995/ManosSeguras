@@ -11,11 +11,14 @@ namespace Services.ViewModels
 {
     public class ProfileViewModel
     {
+        [Required(ErrorMessage = "La descripción es obligatorio.")]
+        [StringLength(500, ErrorMessage = "El maximo de caracteres permitidos son 500")]
         public string Description { get; set; }
         public string? PhoneNumber { get; set; }
         public string? Address { get; set; }
         public bool ShowPhoneNumberPublicly { get; set; }
         public bool ShowAddressPublicly { get; set; }
+        [Required(ErrorMessage = "La categoría es obligatoria.")]
         public int CategoryId { get; set; }
     }
 }

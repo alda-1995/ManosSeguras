@@ -26,3 +26,8 @@
 @section BeforeScripts {
     <script src="~/js/customDragFile.js"></script>
 }
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
