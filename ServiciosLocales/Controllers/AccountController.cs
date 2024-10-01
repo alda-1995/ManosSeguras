@@ -12,17 +12,31 @@ namespace ServiciosLocales.Controllers
     public class AccountController : Controller
     {
         private readonly IAccount _account;
+        private readonly IAuth _auth;
         private readonly ICategory _category;
 
-        public AccountController(IAccount account, ICategory category)
+        public AccountController(IAccount account, ICategory category, IAuth auth)
         {
             this._account = account;
             _category = category;
+            _auth = auth;
         }
 
-        public IActionResult Profile()
+        public async Task<IActionResult> Profile()
         {
-            return View();
+            var idUser = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var responseUserProfile = await _auth.GetUserById(idUser);
+            if (responseUserProfile == null)
+            {
+                return View("NotFound");
+            }
+
+            var detailProfile = await _account.GetProfileByUserId(idUser);
+            if (detailProfile != null)
+            {
+                responseUserProfile.ImageUrl = detailProfile.ImageUrl;
+            }
+            return View(responseUserProfile);
         }
 
         public async Task<IActionResult> CreateProfile()
@@ -61,7 +75,7 @@ namespace ServiciosLocales.Controllers
             if (ModelState.IsValid)
             {
                 var idUser = User.FindFirstValue(ClaimTypes.NameIdentifier);
-                var imgData = FileImageHelper.ConvertImageToByte(profileImage.ImageFile);
+                var imgData = (profileImage.ImageFile != null) ? FileImageHelper.ConvertImageToByte(profileImage.ImageFile) : null;
                 var response = await _account.UpdateImage(imgData, idUser);
                 if (!response.result)
                 {

@@ -2,6 +2,7 @@
 using Services.ViewModels;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -15,6 +16,7 @@ namespace Services.Interface
         Task<UserProfileViewModel?> GetUserById(string idUser);
         Task<(bool result, string message, string token)> GenerateResetPasswordToken(string email);
         Task<(bool result, string message)> ResetPassword(ResetPasswordViewModel resetPassword);
+        Task<(bool result, string message)> PasswordChange(PasswordChangeViewModel passwordChange, string idUser);
         Task<(bool result, string message)> Logout();
     }
 }

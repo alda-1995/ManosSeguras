@@ -55,7 +55,7 @@ namespace Services.Servicio
                     {
                         Id = p.Id,
                         Description = p.Description,
-                        ImageUrl = p.ProfileImageUrl
+                        ImageUrl = p.ProfileImageUrl,
                     }).FirstOrDefaultAsync();
                 return getProfileAccount;
             }

@@ -1,7 +1,9 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json.Linq;
 using Services.Interface;
 using Services.ViewModels;
+using System.Security.Claims;
 
 namespace ServiciosLocales.Controllers
 {
@@ -81,6 +83,7 @@ namespace ServiciosLocales.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> ForgotPassword(ForgotPasswordViewModel forgotPassword)
         {
             if (ModelState.IsValid)
@@ -107,17 +110,18 @@ namespace ServiciosLocales.Controllers
         }
 
         [HttpGet]
-        public IActionResult ResetPassword(string token = null)
+        public IActionResult ResetPassword(string token = null, string email = null)
         {
             if (token == null)
             {
                 return BadRequest("Un token es necesario para restablecer la contraseña.");
             }
-            var model = new ResetPasswordViewModel { Token = token };
+            var model = new ResetPasswordViewModel { Token = token, Email = email };
             return View(model);
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> ResetPassword(ResetPasswordViewModel resetPassword)
         {
             if (ModelState.IsValid)
@@ -132,6 +136,34 @@ namespace ServiciosLocales.Controllers
                 return RedirectToAction("Login", "Auth");
             }
             return View("ResetPassword", resetPassword);
+        }
+
+        [HttpGet]
+        [Authorize]
+        public IActionResult ChangePassword()
+        {
+            return View();
+        }
+
+
+        [HttpPost]
+        [Authorize]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ChangePassword(PasswordChangeViewModel passwordChange)
+        {
+            if (ModelState.IsValid)
+            {
+                var idUser = User.FindFirstValue(ClaimTypes.NameIdentifier);
+                var response = await auth.PasswordChange(passwordChange, idUser);
+                if (!response.result)
+                {
+                    ModelState.AddModelError("", response.message);
+                    return View("ChangePassword", passwordChange);
+                }
+                TempData["SuccessMessage"] = "Se cambio correctamente la contraseña.";
+                return RedirectToAction("Profile", "Account");
+            }
+            return View("ChangePassword", passwordChange);
         }
     }
 }

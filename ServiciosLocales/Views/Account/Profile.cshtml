@@ -1,13 +1,12 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model Services.ViewModels.UserProfileViewModel;
+
 @{
     Layout = "_LayoutDrawer";
 }
 <div class="container">
     <ul class="list-breadcrum">
         <li>
-            <a href="#" class="breadcrum">
+            <a asp-action="Index" asp-controller="Dashboard" class="breadcrum">
                 Inicio
                 <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>chevron-right</title><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" /></svg>
             </a>
@@ -24,11 +23,13 @@
         <div class="tabs-content" id="tab-1">
             <div class="flex items-center">
                 <div class="flex-shrink-0 mr-4">
-                    <img src="~/img/perfil.jpeg" class="w-[90px] h-[90px] rounded-full" alt="img perfil" />
+                    <img class="rounded-full w-[90px] h-[90px] object-cover"
+                         src="@(Model.ImageUrl != null ? $"data:image/jpeg;base64,{Convert.ToBase64String(Model.ImageUrl)}" : Url.Content("~/img/profile-default.png"))"
+                         alt="perfil img" />
                 </div>
                 <div class="flex-1 flex flex-col">
-                    <p class="size-medium">Aldair Reyes Sanchez</p>
-                    <p class="size-small">29 años</p>
+                    <p class="size-medium">@Model.FullName</p>
+                    @* <p class="size-small">29 años</p> *@
                 </div>
             </div>
             <div class="border-spacer"></div>
@@ -49,13 +50,13 @@
         </div>
         <div class="hidden tabs-content" id="tab-2">
             <div class="flex flex-col">
-                <a href="" class="link-section">
+                <a asp-action="ChangePassword" asp-controller="Auth" class="link-section">
                     Contraseña
                     <div class="icon-section">
                         <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>chevron-right</title><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" /></svg>
                     </div>
                 </a>
-                <a href="" class="link-section">
+              @*   <a href="" class="link-section">
                     Métodos de pago
                     <div class="icon-section">
                         <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>chevron-right</title><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" /></svg>
@@ -66,7 +67,7 @@
                     <div class="icon-section">
                         <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>chevron-right</title><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" /></svg>
                     </div>
-                </a>
+                </a> *@
             </div>
         </div>
     </div>

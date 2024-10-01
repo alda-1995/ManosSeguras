@@ -129,5 +129,27 @@ namespace Services.Servicio
                 return (false, ConstMessage.Error);
             }
         }
+
+        public async Task<(bool result, string message)> PasswordChange(PasswordChangeViewModel passwordChange, string idUser)
+        {
+            try
+            {
+                var user = await _userManager.FindByIdAsync(idUser);
+                if (user == null)
+                {
+                    return (false, "No se encontro el usuario.");
+                }
+                var result = await _userManager.ChangePasswordAsync(user, passwordChange.CurrentPassword, passwordChange.Password);
+                if (!result.Succeeded)
+                {
+                    return (false, string.Join(", ", result.Errors.Select(e => e.Description)));
+                }
+                return (true, "");
+            }
+            catch (Exception)
+            {
+                return (false, ConstMessage.Error);
+            }
+        }
     }
 }
