@@ -1,0 +1,59 @@
+﻿@model Services.ViewModels.DetailsProfileUserViewModel;
+@{
+    Layout = "_LayoutDrawer";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/quillsnow.css" />
+}
+<div class="flex flex-col max-w-xl">
+    <h2 class="size-secondary text-neutral mb-6 md:mb-8">Información personal</h2>
+    <form asp-action="UpdateProfile" asp-controller="Account" novalidate>
+        <div asp-validation-summary="ModelOnly" class="errors-list"></div>
+        <input type="hidden" asp-for="Id" />
+        <div class="flex flex-col mb-4">
+            <label class="font-button font-bold block mb-2">Categoria <span class="label-required">(requerido)</span></label>
+            <select class="select-primary" asp-for="CategoryId" asp-items="ViewBag.Categories">
+                <option disabled selected>Elige la categoría</option>
+            </select>
+            <span asp-validation-for="CategoryId" class="label-required"></span>
+        </div>
+        <div class="flex flex-col mb-4">
+            <label class="font-button font-bold block mb-2">Descripción <span class="label-required">(requerido)</span></label>
+            <div id="descriptionWysing">
+            </div>
+            <textarea class="textarea-primary hidden" asp-for="Description"></textarea>
+            <span asp-validation-for="Description" class="label-required"></span>
+        </div>
+        <div class="flex flex-col mb-4">
+            <label class="font-button font-bold block mb-2">Dirección <span class="label-required">(opcional)</span></label>
+            <input asp-for="Address" type="text" class="input-primary" placeholder="escribe tu nombre completo" />
+            <span asp-validation-for="Address" class="label-required"></span>
+        </div>
+        <label class="radio-parent mb-4">
+            <input type="checkbox" asp-for="ShowAddressPublicly" class="peer">
+            <span class="block circle-button peer-checked:bg-primary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full after:content-['']"></span>
+            <span class="ml-4 inline-block font-button font-bold text-neutral">Permitir que mi dirección sea visible públicamente.</span>
+        </label>
+        <div class="flex flex-col mb-4">
+            <label class="font-button font-bold block mb-2">Numero télefono <span class="label-required">(opcional)</span></label>
+            <input asp-for="PhoneNumber" type="text" class="input-primary" placeholder="escribe tu nombre completo" />
+            <span asp-validation-for="PhoneNumber" class="label-required"></span>
+        </div>
+        <label class="radio-parent mb-4">
+            <input type="checkbox" asp-for="ShowPhoneNumberPublicly" class="peer" />
+            <span class="block circle-button peer-checked:bg-primary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full after:content-['']"></span>
+            <span class="ml-4 inline-block font-button font-bold text-neutral">Permitir que mi número de teléfono sea visible públicamente.</span>
+        </label>
+        <div class="mt-8">
+            <button type="submit" class="btn-primary">Actualizar</button>
+        </div>
+    </form>
+</div>
+@section BeforeScripts {
+    <script src="~/js/quill.js"></script>
+}
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

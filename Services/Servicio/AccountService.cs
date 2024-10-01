@@ -54,12 +54,18 @@ namespace Services.Servicio
                     .Select(p => new DetailsProfileUserViewModel
                     {
                         Id = p.Id,
+                        Address = p.Address,
+                        CategoryId = p.CategoryId,
+                        PhoneNumber = p.PhoneNumber,
+                        ShowAddressPublicly = p.ShowAddressPublicly,
+                        ShowPhoneNumberPublicly = p.ShowPhoneNumberPublicly,
                         Description = p.Description,
-                        ImageUrl = p.ProfileImageUrl,
+                        ImageUrl = p.ProfileImageUrl
                     }).FirstOrDefaultAsync();
                 return getProfileAccount;
             }
-            catch (Exception ex) {
+            catch (Exception ex)
+            {
                 return null;
             }
         }
@@ -69,7 +75,8 @@ namespace Services.Servicio
             try
             {
                 var profileFind = await _bdContext.UserProfiles.Where(u => u.UserId == idUser).FirstOrDefaultAsync();
-                if (profileFind == null) {
+                if (profileFind == null)
+                {
                     return (false, ConstMessage.NotFound);
                 }
                 profileFind.ProfileImageUrl = imgByte;
@@ -77,6 +84,34 @@ namespace Services.Servicio
                 await _bdContext.SaveChangesAsync();
 
                 return (true, ConstMessage.Saved);
+            }
+            catch (Exception ex)
+            {
+                return (false, ConstMessage.NoSaved);
+            }
+        }
+
+        public async Task<(bool result, string message)> UpdateProfileMember(DetailsProfileUserViewModel detailsProfileUser)
+        {
+            try
+            {
+                var userUpdate = await _bdContext.UserProfiles.Where(u => u.Id == detailsProfileUser.Id).FirstOrDefaultAsync();
+                if (userUpdate == null)
+                {
+                    return (false, ConstMessage.NotFound);
+                }
+                userUpdate.Address = detailsProfileUser.Address;
+                userUpdate.PhoneNumber = detailsProfileUser.PhoneNumber;
+                userUpdate.Description = detailsProfileUser.Description;
+                userUpdate.PhoneNumber = detailsProfileUser.PhoneNumber;
+                userUpdate.ShowPhoneNumberPublicly = detailsProfileUser.ShowPhoneNumberPublicly;
+                userUpdate.ShowAddressPublicly = detailsProfileUser.ShowAddressPublicly;
+                userUpdate.CategoryId = detailsProfileUser.CategoryId;
+
+                _bdContext.UserProfiles.Update(userUpdate);
+                await _bdContext.SaveChangesAsync();
+
+                return (true, ConstMessage.NoUpdated);
             }
             catch (Exception ex)
             {

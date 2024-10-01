@@ -22,6 +22,7 @@ namespace ServiciosLocales.Controllers
             _auth = auth;
         }
 
+        [HttpGet]
         public async Task<IActionResult> Profile()
         {
             var idUser = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -39,6 +40,7 @@ namespace ServiciosLocales.Controllers
             return View(responseUserProfile);
         }
 
+        [HttpGet]
         public async Task<IActionResult> CreateProfile()
         {
             var responseListCategory = await _category.GetAllCategories();
@@ -47,6 +49,8 @@ namespace ServiciosLocales.Controllers
             return View();
         }
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> SaveProfile(ProfileViewModel profileView)
         {
             if (ModelState.IsValid)
@@ -65,11 +69,14 @@ namespace ServiciosLocales.Controllers
             return View("CreateProfile", profileView);
         }
 
+        [HttpGet]
         public IActionResult UploadProfileImage()
         {
             return View();
         }
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> UpdateImageProfile(ProfileImageViewModel profileImage)
         {
             if (ModelState.IsValid)
@@ -86,6 +93,39 @@ namespace ServiciosLocales.Controllers
                 return RedirectToAction("Index", "Dashboard");
             }
             return View("UploadProfileImage", profileImage);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> UpdateProfile()
+        {
+            var idUser = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var responseUserProfile = await _account.GetProfileByUserId(idUser);
+            if (responseUserProfile == null)
+            {
+                return View("NotFound");
+            }
+            var responseListCategory = await _category.GetAllCategories();
+            ViewBag.Categories = new SelectList(responseListCategory, "Id", "Name");
+            return View(responseUserProfile);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> UpdateProfile(DetailsProfileUserViewModel detailsProfileUser)
+        {
+            if (ModelState.IsValid)
+            {
+                var response = await _account.UpdateProfileMember(detailsProfileUser);
+                if (!response.result)
+                {
+                    ModelState.AddModelError("", response.message);
+                    return View("UpdateProfile", detailsProfileUser);
+                }
+                TempData["SuccessGlobal"] = "Se actualizo tu perfil correctamente.";
+                return RedirectToAction("Profile", "Account");
+            }
+            ModelState.AddModelError("", "Completa los campos requeridos.");
+            return View("UpdateProfile", detailsProfileUser);
         }
     }
 }
