@@ -5,7 +5,7 @@ using Services.ViewModels;
 
 namespace ServiciosLocales.Controllers
 {
-    [Authorize]
+    [Authorize(Roles = "Admin")]
     public class CategoryController : Controller
     {
         private readonly ICategory _category;

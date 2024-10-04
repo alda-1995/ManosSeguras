@@ -1,5 +1,6 @@
 ﻿const tabs = document.querySelectorAll('.tabs-items');
 const tabContents = document.querySelectorAll('.tabs-content');
+let openMenu = false;
 
 tabs.forEach(tab => {
     tab.addEventListener('click', () => {
@@ -26,7 +27,30 @@ if (document.getElementById("descriptionWysing")) {
         theme: 'snow',
         placeholder: 'Como te describes en tu servicio, detalles de tu servicio',
     });
+
+    quillDescriptionWysing.root.innerHTML = document.getElementById("Description").value;
     quillDescriptionWysing.on('text-change', function (delta, oldDelta, source) {
         document.getElementById("Description").value = quillDescriptionWysing.root.innerHTML;
     });
+}
+
+if (document.querySelector(".drawer-menu")) {
+    document.querySelector(".drawer-menu").addEventListener("click", function (e) {
+        e.preventDefault();
+        document.querySelector('.content-drawer-menu').classList.toggle("hidden");
+    });
+}
+
+const hamburguerMenu = document.querySelector(".hamburguer-menu");
+const plastMenu = document.querySelector(".plast-menu");
+const sidebarMenu = document.querySelector(".sidebar-menu");
+
+if (hamburguerMenu) {
+    const toggleMenu = () => {
+        sidebarMenu.classList.toggle("open-menu-sidebar");
+        plastMenu.classList.toggle("hidden");
+    };
+
+    hamburguerMenu.addEventListener("click", toggleMenu);
+    plastMenu.addEventListener("click", toggleMenu);
 }

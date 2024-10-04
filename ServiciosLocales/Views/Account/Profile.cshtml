@@ -3,36 +3,37 @@
 @{
     Layout = "_LayoutDrawer";
 }
-<div class="container">
-    <ul class="list-breadcrum">
-        <li>
-            <a asp-action="Index" asp-controller="Dashboard" class="breadcrum">
-                Inicio
-                <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>chevron-right</title><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" /></svg>
-            </a>
-        </li>
-        <li>
-            <div class="breadcrum active">Perfil</div>
-        </li>
-    </ul>
-    <div class="max-w-xl">
-        <div class="tabs-list">
-            <button type="button" data-tab="tab-1" class="tabs-items active">Información personal</button>
-            <button type="button" data-tab="tab-2" class="tabs-items">Cuenta</button>
-        </div>
-        <div class="tabs-content" id="tab-1">
-            <div class="flex items-center">
-                <div class="flex-shrink-0 mr-4">
-                    <img class="rounded-full w-[90px] h-[90px] object-cover"
-                         src="@(Model.ImageUrl != null ? $"data:image/jpeg;base64,{Convert.ToBase64String(Model.ImageUrl)}" : Url.Content("~/img/profile-default.png"))"
-                         alt="perfil img" />
-                </div>
-                <div class="flex-1 flex flex-col">
-                    <p class="size-medium">@Model.FullName</p>
-                    @* <p class="size-small">29 años</p> *@
-                </div>
+<ul class="list-breadcrum">
+    <li>
+        <a asp-action="Index" asp-controller="Dashboard" class="breadcrum">
+            Inicio
+            <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>chevron-right</title><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" /></svg>
+        </a>
+    </li>
+    <li>
+        <div class="breadcrum active">Perfil</div>
+    </li>
+</ul>
+<div class="max-w-xl">
+    <div class="tabs-list">
+        <button type="button" data-tab="tab-1" class="tabs-items active">Información personal</button>
+        <button type="button" data-tab="tab-2" class="tabs-items">Cuenta</button>
+    </div>
+    <div class="tabs-content" id="tab-1">
+        <div class="flex items-center">
+            <div class="flex-shrink-0 mr-4">
+                <img class="rounded-full w-[90px] h-[90px] object-cover"
+                     src="@(Model.ImageUrl != null ? $"data:image/jpeg;base64,{Convert.ToBase64String(Model.ImageUrl)}" : Url.Content("~/img/profile-default.png"))"
+                     alt="perfil img" />
             </div>
-            <div class="border-spacer"></div>
+            <div class="flex-1 flex flex-col">
+                <p class="size-medium">@Model.FullName</p>
+                @* <p class="size-small">29 años</p> *@
+            </div>
+        </div>
+        <div class="border-spacer"></div>
+        @if (User.IsInRole("Member"))
+        {
             <div class="flex flex-col">
                 <a asp-action="UploadProfileImage" asp-controller="Account" class="link-section">
                     Editar foto de perfil
@@ -47,28 +48,28 @@
                     </div>
                 </a>
             </div>
-        </div>
-        <div class="hidden tabs-content" id="tab-2">
-            <div class="flex flex-col">
-                <a asp-action="ChangePassword" asp-controller="Auth" class="link-section">
-                    Contraseña
-                    <div class="icon-section">
-                        <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>chevron-right</title><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" /></svg>
-                    </div>
-                </a>
-              @*   <a href="" class="link-section">
-                    Métodos de pago
-                    <div class="icon-section">
-                        <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>chevron-right</title><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" /></svg>
-                    </div>
-                </a>
-                <a href="" class="link-section">
-                    Pagos
-                    <div class="icon-section">
-                        <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>chevron-right</title><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" /></svg>
-                    </div>
-                </a> *@
+        }
+    </div>
+    <div class="hidden tabs-content" id="tab-2">
+        <div class="flex flex-col">
+            <a asp-action="ChangePassword" asp-controller="Auth" class="link-section">
+                Contraseña
+                <div class="icon-section">
+                    <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>chevron-right</title><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" /></svg>
+                </div>
+            </a>
+            @*   <a href="" class="link-section">
+            Métodos de pago
+            <div class="icon-section">
+            <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>chevron-right</title><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" /></svg>
             </div>
+            </a>
+            <a href="" class="link-section">
+            Pagos
+            <div class="icon-section">
+            <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>chevron-right</title><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" /></svg>
+            </div>
+            </a> *@
         </div>
     </div>
 </div>

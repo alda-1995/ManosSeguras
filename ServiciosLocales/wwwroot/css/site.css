@@ -23,7 +23,7 @@ body {
 }
 
 .content-main-dashboard {
-    @apply lg:pl-[250px] py-20 w-full min-h-screen;
+    @apply lg:pl-[250px] py-24 w-full min-h-screen;
 }
 
 .input-primary, .textarea-primary {
@@ -107,7 +107,7 @@ body {
 }
 
     .tabs-list .tabs-items {
-        @apply text-neutral min-h-[80px] px-4 flex-1 text-[1.2] font-normal;
+        @apply text-neutral min-h-[80px] sm:px-4 flex-1 text-[1.2] font-normal;
     }
 
         .tabs-list .tabs-items.active {
@@ -212,4 +212,31 @@ body {
 
 .preview-files{
     @apply flex flex-wrap gap-2;
+}
+
+.check-custom {
+    @apply relative flex flex-wrap items-center text-[1rem];
+}
+
+    .check-custom .label-check {
+        @apply pl-2 cursor-pointer text-slate-500;
+    }
+
+    .check-custom .input-check {
+        @apply w-4 h-4 transition-colors bg-white border-2 rounded appearance-none cursor-pointer focus-visible:outline-none 
+        border-accent checked:border-primary checked:bg-primary checked:hover:border-primary 
+        checked:hover:bg-primary focus:outline-none checked:focus:border-primary
+        checked:focus:bg-primary disabled:cursor-not-allowed disabled:border-slate-100 disabled:bg-slate-50;
+    }
+    .check-custom .icon-svg {
+        @apply absolute left-0 w-4 h-4 transition-all duration-300 -rotate-90 opacity-0 pointer-events-none top-1
+        fill-white stroke-white;
+    }
+
+.link-menu-float {
+    @apply text-[1rem] font-medium block text-neutral py-2 transition-all duration-300 hover:text-primary;
+}
+
+.open-menu-sidebar{
+    @apply translate-x-0;
 }

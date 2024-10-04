@@ -5,6 +5,23 @@
 @section Styles {
     <link rel="stylesheet" href="~/css/quillsnow.css" />
 }
+<ul class="list-breadcrum">
+    <li>
+        <a asp-action="Index" asp-controller="Dashboard" class="breadcrum">
+            Inicio
+            <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>chevron-right</title><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" /></svg>
+        </a>
+    </li>
+    <li>
+        <a asp-action="Profile" asp-controller="Account" class="breadcrum">
+            Perfil
+            <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>chevron-right</title><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" /></svg>
+        </a>
+    </li>
+    <li>
+        <div class="breadcrum active">Información personal</div>
+    </li>
+</ul>
 <div class="flex flex-col max-w-xl">
     <h2 class="size-secondary text-neutral mb-6 md:mb-8">Información personal</h2>
     <form asp-action="UpdateProfile" asp-controller="Account" novalidate>

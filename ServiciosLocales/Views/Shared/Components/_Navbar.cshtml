@@ -1,13 +1,20 @@
 ﻿<nav class="bg-white fixed top-0 left-0 w-full border-b z-[50]">
     <div class="container">
         <div class="flex items-center justify-between h-[80px]">
-            <div class="text-[1.2rem] font-medium">
-                Servicios locales
-            </div>
-            <div class="hidden sm:flex items-center gap-4">
-                <a asp-action="Login" asp-controller="Auth" class="link-primary">Inicio de sesión</a>
-                <a asp-action="Register" asp-controller="Auth" class="btn-primary">Registrarse</a>
-            </div>
+            <a asp-action="Index" asp-controller="Home" class="text-[1.2rem] font-medium">
+                Manos expertas
+            </a>
+            @if (User.Identity != null && User.Identity.IsAuthenticated)
+            {
+                @await Component.InvokeAsync("DrawerMenu")
+            }
+            else
+            {
+                <div class="hidden sm:flex items-center gap-4">
+                    <a asp-action="Login" asp-controller="Auth" class="link-primary">Inicio de sesión</a>
+                    <a asp-action="Register" asp-controller="Auth" class="btn-primary">Registrarse</a>
+                </div>
+            }
         </div>
     </div>
 </nav>
