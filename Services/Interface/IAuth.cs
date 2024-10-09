@@ -1,4 +1,6 @@
 ﻿using DB.Models;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Identity;
 using Services.ViewModels;
 using System;
 using System.Collections.Generic;
@@ -13,6 +15,9 @@ namespace Services.Interface
     {
         Task<(bool result, string message)> RegisterUser(RegisterAuthViewModel userAuthViewModel);
         Task<(bool result, string message)> SignIn(UserAuthViewModel userAuthViewModel);
+        Task<(bool result, string message)> SignInExternalSocial(ExternalLoginInfo info, string email, bool isPersistent, bool isPassTwoFactor);
+        Task<ExternalLoginInfo?> GetExternalInfoSocial();
+        AuthenticationProperties ConfigExternalAuth(string provider, string? urlRedirection);
         Task<UserProfileViewModel?> GetUserById(string idUser);
         Task<(bool result, string message, string token)> GenerateResetPasswordToken(string email);
         Task<(bool result, string message)> ResetPassword(ResetPasswordViewModel resetPassword);

@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using DB.Models;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json.Linq;
 using Services.Interface;
@@ -18,19 +20,16 @@ namespace ServiciosLocales.Controllers
             this.emailSender = emailSender;
         }
 
-        public IActionResult Login()
+        [HttpGet]
+        public IActionResult Login(string? returnUrl = null)
         {
-            return View();
-        }
-
-        public IActionResult Register()
-        {
+            ViewData["ReturnUrl"] = returnUrl;
             return View();
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> SignIn(UserAuthViewModel userAuth)
+        public async Task<IActionResult> Login(UserAuthViewModel userAuth)
         {
             if (ModelState.IsValid)
             {
@@ -45,6 +44,45 @@ namespace ServiciosLocales.Controllers
             }
             ModelState.AddModelError("", "Lo campos son inválidos.");
             return View("Login", userAuth);
+        }
+
+        public IActionResult Register()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        [AllowAnonymous]
+        public IActionResult SignInExternal(string provider, string? returnUrl = null)
+        {
+            var urlRedirection = Url.Action("SignInExternalCallback", "Auth", new { ReturnUrl = returnUrl });
+            var properties = auth.ConfigExternalAuth(provider, urlRedirection);
+            return Challenge(properties, provider);
+        }
+
+        [HttpGet]
+        [AllowAnonymous]
+        public async Task<IActionResult> SignInExternalCallback(string? returnUrl = null, string? remoteError = null)
+        {
+            if (remoteError != null)
+            {
+                ModelState.AddModelError(string.Empty, $"Error en el proveedor externo: {remoteError}");
+                return View(nameof(Login));
+            }
+
+            var info = await auth.GetExternalInfoSocial();
+            if (info == null)
+            {
+                return RedirectToAction(nameof(Login));
+            }
+            var email = info.Principal.FindFirstValue(ClaimTypes.Email);
+            var responseSignInExternal = await auth.SignInExternalSocial(info, email, false, false);
+            if (!responseSignInExternal.result)
+            {
+                ModelState.AddModelError(string.Empty, responseSignInExternal.message);
+                return View(nameof(Login));
+            }
+            return LocalRedirect(returnUrl ?? "/Account/Profile");
         }
 
         [HttpPost]
@@ -110,7 +148,7 @@ namespace ServiciosLocales.Controllers
         }
 
         [HttpGet]
-        public IActionResult ResetPassword(string token = null, string email = null)
+        public IActionResult ResetPassword(string? token = null, string? email = null)
         {
             if (token == null)
             {

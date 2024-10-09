@@ -240,3 +240,19 @@ body {
 .open-menu-sidebar{
     @apply translate-x-0;
 }
+
+.social-auth-btn {
+    @apply px-4 md:px-6 h-[48px] rounded-lg flex items-center justify-center border border-bordercolor;
+}
+
+.social-auth-btn span{
+    @apply ml-2 inline-block text-neutral;
+}
+
+.social-auth-btn.social-facebook{
+    @apply bg-facebook;
+}
+
+    .social-auth-btn.social-facebook span{
+        @apply text-white;
+    }

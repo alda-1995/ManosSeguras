@@ -12,7 +12,7 @@ namespace Services.ViewModels
         [Required(ErrorMessage = "El token es obligatorio.")]
         public string Token { get; set; }
         [Required(ErrorMessage = "El correo es obligatorio.")]
-        public string Email { get; set; }
+        public string? Email { get; set; }
 
         [Required(ErrorMessage = "La contraseña es obligatoria.")]
         [RegularExpression(@"^(?=.*\d)[a-zA-Z0-9]{6,}$", ErrorMessage = "La contraseña debe tener al menos 6 caracteres y contener al menos un dígito.")]

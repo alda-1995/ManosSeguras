@@ -1,6 +1,7 @@
 ﻿
 using DB.Helpers;
 using DB.Models;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Services.Interface;
@@ -74,7 +75,7 @@ namespace Services.Servicio
             try
             {
                 var user = await _userManager.FindByIdAsync(idUser);
-                if(user == null)
+                if (user == null)
                 {
                     return null;
                 }
@@ -95,7 +96,7 @@ namespace Services.Servicio
             try
             {
                 var user = await _userManager.FindByEmailAsync(email);
-                if(user == null)
+                if (user == null)
                 {
                     return (false, "No se encontro el usuario.", "");
                 }
@@ -150,6 +151,57 @@ namespace Services.Servicio
             {
                 return (false, ConstMessage.Error);
             }
+        }
+
+        public async Task<(bool result, string message)> SignInExternalSocial(ExternalLoginInfo info, string email, bool isPersistent, bool isPassTwoFactor)
+        {
+            try
+            {
+                var result = await _signInManager.ExternalLoginSignInAsync(info.LoginProvider, info.ProviderKey, isPersistent, isPassTwoFactor);
+                if (result.IsLockedOut)
+                {
+                    return (false, "Tu Cuenta ha sido bloqueda.");
+                }
+                if (result.RequiresTwoFactor)
+                {
+                    return (false, "Tu Cuenta ha sido bloqueda.");
+                }
+                if (!result.Succeeded)
+                {
+                    var user = await _userManager.FindByEmailAsync(email);
+                    if (user != null) { 
+                        var addLoginResult = await _userManager.AddLoginAsync(user, info);
+                        if (!addLoginResult.Succeeded)
+                        {
+                            return (false, ConstMessage.Error);
+                        }
+                        await _signInManager.SignInAsync(user, isPersistent: false);
+                    }
+                }
+                return (true, "");
+            }
+            catch (Exception)
+            {
+                return (false, ConstMessage.Error);
+            }
+        }
+
+        public async Task<ExternalLoginInfo?> GetExternalInfoSocial()
+        {
+            try
+            {
+                var info = await _signInManager.GetExternalLoginInfoAsync();
+                return info;
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        public AuthenticationProperties ConfigExternalAuth(string provider, string? urlRedirection)
+        {
+            return _signInManager.ConfigureExternalAuthenticationProperties(provider, urlRedirection);
         }
     }
 }

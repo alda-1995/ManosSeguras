@@ -1,4 +1,6 @@
-﻿@model Services.ViewModels.UserAuthViewModel;
+﻿@using Microsoft.AspNetCore.Identity
+@model Services.ViewModels.UserAuthViewModel;
+@inject SignInManager<DB.Models.ApplicationUser> SignInManager
 
 @{
     Layout = "_Layout";
@@ -12,42 +14,71 @@
 <div class="container-space-main">
     <div class="container">
         <div class="max-w-lg mx-auto">
-            <form asp-controller="Auth" asp-action="SignIn" method="post">
-                <div class="flex flex-col">
-                    <h2 class="size-secondary mb-6">Iniciar sesión</h2>
-                    <div asp-validation-summary="ModelOnly" class="errors-list"></div>
-                    <div class="flex flex-col mb-4">
-                        <label for="email" class="font-button font-bold block mb-2">Correo electrónico</label>
-                        <input asp-for="Email" class="input-primary" type="email" placeholder="escribe tu correo" />
-                        <span asp-validation-for="Email" class="label-required"></span>
-                    </div>
-                    <div class="flex flex-col mb-4">
-                        <label for="password" class="font-button font-bold block mb-2">Contraseña</label>
-                        <input asp-for="Password" class="input-primary" type="password" placeholder="escribe tu contraseña" />
-                        <span asp-validation-for="Password" class="label-required"></span>
-                    </div>
-                    <div class="flex items-center justify-between">
-                        <div class="check-custom">
-                            <input class="input-check peer" type="checkbox" asp-for="RememberMe" />
-                            <label class="label-check peer-disabled:cursor-not-allowed peer-disabled:text-bordercolor" for="RememberMe">
-                                Recordarme
-                            </label>
-                            <svg class="icon-svg peer-hover:fill-white peer-hover:stroke-white peer-focus:fill-white
+            <div class="flex flex-col">
+                <h2 class="size-secondary mb-6">Iniciar sesión</h2>
+                @{
+                    var providers = (await SignInManager.GetExternalAuthenticationSchemesAsync()).ToList();
+                    if (providers.Any())
+                    {
+                        <form asp-action="SignInExternal" asp-controller="Auth" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post" class="block">
+                            <div class="flex flex-row flex-wrap gap-4">
+                                @foreach (var provider in providers)
+                                {
+                                    if (provider.Name == "Google")
+                                    {
+                                        <button type="submit" class="social-auth-btn" value="@provider.Name" name="provider">
+                                            <img src="@Url.Content("~/img/googlelogo.svg")" />
+                                            <span class="font-button">Google</span>
+                                        </button>
+                                    }
+                                    if (provider.Name == "Facebook")
+                                    {
+                                        <button type="submit" class="social-auth-btn social-facebook" value="@provider.Name" name="provider">
+                                            <img src="@Url.Content("~/img/facebook.svg")" />
+                                            <span class="font-button">Facebook</span>
+                                        </button>
+                                    }
+                                }
+                            </div>
+                        </form>
+                    }
+                }
+                <form asp-controller="Auth" asp-action="Login" method="post">
+                    <div class="flex flex-col">
+                        <div asp-validation-summary="ModelOnly" class="errors-list"></div>
+                        <div class="flex flex-col mb-4">
+                            <label for="email" class="font-button font-bold block mb-2">Correo electrónico</label>
+                            <input asp-for="Email" class="input-primary" type="email" placeholder="escribe tu correo" />
+                            <span asp-validation-for="Email" class="label-required"></span>
+                        </div>
+                        <div class="flex flex-col mb-4">
+                            <label for="password" class="font-button font-bold block mb-2">Contraseña</label>
+                            <input asp-for="Password" class="input-primary" type="password" placeholder="escribe tu contraseña" />
+                            <span asp-validation-for="Password" class="label-required"></span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="check-custom">
+                                <input class="input-check peer" type="checkbox" asp-for="RememberMe" />
+                                <label class="label-check peer-disabled:cursor-not-allowed peer-disabled:text-bordercolor" for="RememberMe">
+                                    Recordarme
+                                </label>
+                                <svg class="icon-svg peer-hover:fill-white peer-hover:stroke-white peer-focus:fill-white
         peer-focus:stroke-white peer-checked:rotate-0 peer-checked:opacity-100 peer-disabled:cursor-not-allowed" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" aria-labelledby="title-01 description-01" role="graphics-symbol">
-                                <title id="title-01">Check mark icon</title>
-                                <path fill-rule="evenodd" clip-rule="evenodd" d="M12.8116 5.17568C12.9322 5.2882 13 5.44079 13 5.5999C13 5.759 12.9322 5.91159 12.8116 6.02412L7.66416 10.8243C7.5435 10.9368 7.37987 11 7.20925 11C7.03864 11 6.87501 10.9368 6.75435 10.8243L4.18062 8.42422C4.06341 8.31105 3.99856 8.15948 4.00002 8.00216C4.00149 7.84483 4.06916 7.69434 4.18846 7.58309C4.30775 7.47184 4.46913 7.40874 4.63784 7.40737C4.80655 7.406 4.96908 7.46648 5.09043 7.57578L7.20925 9.55167L11.9018 5.17568C12.0225 5.06319 12.1861 5 12.3567 5C12.5273 5 12.691 5.06319 12.8116 5.17568Z" />
-                            </svg>
+                                    <title id="title-01">Check mark icon</title>
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12.8116 5.17568C12.9322 5.2882 13 5.44079 13 5.5999C13 5.759 12.9322 5.91159 12.8116 6.02412L7.66416 10.8243C7.5435 10.9368 7.37987 11 7.20925 11C7.03864 11 6.87501 10.9368 6.75435 10.8243L4.18062 8.42422C4.06341 8.31105 3.99856 8.15948 4.00002 8.00216C4.00149 7.84483 4.06916 7.69434 4.18846 7.58309C4.30775 7.47184 4.46913 7.40874 4.63784 7.40737C4.80655 7.406 4.96908 7.46648 5.09043 7.57578L7.20925 9.55167L11.9018 5.17568C12.0225 5.06319 12.1861 5 12.3567 5C12.5273 5 12.691 5.06319 12.8116 5.17568Z" />
+                                </svg>
+                            </div>
+                            <a asp-action="ForgotPassword" asp-controller="Auth" class="link-primary">¿Olvide mi contraseña?</a>
                         </div>
-                        <a asp-action="ForgotPassword" asp-controller="Auth" class="link-primary">¿Olvide mi contraseña?</a>
-                    </div>
-                    <div class="mt-2">
-                        <button type="submit" class="btn-primary">Entrar</button>
                         <div class="mt-2">
-                            <p class="parrafo">¿No tienes una cuenta? <a href="@Url.Action("Register", "Auth")" class="link-underline">Registrarse</a></p>
+                            <button type="submit" class="btn-primary">Entrar</button>
+                            <div class="mt-2">
+                                <p class="parrafo">¿No tienes una cuenta? <a href="@Url.Action("Register", "Auth")" class="link-underline">Registrarse</a></p>
+                            </div>
                         </div>
                     </div>
-                </div>
-            </form>
+                </form>
+            </div>
         </div>
     </div>
 </div>
