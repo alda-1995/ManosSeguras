@@ -16,11 +16,12 @@
         <div class="max-w-lg mx-auto">
             <div class="flex flex-col">
                 <h2 class="size-secondary mb-6">Iniciar sesión</h2>
+                <p class="font-button text-opacity100 mb-4">Accede con tus redes sociales</p>
                 @{
                     var providers = (await SignInManager.GetExternalAuthenticationSchemesAsync()).ToList();
                     if (providers.Any())
                     {
-                        <form asp-action="SignInExternal" asp-controller="Auth" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post" class="block">
+                        <form asp-action="SignInExternal" asp-controller="Auth" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post" class="block mb-4">
                             <div class="flex flex-row flex-wrap gap-4">
                                 @foreach (var provider in providers)
                                 {
@@ -43,6 +44,10 @@
                         </form>
                     }
                 }
+                <div class="separate-instruction">
+                    <hr class="line-social" />
+                    <span class="label-float-inst size-small">O accede con tu correo electrónico</span>
+                </div>
                 <form asp-controller="Auth" asp-action="Login" method="post">
                     <div class="flex flex-col">
                         <div asp-validation-summary="ModelOnly" class="errors-list"></div>

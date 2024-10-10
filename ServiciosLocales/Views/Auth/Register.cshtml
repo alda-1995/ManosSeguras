@@ -1,4 +1,6 @@
-﻿@model Services.ViewModels.RegisterAuthViewModel;
+﻿@using Microsoft.AspNetCore.Identity
+@model Services.ViewModels.RegisterAuthViewModel;
+@inject SignInManager<DB.Models.ApplicationUser> SignInManager
 
 @{
     Layout = "_Layout";
@@ -6,9 +8,41 @@
 <div class="container-space-main">
     <div class="container">
         <div class="max-w-lg mx-auto">
-            <form asp-controller="Auth" asp-action="RegisterUser" method="post" id="registerForm">
-                <div class="flex flex-col">
-                    <h2 class="size-secondary mb-6">Registra tus datos</h2>
+            <div class="flex flex-col">
+                <h2 class="size-secondary mb-6">Registra tus datos</h2>
+                <p class="font-button text-opacity100 mb-4">Registrate con tus redes sociales</p>
+                @{
+                    var providers = (await SignInManager.GetExternalAuthenticationSchemesAsync()).ToList();
+                    if (providers.Any())
+                    {
+                        <form asp-action="SignInExternal" asp-controller="Auth" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post" class="block mb-4">
+                            <div class="flex flex-row flex-wrap gap-4">
+                                @foreach (var provider in providers)
+                                {
+                                    if (provider.Name == "Google")
+                                    {
+                                        <button type="submit" class="social-auth-btn" value="@provider.Name" name="provider">
+                                            <img src="@Url.Content("~/img/googlelogo.svg")" />
+                                            <span class="font-button">Google</span>
+                                        </button>
+                                    }
+                                    if (provider.Name == "Facebook")
+                                    {
+                                        <button type="submit" class="social-auth-btn social-facebook" value="@provider.Name" name="provider">
+                                            <img src="@Url.Content("~/img/facebook.svg")" />
+                                            <span class="font-button">Facebook</span>
+                                        </button>
+                                    }
+                                }
+                            </div>
+                        </form>
+                    }
+                }
+                <div class="separate-instruction">
+                    <hr class="line-social" />
+                    <span class="label-float-inst size-small">O con tu correo electrónico</span>
+                </div>
+                <form asp-controller="Auth" asp-action="RegisterUser" method="post" id="registerForm">
                     <div asp-validation-summary="ModelOnly" class="errors-list"></div>
                     <div class="flex flex-col mb-4">
                         <label for="name" class="font-button font-bold block mb-2">Nombre Completo</label>
@@ -35,9 +69,9 @@
                         <div class="mt-2">
                             <p class="parrafo">¿Ya tienes una cuenta? <a href="@Url.Action("Login", "Auth")" class="link-underline">Ingresar</a></p>
                         </div>
-                    </div>  
-                </div>
-            </form>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
 </div>

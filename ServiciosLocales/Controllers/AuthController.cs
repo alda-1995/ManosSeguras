@@ -76,13 +76,13 @@ namespace ServiciosLocales.Controllers
                 return RedirectToAction(nameof(Login));
             }
             var email = info.Principal.FindFirstValue(ClaimTypes.Email);
-            var responseSignInExternal = await auth.SignInExternalSocial(info, email, false, false);
+            var responseSignInExternal = await auth.SignInOrRegisterExternalSocial(info, email, false, false);
             if (!responseSignInExternal.result)
             {
                 ModelState.AddModelError(string.Empty, responseSignInExternal.message);
                 return View(nameof(Login));
             }
-            return LocalRedirect(returnUrl ?? "/Account/Profile");
+            return LocalRedirect(returnUrl ?? "/Dashboard");
         }
 
         [HttpPost]

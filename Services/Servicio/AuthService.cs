@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Identity;
 using Services.Interface;
 using Services.ViewModels;
 using System;
+using System.Security.Claims;
 
 namespace Services.Servicio
 {
@@ -153,7 +154,7 @@ namespace Services.Servicio
             }
         }
 
-        public async Task<(bool result, string message)> SignInExternalSocial(ExternalLoginInfo info, string email, bool isPersistent, bool isPassTwoFactor)
+        public async Task<(bool result, string message)> SignInOrRegisterExternalSocial(ExternalLoginInfo info, string email, bool isPersistent, bool isPassTwoFactor)
         {
             try
             {
@@ -169,14 +170,30 @@ namespace Services.Servicio
                 if (!result.Succeeded)
                 {
                     var user = await _userManager.FindByEmailAsync(email);
-                    if (user != null) { 
+                    var userNameFromProvider = info.Principal.FindFirstValue(ClaimTypes.Name);
+                    if (user == null) {
+                        user = new ApplicationUser
+                        {
+                            UserName = email,
+                            Email = email,
+                            FullName = userNameFromProvider
+                        };
+                        var createResult = await _userManager.CreateAsync(user);
+                        if (!createResult.Succeeded)
+                        {
+                            return (false, "Fallo al registrar tu cuenta.");
+                        }
+                        await _userManager.AddToRoleAsync(user, ConstRols.Member);
+                    }
+                    else
+                    {
                         var addLoginResult = await _userManager.AddLoginAsync(user, info);
                         if (!addLoginResult.Succeeded)
                         {
                             return (false, ConstMessage.Error);
                         }
-                        await _signInManager.SignInAsync(user, isPersistent: false);
                     }
+                    await _signInManager.SignInAsync(user, isPersistent: false);
                 }
                 return (true, "");
             }
