@@ -39,7 +39,7 @@ body {
 }
 
 .btn-cancel {
-    @apply bg-white border border-danger text-danger;
+    @apply bg-white border border-danger text-danger hover:bg-bordercolor hover:text-neutral;
 }
 
 .btn-secondary {
@@ -194,7 +194,7 @@ body {
         @apply before:bg-success;
     }
 
-    .alert-control.aler-error {
+    .alert-control.alert-error {
         @apply before:bg-danger;
     }
 
@@ -267,4 +267,8 @@ body {
 
 .separate-instruction .label-float-inst {
     @apply inline-block text-neutral top-[50%] absolute left-[50%] -translate-x-[50%] -translate-y-[50%] p-2 bg-white;
+}
+
+.open-modal{
+    @apply !fixed !flex;
 }

@@ -55,6 +55,13 @@ namespace Services.Servicio
                 {
                     return (false, ConstMessage.NotFound);
                 }
+
+                var existCategoryInProfiles = await _bdContext.UserProfiles.Where(c => c.CategoryId == categoryDelete.Id).FirstOrDefaultAsync();
+                if (existCategoryInProfiles != null)
+                {
+                    return (false, "La categoría ya ha sido asignada.");
+                }
+
                 _bdContext.Category.Remove(categoryDelete);
                 await _bdContext.SaveChangesAsync();
 

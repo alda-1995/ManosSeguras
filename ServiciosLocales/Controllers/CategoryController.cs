@@ -43,7 +43,7 @@ namespace ServiciosLocales.Controllers
             return View("Create", categoryView);
         }
 
-        public async Task<IActionResult> Edit(int ?id) {
+        public async Task<IActionResult> Edit(int? id) {
             if(id == null)
             {
                 return NotFound();
@@ -68,6 +68,19 @@ namespace ServiciosLocales.Controllers
             }
             ModelState.AddModelError("", "Completa los campos.");
             return View();
+        }
+
+        public async Task<IActionResult> DeleteCategory(int id)
+        {
+            var response = await _category.DeleteCategory(id);
+            if (!response.result)
+            {
+                TempData["ErrorGlobal"] = response.message;
+                var categories = await _category.GetAllCategories();
+                return View("Index", categories);
+            }
+            TempData["SuccessGlobal"] = "Se eliminó la categoría correctamente.";
+            return RedirectToAction("Index", "Category");
         }
     }
 }

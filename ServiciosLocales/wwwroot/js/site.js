@@ -54,3 +54,31 @@ if (hamburguerMenu) {
     hamburguerMenu.addEventListener("click", toggleMenu);
     plastMenu.addEventListener("click", toggleMenu);
 }
+
+/*modal confirm*/
+const modalConfirm = document.getElementById("modalConfirm");
+if (modalConfirm) {
+    let urlConfirm = "";
+    const btnConfirm = document.getElementById("confirmModal");
+
+    const toggleShowModal = () => {
+        modalConfirm.classList.toggle("open-modal");
+    };
+
+    const handleConfirmModal = (e, urlAttrConfirm) => {
+        e.preventDefault();
+        urlConfirm = urlAttrConfirm;
+        toggleShowModal();
+    };
+
+    const toggleOpenModal = document.querySelectorAll(".toggleOpenModal");
+    toggleOpenModal.forEach((elementModalToggle) => {
+        let urlAttrConfirm = elementModalToggle.getAttribute("data-url");
+        elementModalToggle.addEventListener("click", (e) => handleConfirmModal(e, urlAttrConfirm));
+    });
+
+    btnConfirm.addEventListener("click", function (e) {
+        e.preventDefault();
+        window.location.href = urlConfirm;
+    });
+}
