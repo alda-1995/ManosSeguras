@@ -22,3 +22,58 @@
         }
     </div>
 }
+
+@if (User.IsInRole("Admin"))
+{
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="flex flex-col">
+            <h3 class="size-medium mb-4">Usuarios nuevos</h3>
+            <ul class="flex flex-col divide-y">
+                <li>
+                    <div class="flex flex-row py-2">
+                        <div class="flex-shrink-0 mr-2">
+                            <img class="rounded-md w-[40px] h-[40px] object-cover"
+                                 src="~/img/profile-default.png"
+                                 alt="perfil img" />
+                        </div>
+                        <div class="flex flex-col flex-1">
+                            <p class="parrafo text-neutral">Aldair Reyes Sanchez</p>
+                            <p class="size-small text-grayopacity">Plomero</p>
+                        </div>
+                        <div class="flex-1 px-4">
+                            <div class="flex flex-col">
+                                <p class="parrafo text-neutral">Oct 16, 2024</p>
+                                <p class="size-small text-grayopacity">15:00pm</p>
+                            </div>
+                        </div>
+                        <div class="flex-shrink-0">
+                            <a href="#" class="btn-secondary small">Detalle</a>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="flex flex-row py-2">
+                        <div class="flex-shrink-0 mr-2">
+                            <img class="rounded-md w-[40px] h-[40px] object-cover"
+                                 src="~/img/profile-default.png"
+                                 alt="perfil img" />
+                        </div>
+                        <div class="flex flex-col flex-1">
+                            <p class="parrafo text-neutral">Aldair Reyes Sanchez</p>
+                            <p class="size-small text-grayopacity">Plomero</p>
+                        </div>
+                        <div class="flex-1 px-4">
+                            <div class="flex flex-col">
+                                <p class="parrafo text-neutral">Oct 16, 2024</p>
+                                <p class="size-small text-grayopacity">15:00pm</p>
+                            </div>
+                        </div>
+                        <div class="flex-shrink-0">
+                            <a href="#" class="btn-secondary small">Detalle</a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+}

@@ -33,7 +33,8 @@ module.exports = {
                 warning: "#F39C12",
                 danger: "#E74C3C",
                 opacity100: "#6e6d7a",
-                facebook: "#1877f2"
+                facebook: "#1877f2",
+                twitter: "#1da1f2"
             }
         },
     },

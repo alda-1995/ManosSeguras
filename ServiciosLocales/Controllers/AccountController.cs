@@ -49,6 +49,13 @@ namespace ServiciosLocales.Controllers
             return View();
         }
 
+        [HttpGet]
+        [AllowAnonymous]
+        public IActionResult DetailProfile()
+        {
+            return View();
+        }
+
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> SaveProfile(ProfileViewModel profileView)

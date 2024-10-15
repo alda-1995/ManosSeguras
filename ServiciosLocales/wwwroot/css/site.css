@@ -272,3 +272,18 @@ body {
 .open-modal{
     @apply !fixed !flex;
 }
+
+.text-gradient-primary {
+    background: linear-gradient(to right, #1295B7 0%, #E0C7AB 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    @apply bg-primary;
+}
+
+.wisyng-display ul {
+    @apply list-disc list-inside;
+}
+
+.social-instagram{
+    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+}
