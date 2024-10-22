@@ -21,13 +21,18 @@ namespace DB.Models
         public string? Address { get; set; }
         public bool ShowPhoneNumberPublicly { get; set; }
         public bool ShowAddressPublicly { get; set; }
-
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+        [Column(TypeName = "decimal(18, 2)")]
+        public decimal? MinPrice { get; set; }
+        [Column(TypeName = "decimal(18, 2)")]
+        public decimal? MaxPrice { get; set; }
+
+        public bool IsActive { get; set; } = true;
+
         [ForeignKey(nameof(User))]
         public string UserId { get; set; }
         [ForeignKey(nameof(Category))]
         public int CategoryId { get; set; }
-
         public byte[]? ProfileImageUrl { get; set; }
         public virtual ApplicationUser User { get; set; }
         public Category Category { get; set; }

@@ -17,5 +17,6 @@ namespace DB
         public virtual DbSet<UserProfile> UserProfiles { get; set; }
 
         public virtual DbSet<Category> Category { get; set; }
+        public virtual DbSet<SocialProfile> SocialProfiles { get; set; }
     }
 }
