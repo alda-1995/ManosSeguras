@@ -1,0 +1,50 @@
+﻿@model Services.ViewModels.ProfileImageViewModel;
+@{
+    Layout = "_LayoutDrawer";
+}
+<ul class="list-breadcrum">
+    <li>
+        <a asp-action="Index" asp-controller="Dashboard" class="breadcrum">
+            Inicio
+            <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>chevron-right</title><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" /></svg>
+        </a>
+    </li>
+    <li>
+        <a asp-action="Profile" asp-controller="Account" class="breadcrum">
+            Perfil
+            <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>chevron-right</title><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" /></svg>
+        </a>
+    </li>
+    <li>
+        <div class="breadcrum active">Subir tu foto</div>
+    </li>
+</ul>
+<div class="max-w-xl">
+    <div class="flex flex-col">
+        <h2 class="size-secondary text-neutral mb-6 md:mb-8">Actualizar foto de perfil</h2>
+        <form asp-action="UpdateImageProfile" asp-controller="Account" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="errors-list"></div>
+            <div class="flex flex-col mb-4 drapzone-parent">
+                <p class="font-button font-bold block mb-2">Imagen <span class="label-required">(Opcional)</span></p>
+                <label for="ImageFile" class="dragFiles relative w-full h-[150px] flex justify-center items-center border border-dashed border-primary rounded">
+                    <span class="">Sube tu imagen: arrastra, suelta o haz clic aquí.</span>
+                    <input data-size-max="2" accept=".png, .jpeg, .jpg" class="sr-only" asp-for="ImageFile" type="file" />
+                </label>
+                <div class="preview-files"></div>
+                <span asp-validation-for="ImageFile" class="label-required"></span>
+            </div>
+            <div class="mt-8 flex flex-wrap gap-4">
+                <button type="submit" class="btn-primary">Guardar</button>
+                <a asp-action="Profile" asp-controller="Account" class="btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+@section BeforeScripts {
+    <script src="~/js/customDragFile.js"></script>
+}
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

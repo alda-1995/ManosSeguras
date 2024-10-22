@@ -82,3 +82,32 @@ if (modalConfirm) {
         window.location.href = urlConfirm;
     });
 }
+
+const btnToggles = document.querySelectorAll("[data-target-toggle]");
+if (btnToggles.length > 0) {
+    btnToggles.forEach(btn => {
+        btn.addEventListener("click", function (e) {
+            e.preventDefault();
+            let attrId = btn.getAttribute("data-target-toggle");
+            let targetToggle = document.getElementById(attrId);
+            targetToggle.classList.toggle("hidden");
+        });
+    });
+
+    const toggleOptions = document.querySelectorAll(".toggleOptions");
+    function handleClickOutside(event) {
+        const isClickInside = Array.from(toggleOptions).some(option => option.contains(event.target)) ||
+            Array.from(btnToggles).some(btn => btn.contains(event.target));
+
+        if (!isClickInside) {
+            toggleOptions.forEach(option => {
+                if (!option.classList.contains("hidden")) {
+                    console.log("entraaqui");
+                    option.classList.toggle("hidden");
+                }
+            });
+        }
+    }
+
+    document.addEventListener("click", handleClickOutside);
+}

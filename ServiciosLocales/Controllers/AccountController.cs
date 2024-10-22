@@ -33,10 +33,12 @@ namespace ServiciosLocales.Controllers
             }
 
             var detailProfile = await _account.GetProfileByUserId(idUser);
-            if (detailProfile != null)
+            if (detailProfile == null)
             {
-                responseUserProfile.ImageUrl = detailProfile.ImageUrl;
+                TempData["ErrorGlobal"] = "Te invitamos a crear tu perfil.";
+                return RedirectToAction("Index", "Dashboard");
             }
+            responseUserProfile.ImageUrl = detailProfile.ImageUrl;
             return View(responseUserProfile);
         }
 
@@ -76,8 +78,12 @@ namespace ServiciosLocales.Controllers
             return View("CreateProfile", profileView);
         }
 
-        [HttpGet]
         public IActionResult UploadProfileImage()
+        {
+            return View();
+        }
+
+        public IActionResult ChangeImageProfile()
         {
             return View();
         }
@@ -96,7 +102,7 @@ namespace ServiciosLocales.Controllers
                     ModelState.AddModelError("", response.message);
                     return View("UploadProfileImage", profileImage);
                 }
-                TempData["SuccessGlobal"] = "Se actualizó tu imagen del perfil correctamente.";
+                TempData["SuccessGlobal"] = "Se subiò tu imagen del perfil correctamente.";
                 return RedirectToAction("Index", "Dashboard");
             }
             return View("UploadProfileImage", profileImage);

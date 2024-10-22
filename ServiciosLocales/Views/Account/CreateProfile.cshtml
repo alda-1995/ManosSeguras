@@ -5,46 +5,108 @@
 @section Styles {
     <link rel="stylesheet" href="~/css/quillsnow.css" />
 }
-<div class="flex flex-col max-w-xl">
-    <h2 class="size-secondary text-neutral mb-6 md:mb-8">Información personal</h2>
+<div class="flex flex-col">
+    <h2 class="size-secondary text-neutral mb-6 md:mb-8">Crear Perfil</h2>
     <form asp-action="SaveProfile" asp-controller="Account" novalidate>
         <div asp-validation-summary="ModelOnly" class="errors-list"></div>
-        <div class="flex flex-col mb-4">
-            <label class="font-button font-bold block mb-2">Categoria <span class="label-required">(requerido)</span></label>
-            <select class="select-primary" asp-for="CategoryId" asp-items="ViewBag.Categories">
-                <option disabled selected>Elige la categoría</option>
-            </select>
-            <span asp-validation-for="CategoryId" class="label-required"></span>
-        </div>
-        <div class="flex flex-col mb-4">
-            <label class="font-button font-bold block mb-2">Descripción <span class="label-required">(requerido)</span></label>
-            <div id="descriptionWysing">
+        <div class="flex flex-col md:flex-row">
+            <div class="md:flex-shrink-0 max-w-md">
+                <p class="size-medium font-bold mb-2 text-primary">Información general</p>
+                <p class="size-small text-opacity100 mb-4">Los datos nos permiten conocerte mejor al brindarnos detalles sobre la categoría que elijas, junto con una descripción de tus experiencias y habilidades.</p>
             </div>
-            <textarea class="textarea-primary hidden" asp-for="Description"></textarea>
-            <span asp-validation-for="Description" class="label-required"></span>
+            <div class="md:flex-1 md:px-[5%] xl:px-[8%]">
+                <div class="flex flex-col mb-4">
+                    <label class="font-button font-bold block mb-2">Categoria <span class="label-required">(requerido)</span></label>
+                    <div class="relative">
+                        <select class="select-primary" asp-for="CategoryId" asp-items="ViewBag.Categories">
+                            <option disabled selected>Elige la categoría</option>
+                        </select>
+                        <div class="absolute top-1/2 right-3 -translate-y-1/2 pointer-events-none">
+                            <svg class="w-5 h-5 text-opacity100" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                            </svg>
+                        </div>
+                    </div>
+                    <span asp-validation-for="CategoryId" class="label-required"></span>
+                </div>
+                <div class="flex flex-col mb-4">
+                    <label class="font-button font-bold block mb-2">Descripción <span class="label-required">(requerido)</span></label>
+                    <p class="size-small text-opacity100 mb-2">500 cáracteres maximo</p>
+                    <div id="descriptionWysing">
+                    </div>
+                    <input type="hidden" asp-for="Description" />
+                    <span asp-validation-for="Description" class="label-required"></span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 md:gap-4">
+                    <div class="flex flex-col mb-4">
+                        <label class="font-button font-bold block mb-2">Precio Mínimo <span class="label-required">(opcional)</span></label>
+                        <input asp-for="Address" type="text" class="input-primary" placeholder="$" />
+                        <span asp-validation-for="Address" class="label-required"></span>
+                    </div>
+                    <div class="flex flex-col mb-4">
+                        <label class="font-button font-bold block mb-2">Precio Máximo <span class="label-required">(opcional)</span></label>
+                        <input asp-for="Address" type="text" class="input-primary" placeholder="$" />
+                        <span asp-validation-for="Address" class="label-required"></span>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="flex flex-col mb-4">
-            <label class="font-button font-bold block mb-2">Dirección <span class="label-required">(opcional)</span></label>
-            <input asp-for="Address" type="text" class="input-primary" placeholder="escribe tu nombre completo" />
-            <span asp-validation-for="Address" class="label-required"></span>
+        <hr class="my-4" />
+        <div class="flex flex-col md:flex-row">
+            <div class="md:flex-shrink-0 max-w-md">
+                <p class="size-medium font-bold mb-2 text-primary">Datos de contacto</p>
+                <p class="size-small text-opacity100 mb-4">Los datos proporcionados estarán disponibles públicamente para que el público pueda contactarte.</p>
+            </div>
+            <div class="md:flex-1 md:px-[5%] xl:px-[8%]">
+                <div class="flex flex-col mb-4">
+                    <label class="font-button font-bold block mb-2">Dirección <span class="label-required">(opcional)</span></label>
+                    <input asp-for="Address" type="text" class="input-primary" placeholder="escribe tu nombre completo" />
+                    <span asp-validation-for="Address" class="label-required"></span>
+                </div>
+                <label class="radio-parent mb-4">
+                    <input type="checkbox" asp-for="ShowAddressPublicly" class="peer">
+                    <span class="block circle-button peer-checked:bg-primary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full after:content-['']"></span>
+                    <span class="ml-4 inline-block font-button font-bold text-neutral">Permitir que mi dirección sea visible públicamente.</span>
+                </label>
+                <div class="flex flex-col mb-4">
+                    <label class="font-button font-bold block mb-2">Numero de télefono <span class="label-required">(opcional)</span></label>
+                    <input asp-for="PhoneNumber" type="text" class="input-primary" placeholder="escribe tu nombre completo" />
+                    <span asp-validation-for="PhoneNumber" class="label-required"></span>
+                </div>
+                <label class="radio-parent mb-4">
+                    <input type="checkbox" asp-for="ShowPhoneNumberPublicly" class="peer" />
+                    <span class="block circle-button peer-checked:bg-primary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full after:content-['']"></span>
+                    <span class="ml-4 inline-block font-button font-bold text-neutral">Permitir que mi número de teléfono sea visible públicamente.</span>
+                </label>
+            </div>
         </div>
-        <label class="radio-parent mb-4">
-            <input type="checkbox" asp-for="ShowAddressPublicly" class="peer">
-            <span class="block circle-button peer-checked:bg-primary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full after:content-['']"></span>
-            <span class="ml-4 inline-block font-button font-bold text-neutral">Permitir que mi dirección sea visible públicamente.</span>
-        </label>
-        <div class="flex flex-col mb-4">
-            <label class="font-button font-bold block mb-2">Numero télefono <span class="label-required">(opcional)</span></label>
-            <input asp-for="PhoneNumber" type="text" class="input-primary" placeholder="escribe tu nombre completo" />
-            <span asp-validation-for="PhoneNumber" class="label-required"></span>
+        <hr class="my-4" />
+        <div class="flex flex-col md:flex-row">
+            <div class="md:flex-shrink-0 max-w-md">
+                <p class="size-medium font-bold mb-2 text-primary">Redes personales</p>
+                <p class="size-small text-opacity100 mb-4">Te invitamos a compartir tus redes sociales para que el público pueda encontrarte y contactarte fácilmente.</p>
+            </div>
+            <div class="md:flex-1 md:px-[5%] xl:px-[8%]">
+                <div class="flex flex-col mb-4">
+                    <label class="font-button font-bold block mb-2">Facebook <span class="label-required">(opcional)</span></label>
+                    <input asp-for="Address" type="text" class="input-primary" placeholder="https://www.facebook.com/" />
+                    <span asp-validation-for="Address" class="label-required"></span>
+                </div>
+                <div class="flex flex-col mb-4">
+                    <label class="font-button font-bold block mb-2">Twitter <span class="label-required">(opcional)</span></label>
+                    <input asp-for="Address" type="text" class="input-primary" placeholder="https://www.twitter.com/" />
+                    <span asp-validation-for="Address" class="label-required"></span>
+                </div>
+                <div class="flex flex-col mb-4">
+                    <label class="font-button font-bold block mb-2">Instagram <span class="label-required">(opcional)</span></label>
+                    <input asp-for="Address" type="text" class="input-primary" placeholder="https://www.instagram.com/" />
+                    <span asp-validation-for="Address" class="label-required"></span>
+                </div>
+            </div>
         </div>
-        <label class="radio-parent mb-4">
-            <input type="checkbox" asp-for="ShowPhoneNumberPublicly" class="peer" />
-            <span class="block circle-button peer-checked:bg-primary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full after:content-['']"></span>
-            <span class="ml-4 inline-block font-button font-bold text-neutral">Permitir que mi número de teléfono sea visible públicamente.</span>
-        </label>
-        <div class="mt-8">
+        <div class="mt-8 flex gap-4">
             <button type="submit" class="btn-primary">Guardar</button>
+            <a asp-action="Index" asp-controller="Dashboard" class="btn-secondary">Cancelar</a>
         </div>
     </form>
 </div>

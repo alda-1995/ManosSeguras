@@ -70,6 +70,17 @@ namespace Services.Servicio
             }
         }
 
+        public async Task<bool> ProfileExists(string idUser)
+        {
+            try
+            {
+                return await _bdContext.UserProfiles.AnyAsync(u => u.UserId == idUser);
+            }
+            catch (Exception ex) {
+                return false;
+            }
+        }
+
         public async Task<(bool result, string message)> UpdateImage(byte[]? imgByte, string idUser)
         {
             try

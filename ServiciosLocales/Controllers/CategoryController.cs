@@ -52,6 +52,15 @@ namespace ServiciosLocales.Controllers
             return View(categoryResponse);
         }
 
+        public async Task<IActionResult> DetailCategory(int? id) {
+            if (id == null)
+            {
+                return NotFound();
+            }
+            var categoryResponse = await _category.DetailCategory(id);
+            return View(categoryResponse);
+        }
+
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> UpdateCategory(CategoryViewModel categoryView) {
@@ -81,6 +90,15 @@ namespace ServiciosLocales.Controllers
             }
             TempData["SuccessGlobal"] = "Se eliminó la categoría correctamente.";
             return RedirectToAction("Index", "Category");
+        }
+
+        [AllowAnonymous]
+        public IActionResult ListProfilesByCategory() {
+            //if (string.IsNullOrEmpty(filter))
+            //{
+            //    return NotFound();
+            //}
+            return View();
         }
     }
 }

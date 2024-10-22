@@ -1,10 +1,10 @@
 ﻿@model Services.ViewModels.DrawerMenuViewModel;
 
 <div class="relative">
-    <div class="drawer-menu cursor-pointer font-button w-[50px] h-[50px] rounded-full bg-primary text-white flex items-center justify-center">
+    <button type="button" data-target-toggle="drawerMenu" class=" cursor-pointer font-button w-[50px] h-[50px] rounded-full bg-primary text-white flex items-center justify-center">
         @Model.FirstLetter
-    </div>
-    <div class="content-drawer-menu hidden fixed md:absolute w-full md:w-[300px] top-[82px] md:top-full right-0 bg-white md:mt-6">
+    </button>
+    <div id="drawerMenu" class="toggleOptions hidden fixed md:absolute w-full md:w-[300px] top-[82px] md:top-full right-0 bg-white md:mt-6">
         <div class="p-8 md:p-6 border-b border-b-bordercolor md:border md:border-bordercolor md:rounded-md">
             <a asp-action="Profile" asp-controller="Account" class="flex flex-col items-center text-center">
                 <div class="size-primary mb-4 w-[80px] h-[80px] rounded-full bg-primary text-white flex items-center justify-center">
@@ -14,13 +14,13 @@
             </a>
             <ul class="mt-4 list-none flex flex-col">
                 <li>
-                    <a asp-action="Index" asp-controller="Dashboard" class="size-medium link-menu-float">Escritorio</a>
+                    <a asp-action="Index" asp-controller="Dashboard" class="font-menu-link link-menu-float">Perfil</a>
                 </li>
                 <li>
-                    <a asp-action="Profile" asp-controller="Account" class="size-medium link-menu-float">Mi Perfil</a>
+                    <a asp-action="Profile" asp-controller="Account" class="font-menu-link link-menu-float">Administrar cuenta</a>
                 </li>
                 <li>
-                    <a asp-action="SignOutUser" asp-controller="Auth" class="link-menu-float">Salir</a>
+                    <a asp-action="SignOutUser" asp-controller="Auth" class="font-menu-link link-menu-float">Salir</a>
                 </li>
             </ul>
         </div>

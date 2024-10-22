@@ -2,26 +2,10 @@
 @{
     Layout = "_LayoutDrawer";
 }
-<ul class="list-breadcrum">
-    <li>
-        <a asp-action="Index" asp-controller="Dashboard" class="breadcrum">
-            Inicio
-            <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>chevron-right</title><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" /></svg>
-        </a>
-    </li>
-    <li>
-        <a asp-action="Profile" asp-controller="Account" class="breadcrum">
-            Perfil
-            <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>chevron-right</title><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" /></svg>
-        </a>
-    </li>
-    <li>
-        <div class="breadcrum active">Subir tu foto</div>
-    </li>
-</ul>
 <div class="max-w-xl">
     <div class="flex flex-col">
-        <h2 class="size-secondary text-neutral mb-6 md:mb-8">Subir foto de perfil</h2>
+        <h2 class="size-secondary text-neutral mb-6 md:mb-8">¿Te gustaría subir tu foto de perfil?</h2>
+         <p class="size-small text-opacity100 mb-4">Una buena foto de perfil genera confianza y credibilidad. ¡Haz que las personas conecten mejor contigo desde el primer vistazo!</p>
         <form asp-action="UpdateImageProfile" asp-controller="Account" enctype="multipart/form-data">
             <div asp-validation-summary="ModelOnly" class="errors-list"></div>
             <div class="flex flex-col mb-4 drapzone-parent">
@@ -34,8 +18,8 @@
                 <span asp-validation-for="ImageFile" class="label-required"></span>
             </div>
             <div class="mt-8 flex flex-wrap gap-4">
-                <button type="submit" class="btn-primary">Guardar</button>
-                <a asp-action="Profile" asp-controller="Account" class="btn-secondary">Omitir</a>
+                <button type="submit" class="btn-primary">Subir</button>
+                <a asp-action="Index" asp-controller="Dashboard" class="btn-secondary">Omitir</a>
             </div>
         </form>
     </div>

@@ -19,7 +19,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25m18 0A2.25 2.25 0 0 0 18.75 3H5.25A2.25 2.25 0 0 0 3 5.25m18 0V12a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 12V5.25" />
                         </svg>
                     </div>
-                    <span>Escritorio</span>
+                    <span>Perfil</span>
                 </a>
             </li>
             <li>
@@ -29,7 +29,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
                         </svg>
                     </div>
-                    <span>Perfil</span>
+                    <span>Administrar cuenta</span>
                 </a>
             </li>
             @if (User.IsInRole("Admin"))
@@ -40,6 +40,16 @@
                             <svg class="w-6 h-6 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>folder-outline</title><path d="M20,18H4V8H20M20,6H12L10,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V8C22,6.89 21.1,6 20,6Z" /></svg>
                         </div>
                         <span>Categorías</span>
+                    </a>
+                </li>
+                <li>
+                    <a asp-action="Index" asp-controller="User" class="inline-flex items-center font-menu group transition-all duration-300">
+                        <div class="mr-4 h-9 w-9 flex items-center justify-center rounded-md bg-primaryTransparent group-hover:bg-primary group-hover:text-white">
+                            <svg class="w-6 h-6 stroke-current" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" />
+                            </svg>
+                        </div>
+                        <span>Usuarios</span>
                     </a>
                 </li>
             }
@@ -58,14 +68,18 @@
 
 <div class="plast-menu bg-slate-300/20 backdrop-blur-sm hidden fixed top-0 left-0 h-screen w-full z-[20]"></div>
 
-<div class="fixed top-0 left-0 w-full z-50 lg:hidden">
+
+<nav class="lg:hidden bg-white fixed top-0 left-0 w-full border-b z-[50]">
     <div class="container">
-        <div class="h-[80px] flex items-center justify-end">
-            <button type="button" class="hamburguer-menu h-16 w-16 flex items-center justify-center rounded-full bg-neutral">
-                <svg class="stroke-white w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+        <div class="flex items-center justify-between h-[80px]">
+            <a asp-action="Index" asp-controller="Home" class="max-w-[180px] md:max-w-[200px]">
+                <img src="~/img/logo.png" alt="logo manos expertas" />
+            </a>
+            <button type="button" class="hamburguer-menu h-[50px] w-[50px] flex items-center justify-center rounded-md border-primary border">
+                <svg class="stroke-primary w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 9h16.5m-16.5 6.75h16.5" />
                 </svg>
             </button>
         </div>
     </div>
-</div>
+</nav>

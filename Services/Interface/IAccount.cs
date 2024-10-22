@@ -1,9 +1,4 @@
 ﻿using Services.ViewModels;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Services.Interface
 {
@@ -15,5 +10,6 @@ namespace Services.Interface
         Task<DetailsProfileUserViewModel?> GetProfileByUserId(string userId);
 
         Task<(bool result, string message)> UpdateImage(byte[]? imgByte, string idUser);
+        Task<bool> ProfileExists(string idUser);
     }
 }

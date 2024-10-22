@@ -1,29 +1,53 @@
 ﻿@{
     ViewData["Title"] = "Inicio";
 }
-<div class="pt-[100px] md:pt-[120px] pb-20 relative">
+<section class="pt-[100px] md:pt-[120px] pb-24 relative">
     <div class="container">
         <div class="max-w-2xl">
             <div class="flex flex-col">
-                <h1 class="text-[52px] font-medium md:text-[58px] text-primary">Manos expertas</h1>
+                <h1 class="font-big text-primary mb-4">Manos expertas</h1>
                 <h2 class="text-gradient-primary size-primary mb-4 md:mb-8">¡Únete o conoce a nuestra comunidad de trabajadores en plomería, medicina, y muchos otros servicios!</h2>
                 <p class="text-neutral size-medium">¿Conoces a alguien que quiera darse a conocer en nuestra comunidad de trabajadores? ¡Invítalo a unirse y compartir su talento con nosotros!</p>
                 <div class="mt-8">
-                    <a href="#" class="btn-primary">Unirme a la comunidad</a>
+                    <a asp-action="Register" asp-controller="Auth" class="btn-primary">Unirme a la comunidad</a>
                 </div>
             </div>
         </div>
     </div>
-    <div class="absolute bottom-0 right-[5%] w-[180px]">
+    <div class="absolute -bottom-[8%] md:bottom-[5%] right-[5%] w-[140px] sm:w-[180px]">
         <img src="img/form-maks.svg" class="max-w-full" />
     </div>
-</div>
-<div class="py-16 md:pb-28">
+</section>
+<section class="py-8 md:pb-14">
+    <div class="container">
+        <div class="grid grid-cols-1 lg:grid-cols-2">
+            <div class="flex flex-col mb-6 lg:mb-0 lg:pr-24">
+                <h2 class="size-secondary mb-4 md:mb-8">Acerca de nosotros</h2>
+                <p class="text-neutral size-medium">Esta plataforma está diseñada para conectar a trabajadores de diversas áreas, como plomería, medicina, electricidad y más, con personas que buscan sus servicios. Nuestro objetivo es impulsar el trabajo, brindándoles visibilidad y oportunidades laborales, mientras ayudamos a las personas a encontrar de manera rápida y sencilla a los trabajadores que necesitan para resolver sus problemas. Queremos ser el puente que une a quienes ofrecen su talento y dedicación con quienes requieren soluciones profesionales.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="bg-accent p-6 md:p-8 text-white rounded-md flex flex-col items-center text-center justify-center">
+                    <p class="font-bold text-[58px] mb-2">+200</p>
+                    <p class="parrafo">Alcanzar la meta de perfiles registrados.</p>
+                </div>
+                <div class="bg-accent p-6 md:p-8 text-white rounded-md flex flex-col items-center text-center justify-center">
+                    <p class="font-bold text-[58px] mb-2">+500</p>
+                    <p class="parrafo">Usuarios activos.</p>
+                </div>
+                <div class="bg-accent p-6 md:p-8 text-white rounded-md flex flex-col items-center text-center justify-center">
+                    <p class="font-bold text-[58px] mb-2">1º</p>
+                    <p class="parrafo">Convertirnos en su primera opción.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="py-16 md:pb-28">
     <div class="container">
         <div class="max-w-xl">
             <h2 class="size-secondary mb-6 md:mb-8">Únete a nuestra comunidad de trabajadores y descubre todos los beneficios que tenemos para ti</h2>
         </div>
-        <div class="grid grid-cols-1 gap-4 md:gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div class="grid grid-cols-1 gap-4 md:gap-8 sm:grid-cols-2 lg:grid-cols-3">
             <div class="card-beneficiet">
                 <div class="bg-black flex justify-center items-center w-8 h-8 rounded-full mb-4 md:mb-6">
                     <svg class="w-5 h-5 fill-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>eye-outline</title><path d="M12,9A3,3 0 0,1 15,12A3,3 0 0,1 12,15A3,3 0 0,1 9,12A3,3 0 0,1 12,9M12,4.5C17,4.5 21.27,7.61 23,12C21.27,16.39 17,19.5 12,19.5C7,19.5 2.73,16.39 1,12C2.73,7.61 7,4.5 12,4.5M3.18,12C4.83,15.36 8.24,17.5 12,17.5C15.76,17.5 19.17,15.36 20.82,12C19.17,8.64 15.76,6.5 12,6.5C8.24,6.5 4.83,8.64 3.18,12Z" /></svg>
@@ -47,19 +71,23 @@
             </div>
         </div>
     </div>
-</div>
-<div class="pb-16 md:pb-28">
-    <div class="min-h-[400px]">
+</section>
+<section class="pt-[280px] pb-16 md:pb-28 relative">
+    <div class="absolute right-0 top-0 flex justify-center gap-2 md:gap-8 w-full -translate-y-[22%]">
+        <img src="~/img/social-media.png" alt="social media img" class="max-w-[120px] sm:max-w-[350px]" />
+        <img src="~/img/mention.png" alt="mention img" class="hidden md:block max-w-[120px] sm:max-w-[350px]" />
+    </div>
+    <div class="min-h-[500px]">
         <div class="container">
-            <h2 class="size-secondary mb-4 md:mb-6">Conoce nuestra comunidad</h2>
+            <h2 class="size-secondary mb-4">Conoce nuestra comunidad</h2>
             <p class="parrafo text-neutral mb-6 md:mb-8">Contamos con una amplia gama de personas en diferentes servicios.</p>
-          @*   <div class="mb-6 md:mb-8">
+            <div class="mb-6 md:mb-8">
                 <ul class="links-category">
                     <li>
-                        <a href="" class="active">Populares</a>
+                        <a href="" class="active">Aleatorio</a>
                     </li>
                     <li>
-                        <a href="">Plomeria</a>
+                        <a asp-action="ListProfilesByCategory" asp-controller="Category">Plomeria</a>
                     </li>
                     <li>
                         <a href="">Medicina</a>
@@ -68,34 +96,51 @@
                         <a href="">Otros</a>
                     </li>
                 </ul>
-            </div> *@
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
                 <a asp-action="DetailProfile" asp-controller="Account" class="p-4 md:p-6 lg:py-8 rounded-md border border-primaryTransparent relative">
-                    <div class="flex flex-col md:flex-row-reverse mb-4">
+                    <div class="flex flex-row mb-4">
                         <div class="h-16 w-16 rounded-md">
-                            <img src="img/perfil.jpeg" alt="img perfil" />
+                            <img src="img/perfil.jpeg" class="h-full w-full object-cover" alt="img perfil" />
                         </div>
-                        <div class="md:flex-1 md:pr-4">
-                            <h3 class="size-medium mb-2">Plomeria</h3>
-                            <p class="parrafo">Aldair Reyes Sánchez</p>
-                        </div>
-                    </div>
-                    <div class="flex flex-col">
-                        <div class="text-neutral size-small mb-2 wisyng-display">
-                            <ul>
-                                <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>
-                                <li>Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</li>
-                                <li>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</li>
-                                <li>Ex ea commodo consequat.</li>
-                            </ul>
+                        <div class="flex-1 pl-4">
+                            <h3 class="size-medium mb-2 text-primary">Plomeria</h3>
+                            <p class="parrafo text-neutral">Aldair Reyes Sánchez</p>
                         </div>
                     </div>
                     <div class="mt-4">
-                        <BtnPrimary textBtn="Conocer más" typeBtn="btn-secondary" />
+                        <div class="btn-secondary">Conocer más</div>
                     </div>
                     <div class="absolute bottom-0 right-0 w-full h-[4px] bg-gradient-card-bottom"></div>
                 </a>
             </div>
         </div>
     </div>
-</div>
+</section>
+@* <section class="w-full">
+    <div class="max-w-xl mx-auto">
+        <div class="flex flex-col items-center text-center">
+            <div class="mb-6 md:mb-8">
+                <img src="~/img/socials.png" class="max-w-[340px]" alt="img socials" />
+            </div>
+            <p class="text-primary size-primary mb-4">Con tu ayuda, podemos llegar a más personas.</p>
+            <p class="text-neutral size-medium">Comparte nuestra página en tus redes sociales y únete a nuestra causa.</p>
+        </div>
+    </div>
+</section> *@
+<section class="pb-16 md:pb-28">
+    <div class="container">
+        <div class="relative">
+            <div class="absolute right-0 top-0 -translate-y-[50%]">
+                <img src="~/img/marketingvoice.png" class="max-w-[300px] md:max-w-[400px]" alt="img voice" />
+            </div>
+            <div class="rounded-md p-6 md:p-8 bg-accent flex flex-col items-center justify-center text-center min-h-[500px] max-w-[1000px] mx-auto">
+                <h2 class="text-white mb-6 md:mb-8 size-primary">La mejor comunidad de trabajadores </h2>
+                <p class="text-white size-secondary">Aquí, juntos impulsamos el desarrollo, compartimos tu experiencia y brindamos herramientas para alcanzar el éxito.</p>
+                <div class="mt-8 md:mt-12">
+                    <a asp-action="Register" asp-controller="Auth" class="btn-secondary white">Unirme a la comunidad</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
