@@ -12,7 +12,7 @@ namespace DB.Models
         [MaxLength(300)]
         public string Platform { get; set; }
         [MaxLength(200)]
-        public string Url { get; set; }
+        public string? Url { get; set; }
         [ForeignKey(nameof(UserProfile))]
         public int ProfileId { get; set; }
         public virtual UserProfile UserProfile { get; set; }

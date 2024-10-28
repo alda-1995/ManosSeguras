@@ -33,6 +33,8 @@ namespace Services.Servicio
                     PhoneNumber = profileView.PhoneNumber,
                     ShowAddressPublicly = profileView.ShowAddressPublicly,
                     ShowPhoneNumberPublicly = profileView.ShowPhoneNumberPublicly,
+                    MaxPrice = decimal.TryParse(profileView.MaxPrice, System.Globalization.NumberStyles.AllowDecimalPoint, System.Globalization.CultureInfo.InvariantCulture, out var maxPrice) ? (decimal?)Math.Round(maxPrice, 2) : null,
+                    MinPrice = decimal.TryParse(profileView.MinPrice, System.Globalization.NumberStyles.AllowDecimalPoint, System.Globalization.CultureInfo.InvariantCulture, out var minPrice) ? (decimal?)Math.Round(minPrice, 2) : null,
                     UserId = idUser
                 };
                 await _bdContext.UserProfiles.AddAsync(profileNew);
@@ -53,14 +55,16 @@ namespace Services.Servicio
                 var getProfileAccount = await _bdContext.UserProfiles.Where(p => p.UserId == userId)
                     .Select(p => new DetailsProfileUserViewModel
                     {
-                        Id = p.Id,
+                        IdProfile = p.Id,
                         Address = p.Address,
                         CategoryId = p.CategoryId,
                         PhoneNumber = p.PhoneNumber,
                         ShowAddressPublicly = p.ShowAddressPublicly,
                         ShowPhoneNumberPublicly = p.ShowPhoneNumberPublicly,
                         Description = p.Description,
-                        ImageUrl = p.ProfileImageUrl
+                        ImageUrl = p.ProfileImageUrl,
+                        MaxPrice = (p.MaxPrice.HasValue) ? p.MaxPrice.Value.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) : "",
+                        MinPrice = (p.MinPrice.HasValue) ? p.MinPrice.Value.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) : "",
                     }).FirstOrDefaultAsync();
                 return getProfileAccount;
             }
@@ -76,7 +80,8 @@ namespace Services.Servicio
             {
                 return await _bdContext.UserProfiles.AnyAsync(u => u.UserId == idUser);
             }
-            catch (Exception ex) {
+            catch (Exception ex)
+            {
                 return false;
             }
         }
@@ -102,22 +107,24 @@ namespace Services.Servicio
             }
         }
 
-        public async Task<(bool result, string message)> UpdateProfileMember(DetailsProfileUserViewModel detailsProfileUser)
+        public async Task<(bool result, string message)> UpdateProfileMember(ProfileViewModel profileView, int idProfile)
         {
             try
             {
-                var userUpdate = await _bdContext.UserProfiles.Where(u => u.Id == detailsProfileUser.Id).FirstOrDefaultAsync();
+                var userUpdate = await _bdContext.UserProfiles.Where(u => u.Id == idProfile).FirstOrDefaultAsync();
                 if (userUpdate == null)
                 {
                     return (false, ConstMessage.NotFound);
                 }
-                userUpdate.Address = detailsProfileUser.Address;
-                userUpdate.PhoneNumber = detailsProfileUser.PhoneNumber;
-                userUpdate.Description = detailsProfileUser.Description;
-                userUpdate.PhoneNumber = detailsProfileUser.PhoneNumber;
-                userUpdate.ShowPhoneNumberPublicly = detailsProfileUser.ShowPhoneNumberPublicly;
-                userUpdate.ShowAddressPublicly = detailsProfileUser.ShowAddressPublicly;
-                userUpdate.CategoryId = detailsProfileUser.CategoryId;
+                userUpdate.Address = profileView.Address;
+                userUpdate.PhoneNumber = profileView.PhoneNumber;
+                userUpdate.Description = profileView.Description;
+                userUpdate.PhoneNumber = profileView.PhoneNumber;
+                userUpdate.ShowPhoneNumberPublicly = profileView.ShowPhoneNumberPublicly;
+                userUpdate.ShowAddressPublicly = profileView.ShowAddressPublicly;
+                userUpdate.CategoryId = profileView.CategoryId;
+                userUpdate.MaxPrice = decimal.TryParse(profileView.MaxPrice, System.Globalization.NumberStyles.AllowDecimalPoint, System.Globalization.CultureInfo.InvariantCulture, out var maxPrice) ? (decimal?)Math.Round(maxPrice, 2) : null;
+                userUpdate.MinPrice = decimal.TryParse(profileView.MinPrice, System.Globalization.NumberStyles.AllowDecimalPoint, System.Globalization.CultureInfo.InvariantCulture, out var minPrice) ? (decimal?)Math.Round(minPrice, 2) : null;
 
                 _bdContext.UserProfiles.Update(userUpdate);
                 await _bdContext.SaveChangesAsync();

@@ -9,9 +9,8 @@ namespace Services.ViewModels
 {
     public class DetailsProfileUserViewModel
     {
-        public int Id { get; set; }
-        [Required(ErrorMessage = "La descripción es obligatoria.")]
-        [StringLength(500, ErrorMessage = "El maximo de caracteres permitidos son 500")]
+        public int IdProfile { get; set; }
+        public string ProfileName { get; set; }
         public string Description { get; set; }
         public byte[]? ImageUrl { get; set; }
         public string? PhoneNumber { get; set; }
@@ -19,5 +18,7 @@ namespace Services.ViewModels
         public bool ShowPhoneNumberPublicly { get; set; }
         public bool ShowAddressPublicly { get; set; }
         public int CategoryId { get; set; }
+        public string? MinPrice { get; set; }
+        public string? MaxPrice { get; set; }
     }
 }

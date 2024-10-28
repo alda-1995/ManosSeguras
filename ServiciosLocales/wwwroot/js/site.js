@@ -111,3 +111,13 @@ if (btnToggles.length > 0) {
 
     document.addEventListener("click", handleClickOutside);
 }
+
+
+//document.querySelectorAll('input[type="number"]').forEach(function (input) {
+//    input.addEventListener("input", function (e) {
+//        let value = parseFloat(e.target.value);
+//        if (!isNaN(value)) {
+//            e.target.value = value.toFixed(2);
+//        }
+//    });
+//});

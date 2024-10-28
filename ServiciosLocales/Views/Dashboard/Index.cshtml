@@ -1,26 +1,40 @@
-﻿@model Services.ViewModels.DashboardProfileViewModel;
+﻿@model Services.ViewModels.UserProfileViewModel;
 @{
     Layout = "_LayoutDrawer";
 }
 
 <div class="max-w-lg">
-    <h2 class="size-secondary text-neutral mb-4">Bienvenido <span class="text-primary">@ViewBag.FullName</span></h2>
+    <h2 class="size-secondary text-neutral mb-4">Bienvenido <span class="text-primary">@Model.FullName</span></h2>
     <p class="parrafo text-neutral mb-6 md:mb-8">La mejor comunidad para dar a conocer tus servicios</p>
 </div>
 @if (User.IsInRole("Member"))
 {
-    <div class="max-w-md">
-        @if (Model.DetailsProfileUser == null)
-        {
-            <div class="border border-bordercolor rounded-md flex flex-col p-4 md:p-8">
+    @if (Model.DetailsProfileUser == null)
+    {
+        <div class="max-w-md">
+            <div class="border border-neutral rounded-md flex flex-col p-4 md:p-8">
                 <h2 class="size-medium text-accent mb-4">Crear un perfil</h2>
                 <p class="parrafo text-neutral">Para continuar, completa la siguiente información.</p>
                 <div class="mt-4">
                     <a asp-action="CreateProfile" asp-controller="Account" class="btn-secondary">Comenzar</a>
                 </div>
             </div>
-        }
-    </div>
+        </div>
+    }
+    else
+    {
+        <div class="flex flex-col">
+            <div class="flex flex-col md:flex-row">
+                <div class="mb-4 md:flex-shrink-0 max-w-md">
+                    <p class="size-medium font-bold mb-2 text-primary">Agrega tus redes sociales</p>
+                    <p class="size-small text-opacity100 mb-4">Comparte tus redes sociales al publico, para alcanzar mayor visibilidad.</p>
+                </div>
+                <div class="md:flex-1 md:px-[5%] xl:px-[8%]">
+                    <a asp-action="SocialsProfile" asp-controller="Account" asp-route-id="@Model.DetailsProfileUser.IdProfile" class="btn-secondary">Administrar Redes Sociales</a>
+                </div>
+            </div>
+        </div>
+    }
 }
 
 @if (User.IsInRole("Admin"))

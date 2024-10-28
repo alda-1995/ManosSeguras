@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Services.Interface;
 using Services.ViewModels;
 using System.Security.Claims;
+using System.Security.Principal;
 
 namespace ServiciosLocales.Controllers
 {
@@ -21,17 +22,18 @@ namespace ServiciosLocales.Controllers
         public async Task<IActionResult> Index()
         {
             var idUser = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            var responseUser = await auth.GetUserById(idUser);
-            if (responseUser != null)
+            var responseUserProfile = await auth.GetUserById(idUser);
+            if (responseUserProfile == null)
             {
-                ViewBag.FullName = responseUser.FullName;
+                return View("NotFound");
             }
-            var responseProfile = await account.GetProfileByUserId(idUser);
-            var dataProfile = new DashboardProfileViewModel()
+
+            var detailProfile = await account.GetProfileByUserId(idUser);
+            if (detailProfile != null)
             {
-                DetailsProfileUser = responseProfile
-            };
-            return View(dataProfile);
+                responseUserProfile.DetailsProfileUser = detailProfile;
+            }
+            return View(responseUserProfile);
         }
     }
 }

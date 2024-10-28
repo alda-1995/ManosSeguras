@@ -11,9 +11,10 @@ namespace Services.ViewModels
 {
     public class ProfileImageViewModel
     {
+        [Required(ErrorMessage = "La imagen es requerida.")]
         [DataType(DataType.Upload)]
         [MaxFileSize(5 * 1024 * 1024)]
         [AllowedExtensions(new string[] { ".jpg", ".jpeg", ".png" })]
-        public IFormFile? ImageFile { get; set; }
+        public IFormFile ImageFile { get; set; }
     }
 }

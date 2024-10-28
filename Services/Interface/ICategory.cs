@@ -10,6 +10,7 @@ namespace Services.Interface
     public interface ICategory
     {
         Task<List<CategoryViewModel>> GetAllCategories();
+        Task<List<CategoryViewModel>> GetCategoriesByActive(bool isActive);
         Task<(bool result, string message)> AddCategory(CategoryViewModel categoryView);
         Task<CategoryViewModel?> DetailCategory(int ?id);
         Task<(bool result, string message)> UpdateCategory(CategoryViewModel categoryView);

@@ -29,7 +29,7 @@ namespace ServiciosLocales.ViewComponents
             var detailProfile = await _account.GetProfileByUserId(idUser);
             if (detailProfile != null)
             {
-                responseUserProfile.ImageUrl = detailProfile.ImageUrl;
+                responseUserProfile.DetailsProfileUser = detailProfile;
             }
             return View(responseUserProfile);
         }

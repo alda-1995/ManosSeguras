@@ -108,6 +108,23 @@ namespace Services.Servicio
             }
         }
 
+        public async Task<List<CategoryViewModel>> GetCategoriesByActive(bool isActive)
+        {
+            try
+            {
+                return await _bdContext.Category.Where(c => c.IsActive == isActive).Select(c => new CategoryViewModel
+                {
+                    Id = c.Id,
+                    Name = c.Name,
+                    IsActive = c.IsActive
+                }).ToListAsync();
+            }
+            catch (Exception ex)
+            {
+                return new List<CategoryViewModel>();
+            }
+        }
+
         public async Task<(bool result, string message)> UpdateCategory(CategoryViewModel categoryView)
         {
             try

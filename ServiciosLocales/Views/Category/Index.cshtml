@@ -25,9 +25,9 @@
             </tr>
         </thead>
         <tbody class="divide-y divide-y-primary parrafo">
-            <tr class="transition-all duration-300 hover:bg-primaryTransparent block sm:table-row">
-                @foreach (var cat in Model)
-                {
+            @foreach (var cat in Model)
+            {
+                <tr class="transition-all duration-300 hover:bg-primaryTransparent block sm:table-row">
                     <td data-th="Nombre" class="item-td">
                         @cat.Name
                     </td>
@@ -47,8 +47,8 @@
                             </a>
                         </div>
                     </td>
-                }
-            </tr>
+                </tr>
+            }
         </tbody>
     </table>
 </div>

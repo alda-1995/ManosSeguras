@@ -1,0 +1,59 @@
+﻿@model List<Services.ViewModels.SocialViewModel>;
+@{
+    Layout = "_LayoutDrawer";
+}
+<ul class="list-breadcrum">
+    <li>
+        <a asp-action="Index" asp-controller="Dashboard" class="breadcrum">
+            Inicio
+            <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>chevron-right</title><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" /></svg>
+        </a>
+    </li>
+    <li>
+        <a asp-action="Profile" asp-controller="Account" class="breadcrum">
+            Perfil
+            <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>chevron-right</title><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" /></svg>
+        </a>
+    </li>
+    <li>
+        <div class="breadcrum active">Redes personales</div>
+    </li>
+</ul>
+<div class="flex flex-col max-w-xl">
+    <p class="size-medium font-bold mb-2 text-primary">Redes personales</p>
+    <p class="size-small text-opacity100 mb-4">Te invitamos a compartir tus redes sociales para que el público pueda encontrarte y contactarte fácilmente.</p>
+    <form asp-action="UpdateSocialsAccount" asp-controller="Account" method="post" novalidate>
+        <input type="hidden" name="idProfile" value="@ViewData["Id"]" />
+        @for (var i = 0; i < Model.Count; i++)
+        {
+            <div class="flex flex-col mb-4">
+                @switch (Model[i].Platform)
+                {
+                    case "Facebook":
+                        <label class="font-button font-bold block mb-2">Facebook <span class="label-required">(opcional)</span></label>
+                        break;
+                    case "Instagram":
+                        <label class="font-button font-bold block mb-2">Instagram <span class="label-required">(opcional)</span></label>
+                        break;
+                    case "Twitter":
+                        <label class="font-button font-bold block mb-2">Twitter <span class="label-required">(opcional)</span></label>
+                        break;
+                }
+                <input asp-for="@Model[i].Url" type="text" class="input-primary" placeholder="https://www.example.com/" />
+                <input type="hidden" asp-for="@Model[i].Id" />
+                <input type="hidden" asp-for="@Model[i].Platform" />
+                <span asp-validation-for="@Model[i].Url" class="label-required"></span>
+            </div>
+
+        }
+        <div class="mt-8 flex flex-wrap gap-4">
+            <button type="submit" class="btn-primary">Guardar</button>
+            <a asp-action="Profile" asp-controller="Account" class="btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

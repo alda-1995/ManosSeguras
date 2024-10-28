@@ -23,7 +23,7 @@
         <div class="flex items-center">
             <div class="flex-shrink-0 mr-4">
                 <img class="rounded-full w-[90px] h-[90px] object-cover"
-                     src="@(Model.ImageUrl != null ? $"data:image/jpeg;base64,{Convert.ToBase64String(Model.ImageUrl)}" : Url.Content("~/img/profile-default.png"))"
+                     src="@((Model.DetailsProfileUser != null && Model.DetailsProfileUser.ImageUrl != null) ? $"data:image/jpeg;base64,{Convert.ToBase64String(Model.DetailsProfileUser.ImageUrl)}" : Url.Content("~/img/profile-default.png"))"
                      alt="perfil img" />
             </div>
             <div class="flex-1 flex flex-col">
@@ -32,7 +32,7 @@
             </div>
         </div>
         <div class="border-spacer"></div>
-        @if (User.IsInRole("Member"))
+        @if (Model.DetailsProfileUser != null && User.IsInRole("Member"))
         {
             <div class="flex flex-col">
                 <a asp-action="ChangeImageProfile" asp-controller="Account" class="link-section">
@@ -41,8 +41,14 @@
                         <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>chevron-right</title><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" /></svg>
                     </div>
                 </a>
-                <a asp-action="UpdateProfile" asp-controller="Account" class="link-section">
+                <a asp-action="UpdateProfile" asp-controller="Account" asp-route-id="@Model.DetailsProfileUser.IdProfile" class="link-section">
                     Modificar tu información personal
+                    <div class="icon-section">
+                        <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>chevron-right</title><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" /></svg>
+                    </div>
+                </a>
+                <a asp-action="SocialsProfile" asp-route-id="@Model.DetailsProfileUser.IdProfile" asp-controller="Account" class="link-section">
+                    Administrar redes sociales
                     <div class="icon-section">
                         <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>chevron-right</title><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" /></svg>
                     </div>

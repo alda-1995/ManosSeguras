@@ -21,12 +21,13 @@
 </ul>
 <div class="max-w-xl">
     <div class="flex flex-col">
-        <h2 class="size-secondary text-neutral mb-6 md:mb-8">Actualizar foto de perfil</h2>
+        <h2 class="size-medium font-bold mb-2 text-primary">Actualizar foto de perfil</h2>
+        <p class="size-small text-opacity100 mb-4 md:mb-6">Desde aquí puedes cambiar tu foto de perfil en unos simples pasos. Elige una imagen que te represente y actualiza al instante.</p>
         <form asp-action="UpdateImageProfile" asp-controller="Account" enctype="multipart/form-data">
             <div asp-validation-summary="ModelOnly" class="errors-list"></div>
             <div class="flex flex-col mb-4 drapzone-parent">
-                <p class="font-button font-bold block mb-2">Imagen <span class="label-required">(Opcional)</span></p>
-                <label for="ImageFile" class="dragFiles relative w-full h-[150px] flex justify-center items-center border border-dashed border-primary rounded">
+                <p class="font-button font-bold block mb-2">Imagen <span class="label-required">(Requerido)</span></p>
+                <label for="ImageFile" class="dragFiles cursor-pointer relative w-full h-[150px] flex justify-center items-center border border-dashed border-primary rounded">
                     <span class="">Sube tu imagen: arrastra, suelta o haz clic aquí.</span>
                     <input data-size-max="2" accept=".png, .jpeg, .jpg" class="sr-only" asp-for="ImageFile" type="file" />
                 </label>

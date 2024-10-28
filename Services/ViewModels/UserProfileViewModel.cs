@@ -10,6 +10,6 @@ namespace Services.ViewModels
     {
         public string Id { get; set; }
         public string FullName { get; set; }
-        public byte[]? ImageUrl { get; set; }
+        public DetailsProfileUserViewModel? DetailsProfileUser { get; set; }
     }
 }

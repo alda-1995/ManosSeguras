@@ -6,6 +6,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Services.Attributes;
 
 namespace Services.ViewModels
 {
@@ -20,5 +21,9 @@ namespace Services.ViewModels
         public bool ShowAddressPublicly { get; set; }
         [Required(ErrorMessage = "La categoría es obligatoria.")]
         public int CategoryId { get; set; }
+        [RegularExpression(@"^\d+(\.\d{1,2})?$", ErrorMessage = "El precio mínimo debe ser un número decimal con hasta dos decimales.")]
+        public string? MinPrice { get; set; }
+        //[PriceRange("MinPrice", ErrorMessage = "El precio máximo no puede ser menor que el precio mínimo.")]
+        public string? MaxPrice { get; set; }
     }
 }

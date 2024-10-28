@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Services.Interface;
 using Services.ViewModels;
+using System.Globalization;
 using System.Security.Claims;
 
 namespace ServiciosLocales.Controllers
@@ -14,12 +15,14 @@ namespace ServiciosLocales.Controllers
         private readonly IAccount _account;
         private readonly IAuth _auth;
         private readonly ICategory _category;
+        private readonly ISocial _social;
 
-        public AccountController(IAccount account, ICategory category, IAuth auth)
+        public AccountController(IAccount account, ICategory category, IAuth auth, ISocial social)
         {
-            this._account = account;
+            _account = account;
             _category = category;
             _auth = auth;
+            _social = social;
         }
 
         [HttpGet]
@@ -33,20 +36,17 @@ namespace ServiciosLocales.Controllers
             }
 
             var detailProfile = await _account.GetProfileByUserId(idUser);
-            if (detailProfile == null)
+            if (detailProfile != null)
             {
-                TempData["ErrorGlobal"] = "Te invitamos a crear tu perfil.";
-                return RedirectToAction("Index", "Dashboard");
+                responseUserProfile.DetailsProfileUser = detailProfile;
             }
-            responseUserProfile.ImageUrl = detailProfile.ImageUrl;
             return View(responseUserProfile);
         }
 
         [HttpGet]
         public async Task<IActionResult> CreateProfile()
         {
-            var responseListCategory = await _category.GetAllCategories();
-
+            var responseListCategory = await _category.GetCategoriesByActive(true);
             ViewBag.Categories = new SelectList(responseListCategory, "Id", "Name");
             return View();
         }
@@ -74,6 +74,8 @@ namespace ServiciosLocales.Controllers
                 TempData["SuccessGlobal"] = "Se creo tu perfil correctamente.";
                 return RedirectToAction("UploadProfileImage", "Account");
             }
+            var responseListCategory = await _category.GetCategoriesByActive(true);
+            ViewBag.Categories = new SelectList(responseListCategory, "Id", "Name");
             ModelState.AddModelError("", "Completa los campos requeridos.");
             return View("CreateProfile", profileView);
         }
@@ -95,7 +97,7 @@ namespace ServiciosLocales.Controllers
             if (ModelState.IsValid)
             {
                 var idUser = User.FindFirstValue(ClaimTypes.NameIdentifier);
-                var imgData = (profileImage.ImageFile != null) ? FileImageHelper.ConvertImageToByte(profileImage.ImageFile) : null;
+                var imgData = FileImageHelper.ConvertImageToByte(profileImage.ImageFile);
                 var response = await _account.UpdateImage(imgData, idUser);
                 if (!response.result)
                 {
@@ -109,36 +111,98 @@ namespace ServiciosLocales.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> UpdateProfile()
+        public async Task<IActionResult> UpdateProfile(int? id)
         {
+            if (!id.HasValue)
+            {
+                return NotFound();
+            }
+
             var idUser = User.FindFirstValue(ClaimTypes.NameIdentifier);
             var responseUserProfile = await _account.GetProfileByUserId(idUser);
             if (responseUserProfile == null)
             {
                 return View("NotFound");
             }
+            var profileData = new ProfileViewModel
+            {
+                Address = responseUserProfile.Address,
+                CategoryId = responseUserProfile.CategoryId,
+                Description = responseUserProfile.Description,
+                MaxPrice = responseUserProfile.MaxPrice,
+                MinPrice = responseUserProfile.MinPrice,
+                PhoneNumber = responseUserProfile.PhoneNumber,
+                ShowAddressPublicly = responseUserProfile.ShowAddressPublicly,
+                ShowPhoneNumberPublicly = responseUserProfile.ShowPhoneNumberPublicly
+            };
+
+            ViewData["Id"] = id;
             var responseListCategory = await _category.GetAllCategories();
             ViewBag.Categories = new SelectList(responseListCategory, "Id", "Name");
-            return View(responseUserProfile);
+            return View(profileData);
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> UpdateProfile(DetailsProfileUserViewModel detailsProfileUser)
+        public async Task<IActionResult> UpdateProfile(ProfileViewModel profileView, int idProfile)
         {
+            ViewData["Id"] = idProfile;
             if (ModelState.IsValid)
             {
-                var response = await _account.UpdateProfileMember(detailsProfileUser);
+                var response = await _account.UpdateProfileMember(profileView, idProfile);
                 if (!response.result)
                 {
                     ModelState.AddModelError("", response.message);
-                    return View("UpdateProfile", detailsProfileUser);
+                    return View("UpdateProfile", profileView);
                 }
                 TempData["SuccessGlobal"] = "Se actualizo tu perfil correctamente.";
                 return RedirectToAction("Profile", "Account");
             }
+            var responseListCategory = await _category.GetAllCategories();
+            ViewBag.Categories = new SelectList(responseListCategory, "Id", "Name");
             ModelState.AddModelError("", "Completa los campos requeridos.");
-            return View("UpdateProfile", detailsProfileUser);
+            return View("UpdateProfile", profileView);
+        }
+
+        public async Task<IActionResult> SocialsProfile(int? id)
+        {
+            if (!id.HasValue)
+            {
+                return NotFound();
+            }
+            var socialList = new List<SocialViewModel>
+            {
+                new SocialViewModel { Platform = "Facebook" },
+                new SocialViewModel { Platform = "Twitter" },
+                new SocialViewModel { Platform = "Instagram" }
+            };
+            var listSocials = await _social.GetSocialsProfile(id.Value);
+            if(listSocials.Any())
+            {
+                socialList = listSocials;
+            }
+            ViewData["Id"] = id;
+            return View(socialList);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> UpdateSocialsAccount(List<SocialViewModel> listSocials, int idProfile)
+        {
+            ViewData["Id"] = idProfile;
+            if (ModelState.IsValid)
+            {
+                var response = await _social.UpdateOrCreateListSocials(listSocials, idProfile);
+                if (!response.result)
+                {
+                    ModelState.AddModelError("", response.message);
+                    return View("SocialsProfile", listSocials);
+                }
+                TempData["SuccessGlobal"] = "Se guardo tus redes sociales correctamente.";
+                return RedirectToAction("Profile", "Account");
+            }
+            ModelState.AddModelError("", "Completa los campos requeridos.");
+            return View("SocialsProfile", listSocials);
         }
     }
 }

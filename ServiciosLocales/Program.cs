@@ -15,6 +15,7 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options => options.S
 builder.Services.AddScoped<IAuth, AuthService>();
 builder.Services.AddScoped<ICategory, CategoryService>();
 builder.Services.AddScoped<IAccount, AccountService>();
+builder.Services.AddScoped<ISocial, SocialService>();
 builder.Services.AddScoped<IEmailSender, EmailService>();
 
 builder.Services.Configure<IdentityOptions>(options =>
