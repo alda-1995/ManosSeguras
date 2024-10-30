@@ -4,7 +4,6 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Services.Interface;
 using Services.ViewModels;
-using System.Globalization;
 using System.Security.Claims;
 
 namespace ServiciosLocales.Controllers

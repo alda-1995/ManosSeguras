@@ -1,4 +1,5 @@
-﻿using DB.Models;
+﻿using DB.Helpers;
+using DB.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -76,6 +77,7 @@ namespace ServiciosLocales.Controllers
                 return RedirectToAction(nameof(Login));
             }
             var email = info.Principal.FindFirstValue(ClaimTypes.Email);
+
             var responseSignInExternal = await auth.SignInOrRegisterExternalSocial(info, email, false, false);
             if (!responseSignInExternal.result)
             {

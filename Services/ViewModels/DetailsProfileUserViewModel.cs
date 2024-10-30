@@ -10,6 +10,7 @@ namespace Services.ViewModels
     public class DetailsProfileUserViewModel
     {
         public int IdProfile { get; set; }
+        public string IdUser { get; set; }
         public string ProfileName { get; set; }
         public string Description { get; set; }
         public byte[]? ImageUrl { get; set; }
@@ -18,7 +19,9 @@ namespace Services.ViewModels
         public bool ShowPhoneNumberPublicly { get; set; }
         public bool ShowAddressPublicly { get; set; }
         public int CategoryId { get; set; }
+        public string CategoryName { get; set; }
         public string? MinPrice { get; set; }
         public string? MaxPrice { get; set; }
+        public DateTime CreatedAt { get; set; }
     }
 }

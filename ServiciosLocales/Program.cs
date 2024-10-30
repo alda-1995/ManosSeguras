@@ -4,8 +4,12 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Services.Interface;
 using Services.Servicio;
+using System.Globalization;
 
 var builder = WebApplication.CreateBuilder(args);
+
+CultureInfo.DefaultThreadCurrentCulture = new CultureInfo("es-MX");
+CultureInfo.DefaultThreadCurrentUICulture = new CultureInfo("es-MX");
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
@@ -17,6 +21,7 @@ builder.Services.AddScoped<ICategory, CategoryService>();
 builder.Services.AddScoped<IAccount, AccountService>();
 builder.Services.AddScoped<ISocial, SocialService>();
 builder.Services.AddScoped<IEmailSender, EmailService>();
+builder.Services.AddScoped<IUser, UserService>();
 
 builder.Services.Configure<IdentityOptions>(options =>
 {

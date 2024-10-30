@@ -1,12 +1,51 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Services.Interface;
 
 namespace ServiciosLocales.Controllers
 {
     public class UserController : Controller
     {
-        public IActionResult Index()
+        private readonly IUser _user;
+        private readonly IAccount _account;
+
+        public UserController(IUser user, IAccount account)
         {
-            return View();
+            _user = user;
+            _account = account;
+        }
+
+        public async Task<IActionResult> Index()
+        {
+            var usersMember = await _user.GetUsersMember();
+            return View(usersMember);
+        }
+
+        public async Task<IActionResult> DetailUser(string? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var userDetail = await _user.GetDetailUser(id);
+            if (userDetail == null)
+            {
+                return NotFound();
+            }
+            return View(userDetail);
+        }
+
+        public async Task<IActionResult> DetailProfile(string id)
+        {
+            if (id == null) {
+                return NotFound();
+            }
+            var detailProfile = await _account.GetProfileByUserId(id);
+            if (detailProfile == null)
+            {
+                return NotFound();
+            }
+            return View(detailProfile);
         }
     }
 }

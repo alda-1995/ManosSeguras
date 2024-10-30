@@ -9,5 +9,6 @@ namespace Services.Interface
         Task<DetailsProfileUserViewModel?> GetProfileByUserId(string userId);
         Task<(bool result, string message)> UpdateImage(byte[]? imgByte, string idUser);
         Task<bool> ProfileExists(string idUser);
+        Task<List<DetailsProfileUserViewModel>> GetUsersNewWeekend();
     }
-}
+} 

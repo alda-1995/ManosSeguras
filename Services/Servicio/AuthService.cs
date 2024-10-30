@@ -26,7 +26,8 @@ namespace Services.Servicio
         {
             try
             {
-                var user = new ApplicationUser { UserName = userAuthViewModel.Email, Email = userAuthViewModel.Email, FullName = userAuthViewModel.UserName };
+                var username = UsernameGeneratorHelper.GenerateUniqueUsername(userAuthViewModel.Email);
+                var user = new ApplicationUser { UserName = username, Email = userAuthViewModel.Email, FullName = userAuthViewModel.UserName };
                 var result = await _userManager.CreateAsync(user, userAuthViewModel.Password);
                 if (!result.Succeeded)
                 {
@@ -45,7 +46,12 @@ namespace Services.Servicio
         {
             try
             {
-                var result = await _signInManager.PasswordSignInAsync(userAuthViewModel.Email, userAuthViewModel.Password, userAuthViewModel.RememberMe, lockoutOnFailure: false);
+                var userFound = await _userManager.FindByEmailAsync(userAuthViewModel.Email);
+                if (userFound == null) { 
+                    return (false, "Usuario o contraseña incorrectos.");
+                }
+
+                var result = await _signInManager.PasswordSignInAsync(userFound.UserName, userAuthViewModel.Password, userAuthViewModel.RememberMe, lockoutOnFailure: false);
                 if (!result.Succeeded)
                 {
                     return (false, "Usuario o contraseña incorrectos.");
@@ -170,13 +176,14 @@ namespace Services.Servicio
                 if (!result.Succeeded)
                 {
                     var user = await _userManager.FindByEmailAsync(email);
-                    var userNameFromProvider = info.Principal.FindFirstValue(ClaimTypes.Name);
+                    var fulllNameFromProvider = info.Principal.FindFirstValue(ClaimTypes.Name);
+                    var username = UsernameGeneratorHelper.GenerateUniqueUsername(email);
                     if (user == null) {
                         user = new ApplicationUser
                         {
-                            UserName = email,
+                            UserName = username,
                             Email = email,
-                            FullName = userNameFromProvider
+                            FullName = fulllNameFromProvider
                         };
                         var createResult = await _userManager.CreateAsync(user);
                         if (!createResult.Succeeded)

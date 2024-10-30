@@ -21,7 +21,7 @@ namespace DB.Models
         public string? Address { get; set; }
         public bool ShowPhoneNumberPublicly { get; set; }
         public bool ShowAddressPublicly { get; set; }
-        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+        public DateTime CreatedAt { get; set; } = DateTime.Now;
         [Column(TypeName = "decimal(18, 2)")]
         public decimal? MinPrice { get; set; }
         [Column(TypeName = "decimal(18, 2)")]

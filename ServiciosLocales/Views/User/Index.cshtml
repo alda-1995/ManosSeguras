@@ -1,31 +1,53 @@
-﻿@{
+﻿@model IEnumerable<Services.ViewModels.UserVIewModel>
+@{
     Layout = "_LayoutDrawer";
 }
-<div class="flex flex-col border border-bordercolor rounded-lg p-4 md:p-6 max-w-2xl">
+<div class="flex flex-col border border-bordercolor rounded-lg p-4 md:p-6">
     <div class="flex flex-col md:flex-row md:justify-between mb-4">
         <h2 class="text-neutral size-medium">Usuarios</h2>
     </div>
     <table>
         <thead class="border-b text-left">
             <tr class="size-small">
-                <th class="px-2 py-3.5 text-gray-900">
+                <th class="hidden sm:table-cell px-2 py-3.5 text-gray-900">
+                    Username
+                </th>
+                <th class="hidden sm:table-cell px-2 py-3.5 text-gray-900">
                     Nombre
                 </th>
-                <th class="px-2 py-3.5 text-gray-900">
+                <th class="hidden sm:table-cell px-2 py-3.5 text-gray-900">
                     Correo
-                </th>
-                <th class="px-2 py-3.5 text-gray-900">
-                    Bloqueado
-                </th>
-                <th scope="col" class="relative py-3.5 pl-3 pr-4 sm:pr-6">
+                </th>                
+                <th scope="col" class="hidden sm:table-cell py-3.5 pl-3 pr-4 sm:pr-6">
                     Acción
                 </th>
             </tr>
         </thead>
         <tbody class="divide-y divide-y-primary parrafo">
-            <tr class="transition-all duration-300 hover:bg-primaryTransparent">
-               
-            </tr>
+            @foreach (var user in Model)
+            {
+                <tr class="transition-all duration-300 hover:bg-primaryTransparent block sm:table-row">
+                    <td data-th="Username" class="item-td">
+                        @user.UserName
+                    </td>
+                    <td data-th="Nombre" class="item-td">
+                        @user.FullName
+                    </td>
+                    <td data-th="Correo" class="item-td">
+                        @user.Email
+                    </td>
+                    <td data-th="Acción" class="item-td">
+                        <div class="flex items-center gap-2">
+                            <a asp-action="DetailUser" asp-controller="User" asp-route-id="@user.Id" class="icon-link-g">
+                                Ver detalle
+                            </a>
+                            <a asp-action="DetailProfile" asp-controller="User" asp-route-id="@user.Id" class="icon-link-g">
+                                Ver perfil
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+            }
         </tbody>
     </table>
 </div>

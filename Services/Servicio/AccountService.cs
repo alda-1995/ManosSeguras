@@ -65,12 +65,50 @@ namespace Services.Servicio
                         ImageUrl = p.ProfileImageUrl,
                         MaxPrice = (p.MaxPrice.HasValue) ? p.MaxPrice.Value.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) : "",
                         MinPrice = (p.MinPrice.HasValue) ? p.MinPrice.Value.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) : "",
+                        ProfileName = p.User.FullName,
+                        CategoryName = p.Category.Name,
+                        CreatedAt = p.CreatedAt,
+                        IdUser = p.User.Id
                     }).FirstOrDefaultAsync();
                 return getProfileAccount;
             }
             catch (Exception ex)
             {
                 return null;
+            }
+        }
+
+        public async Task<List<DetailsProfileUserViewModel>> GetUsersNewWeekend()
+        {
+            try
+            {
+                var startOfWeek = DateTime.Today.AddDays(-(int)DateTime.Today.DayOfWeek);
+                var endOfWeek = startOfWeek.AddDays(7).AddTicks(-1);
+
+                var listProfilesNew = await _bdContext.UserProfiles
+                    .Where(p => p.CreatedAt >= startOfWeek && p.CreatedAt <= endOfWeek)
+                    .Select(p => new DetailsProfileUserViewModel
+                    {
+                        IdProfile = p.Id,
+                        IdUser = p.User.Id,
+                        Address = p.Address,
+                        CategoryId = p.CategoryId,
+                        PhoneNumber = p.PhoneNumber,
+                        ShowAddressPublicly = p.ShowAddressPublicly,
+                        ShowPhoneNumberPublicly = p.ShowPhoneNumberPublicly,
+                        Description = p.Description,
+                        ImageUrl = p.ProfileImageUrl,
+                        MaxPrice = (p.MaxPrice.HasValue) ? p.MaxPrice.Value.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) : "",
+                        MinPrice = (p.MinPrice.HasValue) ? p.MinPrice.Value.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) : "",
+                        ProfileName = p.User.FullName,
+                        CategoryName = p.Category.Name,
+                        CreatedAt = p.CreatedAt
+                    }).ToListAsync();
+                return listProfilesNew;
+            }
+            catch (Exception ex)
+            {
+                return new List<DetailsProfileUserViewModel>();
             }
         }
 

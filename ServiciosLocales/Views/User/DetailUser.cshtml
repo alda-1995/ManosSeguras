@@ -1,0 +1,45 @@
+﻿@model Services.ViewModels.UserVIewModel;
+
+@{
+    Layout = "_LayoutDrawer";
+}
+<ul class="list-breadcrum">
+    <li>
+        <a asp-action="Index" asp-controller="User" class="breadcrum">
+            Usuarios
+            <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>chevron-right</title><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" /></svg>
+        </a>
+    </li>
+    <li>
+        <div class="breadcrum active">Detalle Usuario</div>
+    </li>
+</ul>
+
+<div class="flex flex-col max-w-xl">
+    <div class="border rounded-md p-4">
+        <table class="w-full">
+            <tbody class="divide-y divide-y-primary parrafo">
+                <tr class="transition-all duration-300 hover:bg-primaryTransparent block sm:table-row">
+                    <td data-th="Id" class="item-td visible-td">
+                        @Model.Id
+                    </td>
+                </tr>
+                <tr class="transition-all duration-300 hover:bg-primaryTransparent block sm:table-row">
+                    <td data-th="UserName" class="item-td visible-td">
+                        @Model.UserName
+                    </td>
+                </tr>
+                <tr class="transition-all duration-300 hover:bg-primaryTransparent block sm:table-row">
+                    <td data-th="Nombre" class="item-td visible-td">
+                        @Model.FullName
+                    </td>
+                </tr>
+                <tr class="transition-all duration-300 hover:bg-primaryTransparent block sm:table-row">
+                    <td data-th="Correo" class="item-td visible-td">
+                        @Model.Email
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
