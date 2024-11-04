@@ -26,6 +26,7 @@
     <form asp-action="UpdateProfile" asp-controller="Account" novalidate>
         <div asp-validation-summary="ModelOnly" class="errors-list"></div>
         <input type="hidden" name="idProfile" value="@ViewData["Id"]" />
+        <input type="hidden" name="idUser" value="@ViewData["IdUser"]" />
         <div class="flex flex-col md:flex-row">
             <div class="md:flex-shrink-0 max-w-md">
                 <p class="size-medium font-bold mb-2 text-primary">Información general</p>
@@ -45,6 +46,11 @@
                         </div>
                     </div>
                     <span asp-validation-for="CategoryId" class="label-required"></span>
+                </div>
+                <div class="flex flex-col mb-4">
+                    <label class="font-button font-bold block mb-2">Nombre Completo <span class="label-required">(requerido)</span></label>
+                    <input asp-for="ProfileName" class="input-primary" type="text" placeholder="escribe tu nombre completo" />
+                    <span asp-validation-for="ProfileName" class="label-required"></span>
                 </div>
                 <div class="flex flex-col mb-4">
                     <label class="font-button font-bold block mb-2">Descripción <span class="label-required">(requerido)</span></label>

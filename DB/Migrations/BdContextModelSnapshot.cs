@@ -108,6 +108,11 @@ namespace DB.Migrations
                         .HasMaxLength(350)
                         .HasColumnType("nvarchar(350)");
 
+                    b.Property<string>("Slug")
+                        .IsRequired()
+                        .HasMaxLength(350)
+                        .HasColumnType("nvarchar(350)");
+
                     b.HasKey("Id");
 
                     b.ToTable("Category");

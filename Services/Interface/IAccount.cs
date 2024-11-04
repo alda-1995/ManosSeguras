@@ -10,5 +10,7 @@ namespace Services.Interface
         Task<(bool result, string message)> UpdateImage(byte[]? imgByte, string idUser);
         Task<bool> ProfileExists(string idUser);
         Task<List<DetailsProfileUserViewModel>> GetUsersNewWeekend();
+        Task<PaginateProfileUsersViewModel> FilterProfilesPaginate(FilterProfilesViewModel filterProfiles, int pageSize);
+        Task<List<DetailsProfileUserViewModel>> FilterProfilesRandom(int total);
     }
 } 

@@ -42,6 +42,26 @@ namespace Services.Servicio
             }
         }
 
+        public async Task<(bool result, string message)> UpdateUserInfo(string fullname, string idUser)
+        {
+            try
+            {
+                var userFind = await _userManager.FindByIdAsync(idUser);
+                userFind.FullName = fullname;
+
+                var result = await _userManager.UpdateAsync(userFind);
+                if (!result.Succeeded)
+                {
+                    return (false, string.Join(", ", result.Errors.Select(e => e.Description)));
+                }
+                return (true, "");
+            }
+            catch (Exception)
+            {
+                return (false, ConstMessage.Error);
+            }
+        }
+
         public async Task<(bool result, string message)> SignIn(UserAuthViewModel userAuthViewModel)
         {
             try

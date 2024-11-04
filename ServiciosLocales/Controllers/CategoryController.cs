@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Services.Interface;
 using Services.ViewModels;
 
@@ -9,10 +10,12 @@ namespace ServiciosLocales.Controllers
     public class CategoryController : Controller
     {
         private readonly ICategory _category;
+        private readonly IAccount _account;
 
-        public CategoryController(ICategory category)
+        public CategoryController(ICategory category, IAccount account)
         {
             _category = category;
+            _account = account;
         }
 
         public async Task<IActionResult> Index()
@@ -93,12 +96,14 @@ namespace ServiciosLocales.Controllers
         }
 
         [AllowAnonymous]
-        public IActionResult ListProfilesByCategory() {
-            //if (string.IsNullOrEmpty(filter))
-            //{
-            //    return NotFound();
-            //}
-            return View();
+        public async Task<IActionResult> ListProfilesByCategory(FilterProfilesViewModel filterProfiles) {
+            var listProfilesFilter = await _account.FilterProfilesPaginate(filterProfiles, 1);
+            var responseListCategory = await _category.GetCategoriesByActive(true);
+            ViewBag.CategorieSelected = filterProfiles.Category;
+            ViewBag.Categories = new SelectList(responseListCategory, "Slug", "Name");
+            ViewBag.CurrentPage = filterProfiles.CurrentPage;
+            ViewBag.SearchName = filterProfiles.SearchName;
+            return View(listProfilesFilter);
         }
     }
 }

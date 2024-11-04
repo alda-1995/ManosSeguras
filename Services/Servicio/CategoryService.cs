@@ -34,6 +34,7 @@ namespace Services.Servicio
                 {
                     Name = categoryView.Name,
                     IsActive = categoryView.IsActive,
+                    Slug = categoryView.Slug
                 };
                 await _bdContext.Category.AddAsync(category);
                 await _bdContext.SaveChangesAsync();
@@ -82,7 +83,8 @@ namespace Services.Servicio
                 {
                     Id = c.Id,
                     Name = c.Name,
-                    IsActive = c.IsActive
+                    IsActive = c.IsActive,
+                    Slug = c.Slug
                 }).FirstOrDefaultAsync();
             }
             catch (Exception ex)
@@ -99,7 +101,8 @@ namespace Services.Servicio
                 {
                     Id = c.Id,
                     Name = c.Name,
-                    IsActive = c.IsActive
+                    IsActive = c.IsActive,
+                    Slug = c.Slug
                 }).ToListAsync();
             }
             catch (Exception ex)
@@ -116,7 +119,8 @@ namespace Services.Servicio
                 {
                     Id = c.Id,
                     Name = c.Name,
-                    IsActive = c.IsActive
+                    IsActive = c.IsActive,
+                    Slug = c.Slug
                 }).ToListAsync();
             }
             catch (Exception ex)
@@ -137,6 +141,7 @@ namespace Services.Servicio
 
                 categoryUpdate.Name = categoryView.Name;
                 categoryUpdate.IsActive = categoryView.IsActive;
+                categoryUpdate.Slug = categoryView.Slug;
 
                 _bdContext.Category.Update(categoryUpdate);
                 await _bdContext.SaveChangesAsync();

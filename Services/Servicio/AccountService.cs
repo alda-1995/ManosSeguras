@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace Services.Servicio
 {
@@ -45,6 +46,73 @@ namespace Services.Servicio
             catch (Exception ex)
             {
                 return (false, ConstMessage.NoSaved);
+            }
+        }
+
+        public async Task<PaginateProfileUsersViewModel> FilterProfilesPaginate(FilterProfilesViewModel filterProfiles, int pageSize)
+        {
+            try
+            {
+                var query = _bdContext.UserProfiles
+                    .Where(u => u.Category.Slug == filterProfiles.Category);
+
+                if (!string.IsNullOrEmpty(filterProfiles.SearchName))
+                {
+                    var searchNameLower = filterProfiles.SearchName.ToLower();
+                    query = query.Where(u => u.User.FullName.ToLower().Contains(searchNameLower));
+                }
+
+                int totalItems = await query.CountAsync();
+                int totalPages = (int)Math.Ceiling((double)totalItems / pageSize);
+                int pageNumber = (filterProfiles.CurrentPage - 1) * pageSize;
+
+                var paginatedItems = await query
+                .OrderBy(u => u.User.FullName)
+                .Skip(pageNumber)
+                .Take(pageSize)
+                .Select(u => new DetailsProfileUserViewModel
+                {
+                    IdProfile = u.Id,
+                    ProfileName = u.User.FullName,
+                    ImageUrl = u.ProfileImageUrl,
+                    CategoryName = u.Category.Name,
+                })
+                .ToListAsync();
+
+                return new PaginateProfileUsersViewModel
+                {
+                    ListProfileUsers = paginatedItems,
+                    TotalItems = totalItems,
+                    TotalPages = totalPages
+                };
+            }
+            catch (Exception ex)
+            {
+                return new PaginateProfileUsersViewModel();
+            }
+        }
+
+        public async Task<List<DetailsProfileUserViewModel>> FilterProfilesRandom(int total)
+        {
+            try
+            {
+                var listProfiles = await _bdContext.UserProfiles
+                    .Select(u => new DetailsProfileUserViewModel
+                    {
+                        IdProfile = u.Id,
+                        ProfileName = u.User.FullName,
+                        ImageUrl = u.ProfileImageUrl,
+                        CategoryName = u.Category.Name,
+                        UserName = u.User.UserName
+                    })
+                    .ToListAsync();
+
+                var randomProfiles = listProfiles.OrderBy(x => Guid.NewGuid()).Take(total).ToList();
+                return randomProfiles;
+            }
+            catch (Exception ex)
+            {
+                return new List<DetailsProfileUserViewModel>();
             }
         }
 

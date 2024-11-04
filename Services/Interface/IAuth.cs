@@ -15,6 +15,7 @@ namespace Services.Interface
     {
         Task<(bool result, string message)> RegisterUser(RegisterAuthViewModel userAuthViewModel);
         Task<(bool result, string message)> SignIn(UserAuthViewModel userAuthViewModel);
+        Task<(bool result, string message)> UpdateUserInfo(string fullname, string idUser);
         Task<(bool result, string message)> SignInOrRegisterExternalSocial(ExternalLoginInfo info, string email, bool isPersistent, bool isPassTwoFactor);
         Task<ExternalLoginInfo?> GetExternalInfoSocial();
         AuthenticationProperties ConfigExternalAuth(string provider, string? urlRedirection);

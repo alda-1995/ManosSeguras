@@ -12,6 +12,10 @@ namespace Services.ViewModels
 {
     public class ProfileViewModel
     {
+        [Required(ErrorMessage = "El nombre completo es obligatorio.")]
+        [StringLength(300, ErrorMessage = "El maximo de caracteres permitidos son 300")]
+        public string ProfileName { get; set; }
+
         [Required(ErrorMessage = "La descripción es obligatoria.")]
         [StringLength(500, ErrorMessage = "El maximo de caracteres permitidos son 500")]
         public string Description { get; set; }
@@ -23,7 +27,7 @@ namespace Services.ViewModels
         public int CategoryId { get; set; }
         [RegularExpression(@"^\d+(\.\d{1,2})?$", ErrorMessage = "El precio mínimo debe ser un número decimal con hasta dos decimales.")]
         public string? MinPrice { get; set; }
-        //[PriceRange("MinPrice", ErrorMessage = "El precio máximo no puede ser menor que el precio mínimo.")]
+        [RegularExpression(@"^\d+(\.\d{1,2})?$", ErrorMessage = "El precio máximo debe ser un número decimal con hasta dos decimales.")]
         public string? MaxPrice { get; set; }
     }
 }

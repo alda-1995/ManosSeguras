@@ -1,5 +1,8 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Services.Interface;
+using Services.ViewModels;
 using ServiciosLocales.Models;
 using System.Diagnostics;
 
@@ -7,9 +10,23 @@ namespace ServiciosLocales.Controllers
 {
     public class HomeController : Controller
     {
-        public IActionResult Index()
+        private readonly ICategory _category;
+        private readonly IAccount _account;
+        public HomeController(ICategory category, IAccount account)
         {
-            return View();
+            _category = category;
+            _account = account;
+        }
+
+        public async Task<IActionResult> Index()
+        {
+            var responseListCategory = await _category.GetCategoriesByActive(true);
+            var responseRandomProfiles = await _account.FilterProfilesRandom(16);
+
+            var responseData = new HomeDataViewModel();
+            responseData.ListCategory = responseListCategory;
+            responseData.ListProfilesRandom = responseRandomProfiles;
+            return View(responseData);
         }
     }
 }

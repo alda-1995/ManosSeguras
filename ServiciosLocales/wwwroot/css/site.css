@@ -40,6 +40,10 @@ body {
     @apply text-[1rem] border border-primary h-[50px] rounded-md py-2 px-3 disabled:bg-gray-100 disabled:cursor-not-allowed;
 }
 
+    .input-primary.disabled, .textarea-primary.disabled {
+        @apply bg-gray-100 cursor-not-allowed;
+    }
+
 .textarea-primary {
     @apply h-[80px] resize-none;
 }
@@ -324,13 +328,30 @@ body {
             @apply bg-primary text-white;
         }
 
-        .list-filter a.active-filter::before, .list-filter a:before:hover {
-            @apply opacity-100;
-        }
+            .list-filter a.active-filter::before, .list-filter a:before:hover {
+                @apply opacity-100;
+            }
+
 .item-td {
     @apply py-4 px-2 flex items-center sm:table-cell before:w-24 before:inline-block before:font-medium before:text-primary before:content-[attr(data-th)':'] sm:before:content-none;
 }
 
     .item-td.visible-td {
         @apply flex items-center before:inline-block before:content-[attr(data-th)':'];
+    }
+
+.btn-paginate-arrow {
+    @apply h-[44px] w-[44px] xl:h-[50px] xl:w-[50px] inline-flex justify-center items-center gap-x-1.5 text-sm first:rounded-s-lg last:rounded-e-lg border border-primary text-neutral hover:bg-gray-100 focus:outline-none focus:bg-gray-100;
+}
+
+    .btn-paginate-arrow.disabled {
+        @apply bg-primaryTransparent border-primaryTransparent pointer-events-none;
+    }
+
+.btn-paginate {
+    @apply h-[44px] w-[44px] xl:h-[50px] xl:w-[50px] flex justify-center items-center text-neutral border border-primary text-sm first:rounded-s-lg last:rounded-e-lg focus:outline-none focus:bg-gray-300 disabled:opacity-50 disabled:pointer-events-none;
+}
+
+    .btn-paginate.active {
+        @apply bg-primary text-white pointer-events-none;
     }

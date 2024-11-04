@@ -4,12 +4,14 @@ let openMenu = false;
 
 tabs.forEach(tab => {
     tab.addEventListener('click', () => {
+        //tabs remove class active
+        tabs.forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
         const target = document.getElementById(tab.dataset.tab);
         tabContents.forEach(content => content.classList.add('hidden'));
         target.classList.remove('hidden');
     });
 });
-
 
 let alertDisplay = document.querySelector(".alert-control");
 if (alertDisplay) {
@@ -121,3 +123,21 @@ if (btnToggles.length > 0) {
 //        }
 //    });
 //});
+document.querySelector(".nameGenerateSlug").addEventListener("input", function (e) {
+    var value = e.target.value;
+    console.log(value);
+
+    const slug = value
+        .toLowerCase()
+        .trim()
+        .replace(/[áàäâã]/g, 'a')
+        .replace(/[éèëê]/g, 'e')
+        .replace(/[íìïî]/g, 'i')
+        .replace(/[óòöôõ]/g, 'o')
+        .replace(/[úùüû]/g, 'u')
+        .replace(/[ñ]/g, 'n')
+        .replace(/[^a-z0-9 -]/g, '')
+        .replace(/\s+/g, '-')
+        .replace(/-+/g, '-');
+    document.getElementById("Slug").setAttribute("value", slug);
+});

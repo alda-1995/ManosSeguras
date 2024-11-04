@@ -1,6 +1,7 @@
 using DB;
 using DB.Models;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Services.Interface;
 using Services.Servicio;
@@ -97,6 +98,12 @@ app.UseRouting();
 app.UseAuthentication();
 
 app.UseAuthorization();
+
+app.MapControllerRoute(
+    name: "FilterByCategory",
+    pattern: "perfiles/categoria/{category}",
+    defaults: new { controller = "Category", action = "ListProfilesByCategory" }
+);
 
 app.MapControllerRoute(
     name: "default",

@@ -1,4 +1,6 @@
-﻿@{
+﻿@model Services.ViewModels.HomeDataViewModel;
+
+@{
     ViewData["Title"] = "Inicio";
 }
 <section class="pt-[100px] md:pt-[120px] pb-24 relative">
@@ -84,35 +86,35 @@
             <div class="mb-6 md:mb-8">
                 <ul class="links-category">
                     <li>
-                        <a href="" class="active">Aleatorio</a>
+                        <a asp-action="ListProfilesByCategory" asp-controller="Category" asp-route-category="aleatorio" class="active">Aleatorio</a>
                     </li>
-                    <li>
-                        <a asp-action="ListProfilesByCategory" asp-controller="Category">Plomeria</a>
-                    </li>
-                    <li>
-                        <a href="">Medicina</a>
-                    </li>
-                    <li>
-                        <a href="">Otros</a>
-                    </li>
+                    @foreach(var cat in Model.ListCategory)
+                    {
+                        <li>
+                            <a asp-action="ListProfilesByCategory" asp-controller="Category" asp-route-category="@cat.Slug">@cat.Name</a>
+                        </li>
+                    }
                 </ul>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
-                <a asp-action="DetailProfile" asp-controller="Account" class="p-4 md:p-6 lg:py-8 rounded-md border border-primaryTransparent relative">
-                    <div class="flex flex-row mb-4">
-                        <div class="h-16 w-16 rounded-md">
-                            <img src="img/perfil.jpeg" class="h-full w-full object-cover" alt="img perfil" />
+                @foreach (var profile in Model.ListProfilesRandom)
+                {
+                    <a asp-action="DetailProfile" asp-controller="Account" asp-route-username="@profile.UserName" class="p-4 md:p-6 lg:py-8 rounded-md border border-primaryTransparent relative">
+                        <div class="flex flex-row mb-4 md:mb-6">
+                            <div class="h-16 w-16 rounded-md">
+                                <img src="@((profile.ImageUrl != null) ? $"data:image/jpeg;base64,{Convert.ToBase64String(profile.ImageUrl)}" : Url.Content("~/img/profile-default.png"))" class="h-full w-full object-cover" alt="img perfil" />
+                            </div>
+                            <div class="flex-1 pl-4">
+                                <h3 class="size-medium mb-2 text-primary">@profile.CategoryName</h3>
+                                <p class="parrafo text-neutral">@profile.ProfileName</p>
+                            </div>
                         </div>
-                        <div class="flex-1 pl-4">
-                            <h3 class="size-medium mb-2 text-primary">Plomeria</h3>
-                            <p class="parrafo text-neutral">Aldair Reyes Sánchez</p>
+                        <div class="mt-4">
+                            <div class="btn-secondary small">Conocer más</div>
                         </div>
-                    </div>
-                    <div class="mt-4">
-                        <div class="btn-secondary">Conocer más</div>
-                    </div>
-                    <div class="absolute bottom-0 right-0 w-full h-[4px] bg-gradient-card-bottom"></div>
-                </a>
+                        <div class="absolute bottom-0 right-0 w-full h-[4px] bg-gradient-card-bottom"></div>
+                    </a>
+                }
             </div>
         </div>
     </div>

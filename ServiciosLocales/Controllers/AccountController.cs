@@ -45,9 +45,17 @@ namespace ServiciosLocales.Controllers
         [HttpGet]
         public async Task<IActionResult> CreateProfile()
         {
+            var idUser = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var responseUserProfile = await _auth.GetUserById(idUser);
+            if (responseUserProfile == null)
+            {
+                return View("NotFound");
+            }
+            var profileData = new ProfileViewModel();
+            profileData.ProfileName = responseUserProfile.FullName;
             var responseListCategory = await _category.GetCategoriesByActive(true);
             ViewBag.Categories = new SelectList(responseListCategory, "Id", "Name");
-            return View();
+            return View(profileData);
         }
 
         [HttpGet]
@@ -68,6 +76,12 @@ namespace ServiciosLocales.Controllers
                 if (!response.result)
                 {
                     ModelState.AddModelError("", response.message);
+                    return View("CreateProfile", profileView);
+                }
+                var responseUpdateUser = await _auth.UpdateUserInfo(profileView.ProfileName, idUser);
+                if (!responseUpdateUser.result)
+                {
+                    ModelState.AddModelError("", responseUpdateUser.message);
                     return View("CreateProfile", profileView);
                 }
                 TempData["SuccessGlobal"] = "Se creo tu perfil correctamente.";
@@ -125,6 +139,7 @@ namespace ServiciosLocales.Controllers
             }
             var profileData = new ProfileViewModel
             {
+                ProfileName = responseUserProfile.ProfileName,
                 Address = responseUserProfile.Address,
                 CategoryId = responseUserProfile.CategoryId,
                 Description = responseUserProfile.Description,
@@ -136,6 +151,7 @@ namespace ServiciosLocales.Controllers
             };
 
             ViewData["Id"] = id;
+            ViewData["IdUser"] = idUser;
             var responseListCategory = await _category.GetAllCategories();
             ViewBag.Categories = new SelectList(responseListCategory, "Id", "Name");
             return View(profileData);
@@ -143,15 +159,22 @@ namespace ServiciosLocales.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> UpdateProfile(ProfileViewModel profileView, int idProfile)
+        public async Task<IActionResult> UpdateProfile(ProfileViewModel profileView, int idProfile, string idUser)
         {
             ViewData["Id"] = idProfile;
+            ViewData["IdUser"] = idUser;
             if (ModelState.IsValid)
             {
                 var response = await _account.UpdateProfileMember(profileView, idProfile);
                 if (!response.result)
                 {
                     ModelState.AddModelError("", response.message);
+                    return View("UpdateProfile", profileView);
+                }
+                var responseUpdateUser = await _auth.UpdateUserInfo(profileView.ProfileName, idUser);
+                if (!responseUpdateUser.result)
+                {
+                    ModelState.AddModelError("", responseUpdateUser.message);
                     return View("UpdateProfile", profileView);
                 }
                 TempData["SuccessGlobal"] = "Se actualizo tu perfil correctamente.";

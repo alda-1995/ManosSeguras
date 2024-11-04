@@ -14,7 +14,8 @@ namespace DB.Models
         public int Id { get; set; }
         [MaxLength(350)]
         public string Name { get; set; }
-
+        [MaxLength(350)]
+        public string Slug { get; set; }
         public bool IsActive { get; set; }
         public virtual ICollection<UserProfile> UserProfiles { get; set; } = new List<UserProfile>();
     }
