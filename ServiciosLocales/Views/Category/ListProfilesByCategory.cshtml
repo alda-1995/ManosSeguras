@@ -3,15 +3,15 @@
 <div class="pt-[100px] md:pt-[120px] pb-20 relative min-h-screen">
     <div class="container">
         <div class="flex flex-col sm:flex-row mb-8 md:mb-12 2xl:mb-16">
-            <div class="mr-4">
+            <div class="mb-2 sm:mb-0 sm:mr-4">
                 <div class="relative">
-                    <button data-target-toggle="menuFilter" type="button" class="font-button text-neutral px-4 md:px-6 h-[50px] md:h-[60px] bg-white border border-neutral rounded-md inline-flex items-center justify-center">
+                    <button data-target-toggle="menuFilter" type="button" class="w-full sm:w-auto font-button text-neutral px-4 md:px-6 h-[50px] md:h-[60px] bg-white border border-neutral rounded-md inline-flex items-center justify-center">
                         <span class="mr-2">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 1 1-3 0m3 0a1.5 1.5 0 1 0-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-9.75 0h9.75" />
                             </svg>
                         </span>
-                        Filtrar
+                        Categoría
                     </button>
                     <div id="menuFilter" class="toggleOptions hidden bg-white absolute w-[200px] z-[50] top-full left-0 bg-white mt-6 rounded-md border border-bordercolor p-4 max-h-[400px] overflow-y-auto">
                         <ul class="list-filter">
@@ -43,7 +43,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
                 @foreach (var profile in Model.ListProfileUsers)
                 {
-                    <a asp-action="DetailProfile" asp-controller="Account" asp-route-username="@profile.UserName" class="p-4 md:p-6 lg:py-8 rounded-md border border-primaryTransparent relative">
+                    <a asp-action="DetailProfile" asp-controller="Account" asp-route-username="@profile.UserName" class="flex flex-col p-4 md:p-6 lg:py-8 rounded-md border border-primaryTransparent relative">
                         <div class="flex flex-row mb-4 md:mb-6">
                             <div class="h-16 w-16 rounded-md">
                                 <img src="@((profile.ImageUrl != null) ? $"data:image/jpeg;base64,{Convert.ToBase64String(profile.ImageUrl)}" : Url.Content("~/img/profile-default.png"))" class="h-full w-full object-cover" alt="img perfil" />
@@ -53,6 +53,7 @@
                                 <p class="parrafo text-neutral">@profile.ProfileName</p>
                             </div>
                         </div>
+                        <div class="size-small text-opacity100 wysing-text-small line-clamp-3 flex-1">@Html.Raw(profile.Description)</div>
                         <div class="mt-4">
                             <div class="btn-secondary small">Conocer más</div>
                         </div>
@@ -92,3 +93,19 @@
         }
     </div>
 </div>
+<section class="pt-8 md:pt-14 pb-16 md:pb-28">
+    <div class="container">
+        <div class="relative">
+            <div class="absolute right-0 top-0 -translate-y-[50%]">
+                <img src="~/img/marketingvoice.png" class="max-w-[300px] md:max-w-[400px]" alt="img voice" />
+            </div>
+            <div class="rounded-md p-6 md:p-8 bg-accent flex flex-col items-center justify-center text-center min-h-[500px] max-w-[1000px] mx-auto">
+                <h2 class="text-white mb-6 md:mb-8 size-primary">La mejor comunidad de trabajadores </h2>
+                <p class="text-white size-secondary">Aquí, juntos impulsamos el desarrollo, compartimos tu experiencia y brindamos herramientas para alcanzar el éxito.</p>
+                <div class="mt-8 md:mt-12">
+                    <a asp-action="Register" asp-controller="Auth" class="btn-secondary white">Unirme a la comunidad</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -28,5 +28,9 @@ namespace ServiciosLocales.Controllers
             responseData.ListProfilesRandom = responseRandomProfiles;
             return View(responseData);
         }
+
+        public IActionResult PrivacyPolicy() {
+            return View();
+        }
     }
 }

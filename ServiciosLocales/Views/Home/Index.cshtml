@@ -74,9 +74,9 @@
         </div>
     </div>
 </section>
-<section class="pt-[280px] pb-16 md:pb-28 relative">
+<section class="pt-[200px] sm:pt-[280px] pb-16 md:pb-28 relative">
     <div class="absolute right-0 top-0 flex justify-center gap-2 md:gap-8 w-full -translate-y-[22%]">
-        <img src="~/img/social-media.png" alt="social media img" class="max-w-[120px] sm:max-w-[350px]" />
+        <img src="~/img/social-media.png" alt="social media img" class="max-w-[250px] sm:max-w-[350px]" />
         <img src="~/img/mention.png" alt="mention img" class="hidden md:block max-w-[120px] sm:max-w-[350px]" />
     </div>
     <div class="min-h-[500px]">
@@ -99,7 +99,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
                 @foreach (var profile in Model.ListProfilesRandom)
                 {
-                    <a asp-action="DetailProfile" asp-controller="Account" asp-route-username="@profile.UserName" class="p-4 md:p-6 lg:py-8 rounded-md border border-primaryTransparent relative">
+                    <a asp-action="DetailProfile" asp-controller="Account" asp-route-username="@profile.UserName" class="flex flex-col p-4 md:p-6 lg:py-8 rounded-md border border-primaryTransparent relative">
                         <div class="flex flex-row mb-4 md:mb-6">
                             <div class="h-16 w-16 rounded-md">
                                 <img src="@((profile.ImageUrl != null) ? $"data:image/jpeg;base64,{Convert.ToBase64String(profile.ImageUrl)}" : Url.Content("~/img/profile-default.png"))" class="h-full w-full object-cover" alt="img perfil" />
@@ -109,6 +109,7 @@
                                 <p class="parrafo text-neutral">@profile.ProfileName</p>
                             </div>
                         </div>
+                        <div class="size-small text-opacity100 wysing-text-small line-clamp-3 flex-1">@Html.Raw(profile.Description)</div>
                         <div class="mt-4">
                             <div class="btn-secondary small">Conocer más</div>
                         </div>
@@ -130,7 +131,7 @@
         </div>
     </div>
 </section> *@
-<section class="pb-16 md:pb-28">
+<section class="pt-16 md:pt-14 pb-16 md:pb-28">
     <div class="container">
         <div class="relative">
             <div class="absolute right-0 top-0 -translate-y-[50%]">

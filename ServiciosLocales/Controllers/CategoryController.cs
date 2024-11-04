@@ -97,7 +97,7 @@ namespace ServiciosLocales.Controllers
 
         [AllowAnonymous]
         public async Task<IActionResult> ListProfilesByCategory(FilterProfilesViewModel filterProfiles) {
-            var listProfilesFilter = await _account.FilterProfilesPaginate(filterProfiles, 1);
+            var listProfilesFilter = await _account.FilterProfilesPaginate(filterProfiles, 28);
             var responseListCategory = await _category.GetCategoriesByActive(true);
             ViewBag.CategorieSelected = filterProfiles.Category;
             ViewBag.Categories = new SelectList(responseListCategory, "Slug", "Name");

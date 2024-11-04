@@ -4,12 +4,6 @@ using DB.Models;
 using Microsoft.EntityFrameworkCore;
 using Services.Interface;
 using Services.ViewModels;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace Services.Servicio
 {
@@ -76,6 +70,7 @@ namespace Services.Servicio
                     ProfileName = u.User.FullName,
                     ImageUrl = u.ProfileImageUrl,
                     CategoryName = u.Category.Name,
+                    Description = u.Description
                 })
                 .ToListAsync();
 
@@ -103,7 +98,7 @@ namespace Services.Servicio
                         ProfileName = u.User.FullName,
                         ImageUrl = u.ProfileImageUrl,
                         CategoryName = u.Category.Name,
-                        UserName = u.User.UserName
+                        Description = u.Description
                     })
                     .ToListAsync();
 

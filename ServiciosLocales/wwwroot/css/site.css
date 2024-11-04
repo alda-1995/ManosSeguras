@@ -355,3 +355,31 @@ body {
     .btn-paginate.active {
         @apply bg-primary text-white pointer-events-none;
     }
+
+.wysing-text{
+    @apply text-neutral;
+}
+
+    .wysing-text h1, .wysing-text h2, .wysing-text h3, .wysing-text h4, .wysing-text h5{
+        @apply mb-4;
+    }
+
+    .wysing-text p, .wysing-text ul, .wysing-text ol{
+        @apply mb-4;
+    }
+
+    .wysing-text ul, .wysing-text-small ul {
+        @apply list-disc list-inside;
+    }
+
+    .wysing-text ol, .wysing-text-small ol {
+        @apply list-decimal list-inside;
+    }
+
+    .wysing-text a{
+        @apply transition-all duration-300 hover:text-primary;
+    }
+
+.wysing-text-small a{
+    @apply hidden;
+}

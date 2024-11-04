@@ -41,22 +41,22 @@ module.exports = {
     plugins: [
         plugin(function ({ addBase, theme }) {
             addBase({
-                '.size-primary': {
+                '.size-primary, .wysing-text h1': {
                     fontSize: "calc(32px + (36 - 32) * ((100vw - 300px) / (2300 - 300)))",
                     fontWeight: 500,
                     lineHeight: 1.2
                 },
-                '.size-secondary': {
+                '.size-secondary, .wysing-text h2': {
                     fontSize: "calc(24px + (28 - 24) * ((100vw - 300px) / (2300 - 300)))",
                     fontWeight: 700,
                     lineHeight: 1.2
                 },
-                '.size-medium': {
+                '.size-medium, .wysing-text h3': {
                     fontSize: "calc(18px + (22 - 18) * ((100vw - 300px) / (2300 - 300)))",
                     fontWeight: 500,
                     lineHeight: 1.2
                 },
-                '.size-small': {
+                '.size-small, .wysing-text h4': {
                     fontSize: "calc(12px + (12 - 12) * ((100vw - 300px) / (2300 - 300)))",
                     fontWeight: 500,
                     lineHeight: 1.2
@@ -71,7 +71,7 @@ module.exports = {
                     fontWeight: 300,
                     lineHeight: 1.2
                 },
-                '.parrafo': {
+                '.parrafo, .wysing-text p, .wysing-text ul, .wysing-text ol, .wysing-text a': {
                     fontSize: "calc(15px + (16 - 15) * ((100vw - 300px) / (2300 - 300)))",
                     fontWeight: 400,
                     lineHeight: 1.2
