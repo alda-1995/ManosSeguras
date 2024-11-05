@@ -33,7 +33,6 @@ builder.Services.Configure<IdentityOptions>(options =>
     options.Password.RequireUppercase = false;
     options.Password.RequiredLength = 6;
     options.Password.RequiredUniqueChars = 1;
-
     // Lockout settings.
     options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(5);
     options.Lockout.MaxFailedAccessAttempts = 5;
@@ -58,7 +57,6 @@ builder.Services.AddAuthentication().AddGoogle(googleOptions =>
 {
     googleOptions.ClientId = builder.Configuration["Authentication:Google:ClientId"];
     googleOptions.ClientSecret = builder.Configuration["Authentication:Google:ClientSecret"];
-
 }).AddFacebook(facebookOptions => {
     facebookOptions.AppId = builder.Configuration["Authentication:Facebook:AppId"];
     facebookOptions.AppSecret = builder.Configuration["Authentication:Facebook:AppSecret"];
@@ -98,6 +96,18 @@ app.UseRouting();
 app.UseAuthentication();
 
 app.UseAuthorization();
+
+app.MapControllerRoute(
+    name: "DetailProfile",
+    pattern: "perfil/{username}",
+    defaults: new { controller = "Account", action = "DetailProfile" }
+);
+
+app.MapControllerRoute(
+    name: "FilterByCategory",
+    pattern: "perfiles/categoria/{category}",
+    defaults: new { controller = "Category", action = "ListProfilesByCategory" }
+);
 
 app.MapControllerRoute(
     name: "FilterByCategory",

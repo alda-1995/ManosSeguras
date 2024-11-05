@@ -36,5 +36,6 @@ namespace DB.Models
         public byte[]? ProfileImageUrl { get; set; }
         public virtual ApplicationUser User { get; set; }
         public Category Category { get; set; }
+        public ICollection<SocialProfile> SocialProfiles { get; set; } = new List<SocialProfile>();
     }
 }

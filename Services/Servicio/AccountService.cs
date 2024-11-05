@@ -70,7 +70,8 @@ namespace Services.Servicio
                     ProfileName = u.User.FullName,
                     ImageUrl = u.ProfileImageUrl,
                     CategoryName = u.Category.Name,
-                    Description = u.Description
+                    Description = u.Description,
+                    UserName = u.User.UserName
                 })
                 .ToListAsync();
 
@@ -98,7 +99,8 @@ namespace Services.Servicio
                         ProfileName = u.User.FullName,
                         ImageUrl = u.ProfileImageUrl,
                         CategoryName = u.Category.Name,
-                        Description = u.Description
+                        Description = u.Description,
+                        UserName = u.User.UserName
                     })
                     .ToListAsync();
 
@@ -132,6 +134,42 @@ namespace Services.Servicio
                         CategoryName = p.Category.Name,
                         CreatedAt = p.CreatedAt,
                         IdUser = p.User.Id
+                    }).FirstOrDefaultAsync();
+                return getProfileAccount;
+            }
+            catch (Exception ex)
+            {
+                return null;
+            }
+        }
+
+        public async Task<DetailsProfileUserViewModel?> GetProfileByUserName(string username)
+        {
+            try
+            {
+                var getProfileAccount = await _bdContext.UserProfiles.Where(p => p.User.UserName == username)
+                    .Select(p => new DetailsProfileUserViewModel
+                    {
+                        IdProfile = p.Id,
+                        Address = p.Address,
+                        CategoryId = p.CategoryId,
+                        PhoneNumber = p.PhoneNumber,
+                        ShowAddressPublicly = p.ShowAddressPublicly,
+                        ShowPhoneNumberPublicly = p.ShowPhoneNumberPublicly,
+                        Description = p.Description,
+                        ImageUrl = p.ProfileImageUrl,
+                        MaxPrice = (p.MaxPrice.HasValue) ? p.MaxPrice.Value.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) : "",
+                        MinPrice = (p.MinPrice.HasValue) ? p.MinPrice.Value.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) : "",
+                        ProfileName = p.User.FullName,
+                        CategoryName = p.Category.Name,
+                        CreatedAt = p.CreatedAt,
+                        IdUser = p.User.Id,
+                        Socials = p.SocialProfiles.Select(s => new SocialViewModel
+                        {
+                            Id = s.Id,
+                            Platform = s.Platform,
+                            Url = s.Url
+                        }).ToList()
                     }).FirstOrDefaultAsync();
                 return getProfileAccount;
             }

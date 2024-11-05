@@ -60,9 +60,19 @@ namespace ServiciosLocales.Controllers
 
         [HttpGet]
         [AllowAnonymous]
-        public IActionResult DetailProfile()
+        public async Task<IActionResult> DetailProfile(string? username)
         {
-            return View();
+            if (string.IsNullOrEmpty(username))
+            {
+                return NotFound();
+            }
+            var detailProfile = await _account.GetProfileByUserName(username);
+            if(detailProfile == null)
+            {
+                return NotFound();
+            }
+
+            return View(detailProfile);
         }
 
         [HttpPost]

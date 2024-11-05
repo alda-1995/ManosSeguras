@@ -7,6 +7,7 @@ namespace Services.Interface
         Task<(bool result, string message)> AddProfileMember(ProfileViewModel profileView, string idUser);
         Task<(bool result, string message)> UpdateProfileMember(ProfileViewModel profileView, int idProfile);
         Task<DetailsProfileUserViewModel?> GetProfileByUserId(string userId);
+        Task<DetailsProfileUserViewModel?> GetProfileByUserName(string username);
         Task<(bool result, string message)> UpdateImage(byte[]? imgByte, string idUser);
         Task<bool> ProfileExists(string idUser);
         Task<List<DetailsProfileUserViewModel>> GetUsersNewWeekend();
