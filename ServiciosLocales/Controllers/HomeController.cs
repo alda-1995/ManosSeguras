@@ -29,6 +29,10 @@ namespace ServiciosLocales.Controllers
             return View(responseData);
         }
 
+        public IActionResult TermsConditions() { 
+            return View();
+        }
+
         public IActionResult PrivacyPolicy() {
             return View();
         }
