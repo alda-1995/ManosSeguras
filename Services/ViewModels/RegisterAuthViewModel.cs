@@ -23,5 +23,7 @@ namespace Services.ViewModels
         [Required(ErrorMessage = "Confirmar la contraseña es obligatorio.")]
         [Compare("Password", ErrorMessage = "Las contraseñas no coinciden.")]
         public string ConfirmPassword { get; set; }
+        [Required(ErrorMessage = "Por favor acepta mis términos y condiciones.")]
+        public bool AcceptTerms {  get; set; }
     }
 }

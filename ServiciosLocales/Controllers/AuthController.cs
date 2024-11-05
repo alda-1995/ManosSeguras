@@ -93,6 +93,11 @@ namespace ServiciosLocales.Controllers
         {
             if (ModelState.IsValid)
             {
+                if (!registerAuth.AcceptTerms)
+                {
+                    ModelState.AddModelError("", "Por favor acepta los términos y condiciones.");
+                    return View("Register", registerAuth);
+                }
                 var result = await auth.RegisterUser(registerAuth);
                 if (!result.result)
                 {
