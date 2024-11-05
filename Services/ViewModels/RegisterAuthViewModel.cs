@@ -13,6 +13,7 @@ namespace Services.ViewModels
         public string UserName { get; set; }
 
         [Required(ErrorMessage = "El correo es obligatorio.")]
+        [EmailAddress(ErrorMessage = "El correo es inválido")]
         public string Email { get; set; }
 
         [Required(ErrorMessage = "La contraseña es obligatoria.")]

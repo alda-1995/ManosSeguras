@@ -43,6 +43,25 @@ if (document.querySelector(".drawer-menu")) {
     });
 }
 
+document.querySelectorAll('.password-input').forEach((p) => {
+    let inputPassword = p.querySelector("input");
+    console.log(inputPassword);
+    const eyesBtn = p.querySelectorAll(".icon-password");
+
+    const toggleInputPassword = () => {
+        if (inputPassword.type === "password") {
+            inputPassword.type = "text";
+            p.classList.add("input-show-password");
+        } else {
+            inputPassword.type = "password";
+            p.classList.remove("input-show-password");
+        }
+    };
+    eyesBtn.forEach((eye) => {
+        eye.addEventListener("click", toggleInputPassword);
+    });
+});
+
 const hamburguerMenu = document.querySelector(".hamburguer-menu");
 const plastMenu = document.querySelector(".plast-menu");
 const sidebarMenu = document.querySelector(".sidebar-menu");
