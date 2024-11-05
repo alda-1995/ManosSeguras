@@ -26,7 +26,6 @@ namespace DB.Models
         public decimal? MinPrice { get; set; }
         [Column(TypeName = "decimal(18, 2)")]
         public decimal? MaxPrice { get; set; }
-
         public bool IsActive { get; set; } = true;
 
         [ForeignKey(nameof(User))]

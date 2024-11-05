@@ -25,5 +25,6 @@ namespace Services.ViewModels
         public string ConfirmPassword { get; set; }
         [Required(ErrorMessage = "Por favor acepta mis términos y condiciones.")]
         public bool AcceptTerms {  get; set; }
+        public bool IsOver18Confirmed { get; set; }
     }
 }

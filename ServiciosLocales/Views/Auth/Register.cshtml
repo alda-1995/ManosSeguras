@@ -91,10 +91,15 @@
                         <span asp-validation-for="ConfirmPassword" class="label-required"></span>
                     </div>
                     <div class="mt-4 flex flex-col">
-                        <label class="radio-parent mb-6">
+                        <label class="radio-parent mb-4">
                             <input type="checkbox" asp-for="AcceptTerms" class="peer">
                             <span class="block circle-button peer-checked:bg-primary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full after:content-['']"></span>
-                            <span class="ml-4 inline-block font-button font-bold text-neutral">He leído y acepto los términos.</span>
+                            <span class="ml-4 inline-block font-button font-bold text-neutral">He leído y acepto los términos. <a class="underline transition-all duration-300 hover:text-primary focus:text-primary" target="_blank" asp-controller="Home" asp-action="TermsConditions">Leer los Términos y Condiciones</a></span>
+                        </label>
+                        <label class="radio-parent mb-6">
+                            <input type="checkbox" asp-for="IsOver18Confirmed" class="peer">
+                            <span class="block circle-button peer-checked:bg-primary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full after:content-['']"></span>
+                            <span class="ml-4 inline-block font-button font-bold text-neutral">Confirmo que tengo al menos 18 años.</span>
                         </label>
                         <button type="submit" class="btn-primary">Registrar</button>
                         <div class="mt-2">

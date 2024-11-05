@@ -98,6 +98,11 @@ namespace ServiciosLocales.Controllers
                     ModelState.AddModelError("", "Por favor acepta los términos y condiciones.");
                     return View("Register", registerAuth);
                 }
+                if (!registerAuth.IsOver18Confirmed)
+                {
+                    ModelState.AddModelError("", "Para registrarte, es necesario que seas mayor de edad.");
+                    return View("Register", registerAuth);
+                }
                 var result = await auth.RegisterUser(registerAuth);
                 if (!result.result)
                 {
