@@ -49,7 +49,7 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.Cookie.HttpOnly = true;
     options.ExpireTimeSpan = TimeSpan.FromHours(1);
     options.LoginPath = "/Auth/Login";
-    options.AccessDeniedPath = "/Auth/Login";
+    options.AccessDeniedPath = "/Home/Denied";
     options.SlidingExpiration = true;
 });
 
@@ -96,6 +96,8 @@ app.UseRouting();
 app.UseAuthentication();
 
 app.UseAuthorization();
+
+app.UseStatusCodePagesWithReExecute("/Home/NotFound", "?statusCode={0}");
 
 app.MapControllerRoute(
     name: "DetailProfile",

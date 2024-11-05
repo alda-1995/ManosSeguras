@@ -36,5 +36,19 @@ namespace ServiciosLocales.Controllers
         public IActionResult PrivacyPolicy() {
             return View();
         }
+
+        public IActionResult Error()
+        {
+            return View();
+        }
+
+        public IActionResult Denied() {
+            return View(); 
+        }
+
+        public IActionResult NotFound()
+        {   
+            return View();
+        }
     }
 }
