@@ -1,0 +1,86 @@
+﻿@model IEnumerable<Services.ViewModels.StateViewModel>;
+
+@{
+    Layout = "_LayoutDrawer";
+}
+<div class="flex flex-col border border-bordercolor rounded-lg p-4 md:p-6 max-w-2xl">
+    <div class="flex flex-col md:flex-row-reverse md:justify-between mb-4">
+        <div class="flex justify-end md:inline-block mb-4 md:mb-0">
+            <a asp-action="Create" asp-controller="State" class="btn-secondary small">Nuevo</a>
+        </div>
+        <h2 class="text-neutral size-medium">Estados</h2>
+    </div>
+    <table>
+        <thead class="border-b text-left">
+            <tr class="size-small">
+                <th scope="col" class="hidden sm:table-cell px-2 py-3.5 text-gray-900">
+                    Nombre
+                </th>
+                <th scope="col" class="hidden sm:table-cell px-2 py-3.5 text-gray-900">
+                    Abreviación
+                </th>
+                <th scope="col" class="hidden sm:table-cell px-2 py-3.5 text-gray-900">
+                    Activo
+                </th>
+                <th scope="col" class="hidden sm:table-cell py-3.5 pl-3 pr-4 sm:pr-6">
+                    Acción
+                </th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-y-primary parrafo">
+            @foreach (var state in Model)
+            {
+                <tr class="transition-all duration-300 hover:bg-primaryTransparent block sm:table-row">
+                    <td data-th="Nombre" class="item-td">
+                        @state.Name
+                    </td>
+                    <td data-th="Abreviación" class="item-td">
+                        @state.Abbreviation
+                    </td>
+                    <td data-th="Activo" class="item-td">
+                        @(state.IsActive ? "Activo" : "Inactivo")
+                    </td>
+                    <td data-th="Acción" class="item-td">
+                        <div class="flex items-center gap-2">
+                            <a asp-action="Detail" asp-controller="State" asp-route-id="@state.Id" class="icon-link-g">
+                                Ver detalle
+                            </a>
+                            <a asp-action="Edit" asp-controller="State" asp-route-id="@state.Id" class="icon-link-g edit-link">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>square-edit-outline</title><path d="M5,3C3.89,3 3,3.89 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19H5V5H12V3H5M17.78,4C17.61,4 17.43,4.07 17.3,4.2L16.08,5.41L18.58,7.91L19.8,6.7C20.06,6.44 20.06,6 19.8,5.75L18.25,4.2C18.12,4.07 17.95,4 17.78,4M15.37,6.12L8,13.5V16H10.5L17.87,8.62L15.37,6.12Z" /></svg>
+                            </a>
+                            <a href="#" data-url="@Url.Action("Delete", "State", new { id = state.Id })" class="icon-link-g remove-button toggleOpenModal">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>delete-outline</title><path d="M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19M8,9H16V19H8V9M15.5,4L14.5,3H9.5L8.5,4H5V6H19V4H15.5Z" /></svg>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- Modal confirm -->
+<div class="hidden top-0 left-0 z-20 flex items-center justify-center w-screen h-screen" aria-modal="true" tabindex="-1" role="dialog" id="modalConfirm">
+    <div class="absolute top-0 left-0 h-full w-full bg-slate-300/20 backdrop-blur-sm toggleOpenModal">
+    </div>
+    <!-- Modal -->
+    <div class="relative z-[2] flex max-h-[90vh] max-w-xl flex-col gap-6 overflow-hidden rounded bg-white p-6 text-neutral shadow-xl shadow-slate-700/10 text-center" role="document">
+        <!-- Modal header -->
+        <header id="header-5a" class="flex flex-col items-center gap-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 stroke-pink-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" role="graphics-symbol" aria-labelledby="title-21 desc-21">
+                <title id="title-21">Icon title</title>
+                <desc id="desc-21">
+                    A more detailed description of the icon
+                </desc>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+            <h3 class="flex-1 text-xl font-medium text-slate-700">¿Estas seguro de eliminar <span id="title-confirm"></span>?</h3>
+        </header>
+        <!-- Modal actions -->
+        <div class="flex justify-start gap-2">
+            <button id="confirmModal" type="button" class="btn-primary">Si, estoy seguro</button>
+            <button type="button" class="btn-cancel toggleOpenModal">Cancelar</button>
+        </div>
+    </div>
+</div>
+<!-- Modal confirm -->

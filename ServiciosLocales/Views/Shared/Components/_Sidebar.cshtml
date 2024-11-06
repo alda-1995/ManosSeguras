@@ -35,6 +35,16 @@
             @if (User.IsInRole("Admin"))
             {
                 <li>
+                    <a asp-action="Index" asp-controller="State" class="inline-flex items-center font-menu group transition-all duration-300">
+                        <div class="mr-4 h-9 w-9 flex items-center justify-center rounded-md bg-primaryTransparent group-hover:bg-primary group-hover:text-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3v1.5M3 21v-6m0 0 2.77-.693a9 9 0 0 1 6.208.682l.108.054a9 9 0 0 0 6.086.71l3.114-.732a48.524 48.524 0 0 1-.005-10.499l-3.11.732a9 9 0 0 1-6.085-.711l-.108-.054a9 9 0 0 0-6.208-.682L3 4.5M3 15V4.5" />
+                            </svg>
+                        </div>
+                        <span>Estados</span>
+                    </a>
+                </li>
+                <li>
                     <a asp-action="Index" asp-controller="Category" class="inline-flex items-center font-menu group transition-all duration-300">
                         <div class="mr-4 h-9 w-9 flex items-center justify-center rounded-md bg-primaryTransparent group-hover:bg-primary group-hover:text-white">
                             <svg class="w-6 h-6 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>folder-outline</title><path d="M20,18H4V8H20M20,6H12L10,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V8C22,6.89 21.1,6 20,6Z" /></svg>

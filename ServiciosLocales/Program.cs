@@ -23,6 +23,8 @@ builder.Services.AddScoped<IAccount, AccountService>();
 builder.Services.AddScoped<ISocial, SocialService>();
 builder.Services.AddScoped<IEmailSender, EmailService>();
 builder.Services.AddScoped<IUser, UserService>();
+builder.Services.AddScoped<IState, StateService>();
+
 
 builder.Services.Configure<IdentityOptions>(options =>
 {

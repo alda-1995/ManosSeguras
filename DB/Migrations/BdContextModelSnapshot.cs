@@ -118,6 +118,36 @@ namespace DB.Migrations
                     b.ToTable("Category");
                 });
 
+            modelBuilder.Entity("DB.Models.Municipalitie", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
+
+                    b.Property<int>("IdState")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .HasMaxLength(350)
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(350)
+                        .HasColumnType("nvarchar(350)");
+
+                    b.Property<int>("StateId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StateId");
+
+                    b.ToTable("Municipalitie");
+                });
+
             modelBuilder.Entity("DB.Models.SocialProfile", b =>
                 {
                     b.Property<int>("Id")
@@ -143,6 +173,32 @@ namespace DB.Migrations
                     b.HasIndex("ProfileId");
 
                     b.ToTable("SocialProfiles");
+                });
+
+            modelBuilder.Entity("DB.Models.State", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
+
+                    b.Property<string>("Abbreviation")
+                        .IsRequired()
+                        .HasMaxLength(350)
+                        .HasColumnType("nvarchar(350)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(350)
+                        .HasColumnType("nvarchar(350)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("State");
                 });
 
             modelBuilder.Entity("DB.Models.UserProfile", b =>
@@ -337,10 +393,21 @@ namespace DB.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("DB.Models.Municipalitie", b =>
+                {
+                    b.HasOne("DB.Models.State", "State")
+                        .WithMany()
+                        .HasForeignKey("StateId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("State");
+                });
+
             modelBuilder.Entity("DB.Models.SocialProfile", b =>
                 {
                     b.HasOne("DB.Models.UserProfile", "UserProfile")
-                        .WithMany()
+                        .WithMany("SocialProfiles")
                         .HasForeignKey("ProfileId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -427,6 +494,11 @@ namespace DB.Migrations
             modelBuilder.Entity("DB.Models.Category", b =>
                 {
                     b.Navigation("UserProfiles");
+                });
+
+            modelBuilder.Entity("DB.Models.UserProfile", b =>
+                {
+                    b.Navigation("SocialProfiles");
                 });
 #pragma warning restore 612, 618
         }
