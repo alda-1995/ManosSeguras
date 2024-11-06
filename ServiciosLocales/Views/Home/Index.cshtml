@@ -96,27 +96,44 @@
                     }
                 </ul>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
-                @foreach (var profile in Model.ListProfilesRandom)
-                {
-                    <a asp-action="DetailProfile" asp-controller="Account" asp-route-username="@profile.UserName" class="flex flex-col p-4 md:p-6 lg:py-8 rounded-md border border-primaryTransparent relative">
-                        <div class="flex flex-row mb-4 md:mb-6">
-                            <div class="h-16 w-16 rounded-md">
-                                <img src="@((profile.ImageUrl != null) ? $"data:image/jpeg;base64,{Convert.ToBase64String(profile.ImageUrl)}" : Url.Content("~/img/profile-default.png"))" class="h-full w-full object-cover" alt="img perfil" />
+            @if(Model.ListProfilesRandom.Count > 0)
+            {
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
+                    @foreach (var profile in Model.ListProfilesRandom)
+                    {
+                        <a asp-action="DetailProfile" asp-controller="Account" asp-route-username="@profile.UserName" class="flex flex-col p-4 md:p-6 lg:py-8 rounded-md border border-primaryTransparent relative">
+                            <div class="flex flex-row mb-4 md:mb-6">
+                                <div class="h-16 w-16 rounded-md">
+                                    <img src="@((profile.ImageUrl != null) ? $"data:image/jpeg;base64,{Convert.ToBase64String(profile.ImageUrl)}" : Url.Content("~/img/profile-default.png"))" class="h-full w-full object-cover" alt="img perfil" />
+                                </div>
+                                <div class="flex-1 pl-4">
+                                    <h3 class="size-medium mb-2 text-primary">@profile.CategoryName</h3>
+                                    <p class="parrafo text-neutral">@profile.ProfileName</p>
+                                </div>
                             </div>
-                            <div class="flex-1 pl-4">
-                                <h3 class="size-medium mb-2 text-primary">@profile.CategoryName</h3>
-                                <p class="parrafo text-neutral">@profile.ProfileName</p>
+                            <div class="size-small text-opacity100 wysing-text-small line-clamp-3 flex-1">@Html.Raw(profile.Description)</div>
+                            <div class="mt-4">
+                                <div class="btn-secondary small">Conocer más</div>
                             </div>
-                        </div>
-                        <div class="size-small text-opacity100 wysing-text-small line-clamp-3 flex-1">@Html.Raw(profile.Description)</div>
-                        <div class="mt-4">
-                            <div class="btn-secondary small">Conocer más</div>
-                        </div>
-                        <div class="absolute bottom-0 right-0 w-full h-[4px] bg-gradient-card-bottom"></div>
-                    </a>
-                }
-            </div>
+                            <div class="absolute bottom-0 right-0 w-full h-[4px] bg-gradient-card-bottom"></div>
+                        </a>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="flex flex-col items-center text-center max-w-md mx-auto mt-16">
+                    <div class="p-6 rounded-full flex justify-center items-center bg-accent text-white mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m15.75 15.75-2.489-2.489m0 0a3.375 3.375 0 1 0-4.773-4.773 3.375 3.375 0 0 0 4.774 4.774ZM21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                        </svg>
+                    </div>
+                    <p class="text-neutral size-medium">Estamos comenzando una comunidad increíble, ¡y tú puedes ser uno de los primeros en unirte!</p>
+                    <div class="mt-8">
+                        <a asp-action="Register" asp-controller="Auth" class="btn-primary">Unirme a la comunidad</a>
+                    </div>
+                </div>
+            }
         </div>
     </div>
 </section>
