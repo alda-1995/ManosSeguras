@@ -12,16 +12,19 @@ namespace ServiciosLocales.Controllers
     {
         private readonly ICategory _category;
         private readonly IAccount _account;
-        public HomeController(ICategory category, IAccount account)
+        private readonly IMunicipalitie _municipalitie;
+        public HomeController(ICategory category, IAccount account, IMunicipalitie municipalitie)
         {
             _category = category;
             _account = account;
+            _municipalitie = municipalitie;
         }
 
         public async Task<IActionResult> Index()
         {
             var responseListCategory = await _category.GetCategoriesByActive(true);
             var responseRandomProfiles = await _account.FilterProfilesRandom(16);
+
 
             var responseData = new HomeDataViewModel();
             responseData.ListCategory = responseListCategory;

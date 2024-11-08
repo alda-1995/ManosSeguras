@@ -25,6 +25,7 @@ namespace Services.Servicio
                     Address = profileView.Address,
                     Description = profileView.Description,
                     CategoryId = profileView.CategoryId,
+                    MunicipalitieId = profileView.MunicipalitieId,
                     PhoneNumber = profileView.PhoneNumber,
                     ShowAddressPublicly = profileView.ShowAddressPublicly,
                     ShowPhoneNumberPublicly = profileView.ShowPhoneNumberPublicly,
@@ -133,7 +134,9 @@ namespace Services.Servicio
                         ProfileName = p.User.FullName,
                         CategoryName = p.Category.Name,
                         CreatedAt = p.CreatedAt,
-                        IdUser = p.User.Id
+                        IdUser = p.User.Id,
+                        MunicipalitieId = p.MunicipalitieId,
+                        MunicipalitieName = p.Municipalitie.Name
                     }).FirstOrDefaultAsync();
                 return getProfileAccount;
             }
@@ -262,6 +265,7 @@ namespace Services.Servicio
                 userUpdate.ShowPhoneNumberPublicly = profileView.ShowPhoneNumberPublicly;
                 userUpdate.ShowAddressPublicly = profileView.ShowAddressPublicly;
                 userUpdate.CategoryId = profileView.CategoryId;
+                userUpdate.MunicipalitieId = profileView.MunicipalitieId;
                 userUpdate.MaxPrice = decimal.TryParse(profileView.MaxPrice, System.Globalization.NumberStyles.AllowDecimalPoint, System.Globalization.CultureInfo.InvariantCulture, out var maxPrice) ? (decimal?)Math.Round(maxPrice, 2) : null;
                 userUpdate.MinPrice = decimal.TryParse(profileView.MinPrice, System.Globalization.NumberStyles.AllowDecimalPoint, System.Globalization.CultureInfo.InvariantCulture, out var minPrice) ? (decimal?)Math.Round(minPrice, 2) : null;
 

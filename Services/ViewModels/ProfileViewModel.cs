@@ -25,6 +25,8 @@ namespace Services.ViewModels
         public bool ShowAddressPublicly { get; set; }
         [Required(ErrorMessage = "La categoría es obligatoria.")]
         public int CategoryId { get; set; }
+        [Required(ErrorMessage = "El municipio es obligatorio.")]
+        public int MunicipalitieId { get; set; }
         [RegularExpression(@"^\d+(\.\d{1,2})?$", ErrorMessage = "El precio mínimo debe ser un número decimal con hasta dos decimales.")]
         public string? MinPrice { get; set; }
         [RegularExpression(@"^\d+(\.\d{1,2})?$", ErrorMessage = "El precio máximo debe ser un número decimal con hasta dos decimales.")]

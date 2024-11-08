@@ -16,6 +16,20 @@
             </div>
             <div class="md:flex-1 md:px-[5%] xl:px-[8%]">
                 <div class="flex flex-col mb-4">
+                    <label class="font-button font-bold block mb-2">Municipio <span class="label-required">(requerido)</span></label>
+                    <div class="relative">
+                        <select class="select-primary" asp-for="MunicipalitieId" asp-items="ViewBag.Municipalities">
+                            <option disabled selected>Elige tu municipio</option>
+                        </select>
+                        <div class="absolute top-1/2 right-3 -translate-y-1/2 pointer-events-none">
+                            <svg class="w-5 h-5 text-opacity100" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                            </svg>
+                        </div>
+                    </div>
+                    <span asp-validation-for="MunicipalitieId" class="label-required"></span>
+                </div>
+                <div class="flex flex-col mb-4">
                     <label class="font-button font-bold block mb-2">Categoria <span class="label-required">(requerido)</span></label>
                     <div class="relative">
                         <select class="select-primary" asp-for="CategoryId" asp-items="ViewBag.Categories">

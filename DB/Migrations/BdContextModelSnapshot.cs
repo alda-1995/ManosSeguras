@@ -230,6 +230,9 @@ namespace DB.Migrations
                     b.Property<decimal?>("MinPrice")
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<int>("MunicipalitieId")
+                        .HasColumnType("int");
+
                     b.Property<string>("PhoneNumber")
                         .HasMaxLength(15)
                         .HasColumnType("nvarchar(15)");
@@ -250,6 +253,8 @@ namespace DB.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("CategoryId");
+
+                    b.HasIndex("MunicipalitieId");
 
                     b.HasIndex("UserId")
                         .IsUnique();
@@ -420,6 +425,12 @@ namespace DB.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("DB.Models.Municipalitie", "Municipalitie")
+                        .WithMany()
+                        .HasForeignKey("MunicipalitieId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("DB.Models.ApplicationUser", "User")
                         .WithOne("Profile")
                         .HasForeignKey("DB.Models.UserProfile", "UserId")
@@ -427,6 +438,8 @@ namespace DB.Migrations
                         .IsRequired();
 
                     b.Navigation("Category");
+
+                    b.Navigation("Municipalitie");
 
                     b.Navigation("User");
                 });

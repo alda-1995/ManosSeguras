@@ -21,6 +21,8 @@ namespace Services.ViewModels
         public bool ShowAddressPublicly { get; set; }
         public int CategoryId { get; set; }
         public string CategoryName { get; set; }
+        public int MunicipalitieId { get; set; }
+        public string MunicipalitieName { get; set; }
         public string? MinPrice { get; set; }
         public string? MaxPrice { get; set; }
         public DateTime CreatedAt { get; set; }

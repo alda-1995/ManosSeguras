@@ -2,6 +2,7 @@
 using DB.Helpers;
 using Microsoft.EntityFrameworkCore;
 using Services.Interface;
+using Services.ViewModels;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -37,6 +38,23 @@ namespace Services.Servicio
             catch (Exception ex)
             {
                 return (false, ConstMessage.NoSaved);
+            }
+        }
+
+        public async Task<List<MunicipalitieViewModel>> GetAllSMunicipalitiesByActive(bool isActive, string state)
+        {
+            try
+            {
+                return await _bdContext.Municipalitie.Where(s => s.IsActive == isActive && s.State.Abbreviation == state).Select(s => new MunicipalitieViewModel
+                {
+                    Id = s.Id,
+                    Name = s.Name,
+                    IsActive = s.IsActive
+                }).ToListAsync();
+            }
+            catch (Exception ex)
+            {
+                return new List<MunicipalitieViewModel>();
             }
         }
     }

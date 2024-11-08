@@ -15,13 +15,15 @@ namespace ServiciosLocales.Controllers
         private readonly IAuth _auth;
         private readonly ICategory _category;
         private readonly ISocial _social;
+        private readonly IMunicipalitie _municipalitie;
 
-        public AccountController(IAccount account, ICategory category, IAuth auth, ISocial social)
+        public AccountController(IAccount account, ICategory category, IAuth auth, ISocial social, IMunicipalitie municipalitie)
         {
             _account = account;
             _category = category;
             _auth = auth;
             _social = social;
+            _municipalitie = municipalitie;
         }
 
         [HttpGet]
@@ -55,6 +57,8 @@ namespace ServiciosLocales.Controllers
             profileData.ProfileName = responseUserProfile.FullName;
             var responseListCategory = await _category.GetCategoriesByActive(true);
             ViewBag.Categories = new SelectList(responseListCategory, "Id", "Name");
+            var responseMuni = await _municipalitie.GetAllSMunicipalitiesByActive(true, "pue");
+            ViewBag.Municipalities = new SelectList(responseMuni, "Id", "Name");
             return View(profileData);
         }
 
@@ -99,6 +103,8 @@ namespace ServiciosLocales.Controllers
             }
             var responseListCategory = await _category.GetCategoriesByActive(true);
             ViewBag.Categories = new SelectList(responseListCategory, "Id", "Name");
+            var responseMuni = await _municipalitie.GetAllSMunicipalitiesByActive(true, "pue");
+            ViewBag.Municipalities = new SelectList(responseMuni, "Id", "Name");
             ModelState.AddModelError("", "Completa los campos requeridos.");
             return View("CreateProfile", profileView);
         }
@@ -157,13 +163,16 @@ namespace ServiciosLocales.Controllers
                 MinPrice = responseUserProfile.MinPrice,
                 PhoneNumber = responseUserProfile.PhoneNumber,
                 ShowAddressPublicly = responseUserProfile.ShowAddressPublicly,
-                ShowPhoneNumberPublicly = responseUserProfile.ShowPhoneNumberPublicly
+                ShowPhoneNumberPublicly = responseUserProfile.ShowPhoneNumberPublicly,
+                MunicipalitieId = responseUserProfile.MunicipalitieId
             };
 
             ViewData["Id"] = id;
             ViewData["IdUser"] = idUser;
             var responseListCategory = await _category.GetAllCategories();
             ViewBag.Categories = new SelectList(responseListCategory, "Id", "Name");
+            var responseMuni = await _municipalitie.GetAllSMunicipalitiesByActive(true, "pue");
+            ViewBag.Municipalities = new SelectList(responseMuni, "Id", "Name");
             return View(profileData);
         }
 
@@ -192,6 +201,8 @@ namespace ServiciosLocales.Controllers
             }
             var responseListCategory = await _category.GetAllCategories();
             ViewBag.Categories = new SelectList(responseListCategory, "Id", "Name");
+            var responseMuni = await _municipalitie.GetAllSMunicipalitiesByActive(true, "pue");
+            ViewBag.Municipalities = new SelectList(responseMuni, "Id", "Name");
             ModelState.AddModelError("", "Completa los campos requeridos.");
             return View("UpdateProfile", profileView);
         }
