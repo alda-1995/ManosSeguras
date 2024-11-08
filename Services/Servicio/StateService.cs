@@ -4,11 +4,6 @@ using DB.Models;
 using Microsoft.EntityFrameworkCore;
 using Services.Interface;
 using Services.ViewModels;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Services.Servicio
 {
@@ -36,9 +31,13 @@ namespace Services.Servicio
                 {
                     Name = stateView.Name,
                     IsActive = stateView.IsActive,
-                    Abbreviation = stateView.Abbreviation
+                    Abbreviation = stateView.Abbreviation,
+                    Municipalities = stateView.Municipalities.Select(m => new Municipalitie
+                    {
+                        Name = m.Name,
+                        IsActive = true,
+                    }).ToList()
                 };
-
                 await _bdContext.State.AddAsync(state);
                 await _bdContext.SaveChangesAsync();
 
@@ -60,7 +59,7 @@ namespace Services.Servicio
                     return (false, ConstMessage.NotFound);
                 }
 
-                var existStateInMuni = await _bdContext.Municipalitie.Where(c => c.IdState == stateDelete.Id).FirstOrDefaultAsync();
+                var existStateInMuni = await _bdContext.Municipalitie.Where(c => c.StateId == stateDelete.Id).FirstOrDefaultAsync();
                 if (existStateInMuni != null)
                 {
                     return (false, "El estado ya ha sido asignada.");
@@ -81,14 +80,22 @@ namespace Services.Servicio
         {
             try
             {
-                return await _bdContext.State.Where(c => c.Id == id)
-                .Select(s => new StateViewModel
-                {
-                    Id = s.Id,
-                    Name = s.Name,
-                    IsActive = s.IsActive,
-                    Abbreviation = s.Abbreviation
-                }).FirstOrDefaultAsync();
+                return await _bdContext.State
+           .Where(c => c.Id == id)
+           .Select(s => new StateViewModel
+           {
+               Id = s.Id,
+               Name = s.Name,
+               IsActive = s.IsActive,
+               Abbreviation = s.Abbreviation,
+               Municipalities = s.Municipalities.Select(m => new MunicipalitieViewModel
+               {
+                   Id = m.Id,
+                   IsActive = m.IsActive,
+                   Name = m.Name
+               }).ToList()
+           })
+           .FirstOrDefaultAsync();
             }
             catch (Exception ex)
             {
@@ -146,7 +153,24 @@ namespace Services.Servicio
                 stateyUpdate.IsActive = stateView.IsActive;
                 stateyUpdate.Abbreviation = stateView.Abbreviation;
 
+                var muniListNotId = stateView.Municipalities.Where(m => m.Id == 0).Select(m => new Municipalitie
+                {
+                    Name = m.Name,
+                    IsActive= m.IsActive,
+                    StateId = stateView.Id,
+                }).ToList();
+
+                var muniListUpdate = stateView.Municipalities.Where(m => m.Id != 0).Select(m => new Municipalitie
+                {
+                    Id = m.Id,
+                    StateId= stateView.Id,
+                    Name = m.Name,
+                    IsActive = m.IsActive
+                }).ToList();
+
                 _bdContext.State.Update(stateyUpdate);
+                _bdContext.Municipalitie.UpdateRange(muniListUpdate);
+                await _bdContext.Municipalitie.AddRangeAsync(muniListNotId);
                 await _bdContext.SaveChangesAsync();
 
                 return (true, ConstMessage.Updated);

@@ -22,6 +22,33 @@
             <div class="circle-button peer-checked:bg-primary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full after:content-['']"></div>
             <span class="ml-4 inline-block font-button font-bold text-neutral">Activo</span>
         </label>
+        <div class="flex flex-col mb-4">
+            <label class="font-button font-bold block mb-2">Municipios</label>
+            <div id="municipalities">
+                @for (int i = 0; i < Model.Municipalities.Count; i++)
+                {
+                    <div id="municipality-template" class="flex flex-col mb-2 field-category">
+                        <div class="flex space-x-2 mb-2">
+                            <div class="flex-1 flex flex-col gap-2">
+                                <div class="flex flex-col">
+                                    <input asp-for="@Model.Municipalities[i].Name" class="input-primary" type="text" placeholder="Nombre del municipio" />
+                                    <span asp-validation-for="@Model.Municipalities[i].Name" class="label-required"></span>
+                                </div>
+                                <div class="flex flex-col items-start">
+                                    <label class="radio-parent">
+                                        <input asp-for="@Model.Municipalities[i].IsActive" type="checkbox" class="peer">
+                                        <div class="circle-button peer-checked:bg-primary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full after:content-['']"></div>
+                                        <span class="ml-4 inline-block font-button font-bold text-neutral">Activo</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-secondary remove-municipality">Eliminar</button>
+                        </div>
+                    </div>
+                }
+            </div>
+            <button type="button" class="btn-secondary mt-2" id="addMunicipality">Agregar municipio</button>
+        </div>
         <div class="mt-4">
             <button type="submit" class="btn-primary">Guardar</button>
         </div>

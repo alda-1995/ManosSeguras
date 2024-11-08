@@ -133,30 +133,54 @@ if (btnToggles.length > 0) {
     document.addEventListener("click", handleClickOutside);
 }
 
+if (document.querySelector(".nameGenerateSlug")) {
+    document.querySelector(".nameGenerateSlug").addEventListener("input", function (e) {
+        var value = e.target.value;
+        console.log(value);
 
-//document.querySelectorAll('input[type="number"]').forEach(function (input) {
-//    input.addEventListener("input", function (e) {
-//        let value = parseFloat(e.target.value);
-//        if (!isNaN(value)) {
-//            e.target.value = value.toFixed(2);
-//        }
-//    });
-//});
-document.querySelector(".nameGenerateSlug").addEventListener("input", function (e) {
-    var value = e.target.value;
-    console.log(value);
+        const slug = value
+            .toLowerCase()
+            .trim()
+            .replace(/[áàäâã]/g, 'a')
+            .replace(/[éèëê]/g, 'e')
+            .replace(/[íìïî]/g, 'i')
+            .replace(/[óòöôõ]/g, 'o')
+            .replace(/[úùüû]/g, 'u')
+            .replace(/[ñ]/g, 'n')
+            .replace(/[^a-z0-9 -]/g, '')
+            .replace(/\s+/g, '-')
+            .replace(/-+/g, '-');
+        document.getElementById("Slug").setAttribute("value", slug);
+    });
+}
 
-    const slug = value
-        .toLowerCase()
-        .trim()
-        .replace(/[áàäâã]/g, 'a')
-        .replace(/[éèëê]/g, 'e')
-        .replace(/[íìïî]/g, 'i')
-        .replace(/[óòöôõ]/g, 'o')
-        .replace(/[úùüû]/g, 'u')
-        .replace(/[ñ]/g, 'n')
-        .replace(/[^a-z0-9 -]/g, '')
-        .replace(/\s+/g, '-')
-        .replace(/-+/g, '-');
-    document.getElementById("Slug").setAttribute("value", slug);
+
+document.getElementById('addMunicipality').addEventListener('click', function () {
+    let municipalityIndex = document.querySelectorAll(".field-category").length;
+    const template = document.getElementById('municipality-template').cloneNode(true);
+    let inputHidden = template.querySelectorAll('input[type="hidden"]').length;
+    template.setAttribute("id", "");
+    template.querySelectorAll('input').forEach((inp, idx) => {
+        if (inp.type === 'text') {
+            inp.name = `Municipalities[${municipalityIndex}].Name`;
+            inp.setAttribute("value", ""); // Limpia el campo de texto
+        } else if (inp.type === 'checkbox') {
+            inp.name = `Municipalities[${municipalityIndex}].IsActive`;
+            inp.checked = false; // Limpia el checkbox
+        }
+    });
+    if (inputHidden > 0) {
+        template.querySelector(".toggleOpenModal").classList.add("remove-municipality");
+    }
+    document.getElementById('municipalities').appendChild(template);
+});
+document.getElementById('municipalities').addEventListener('click', function (e) {
+    if (e.target.classList.contains('remove-municipality')) {
+        e.preventDefault();
+        const parentCategory = e.target.closest('.field-category');
+        if (parentCategory) {
+            console.log(parentCategory);
+            parentCategory.remove();
+        }
+    }
 });

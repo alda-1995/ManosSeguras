@@ -17,8 +17,8 @@ namespace DB.Models
         [MaxLength(350)]
         public bool IsActive { get; set; }
 
-        [ForeignKey(nameof(IdState))]
-        public int IdState { get; set; }
-        public virtual State State { get; set; }
+        [ForeignKey(nameof(State))]
+        public int StateId { get; set; }
+        public State State { get; set; }
     }
 }

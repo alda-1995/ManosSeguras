@@ -24,7 +24,7 @@ builder.Services.AddScoped<ISocial, SocialService>();
 builder.Services.AddScoped<IEmailSender, EmailService>();
 builder.Services.AddScoped<IUser, UserService>();
 builder.Services.AddScoped<IState, StateService>();
-
+builder.Services.AddScoped<IMunicipalitie, MunicipalitieService>();
 
 builder.Services.Configure<IdentityOptions>(options =>
 {

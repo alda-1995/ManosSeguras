@@ -11,5 +11,7 @@ namespace DB.Models
         [MaxLength(350)]
         public string Abbreviation { get; set; }
         public bool IsActive { get; set; }
+
+        public ICollection<Municipalitie> Municipalities { get; set; } = new List<Municipalitie>();
     }
 }

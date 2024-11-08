@@ -17,5 +17,7 @@ namespace Services.ViewModels
         [Required(ErrorMessage = "La abreviación es obligatoria.")]
         public string Abbreviation { get; set; }
         public bool IsActive { get; set; }
+
+        public List<MunicipalitieViewModel> Municipalities { get; set; }
     }
 }

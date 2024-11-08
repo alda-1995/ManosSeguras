@@ -10,9 +10,12 @@ namespace ServiciosLocales.Controllers
     public class StateController : Controller
     {
         private readonly IState _state;
+        private readonly IMunicipalitie _municipalitie;
 
-        public StateController(IState state) {
+        public StateController(IState state, IMunicipalitie municipalitie)
+        {
             _state = state;
+            _municipalitie = municipalitie;
         }
 
         public async Task<IActionResult> Index()
@@ -23,7 +26,12 @@ namespace ServiciosLocales.Controllers
 
         public IActionResult Create()
         {
-            return View();
+            var response = new StateViewModel();
+            response.Municipalities = new List<MunicipalitieViewModel>
+            {
+                new MunicipalitieViewModel() { Name = "", IsActive = false },
+            };
+            return View(response);
         }
 
         [HttpPost]
@@ -41,7 +49,7 @@ namespace ServiciosLocales.Controllers
                 return RedirectToAction("Index", "State");
             }
             ModelState.AddModelError("", "Completa los campos.");
-            return View();
+            return View("Create", stateView);
         }
 
         public async Task<IActionResult> Edit(int? id)
@@ -75,6 +83,16 @@ namespace ServiciosLocales.Controllers
             }
             TempData["SuccessGlobal"] = "Se eliminó el estado correctamente.";
             return RedirectToAction("Index", "State");
+        }
+
+        public async Task<IActionResult> DeleteMuni(int id, int idState)
+        {
+            var response = await _municipalitie.DeleteMunicipalitie(id);
+            if (!response.result)
+            {
+                TempData["ErrorGlobal"] = response.message;
+            }
+            return RedirectToAction("Edit", new { id = idState });
         }
 
         [HttpPost]

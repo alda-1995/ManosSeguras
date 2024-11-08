@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace DB.Migrations
 {
     [DbContext(typeof(BdContext))]
-    [Migration("20241106004331_add-state-munici-tables")]
+    [Migration("20241107201813_add-state-munici-tables")]
     partial class addstatemunicitables
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -127,9 +127,6 @@ namespace DB.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
-
-                    b.Property<int>("IdState")
-                        .HasColumnType("int");
 
                     b.Property<bool>("IsActive")
                         .HasMaxLength(350)
@@ -398,7 +395,7 @@ namespace DB.Migrations
             modelBuilder.Entity("DB.Models.Municipalitie", b =>
                 {
                     b.HasOne("DB.Models.State", "State")
-                        .WithMany()
+                        .WithMany("Municipalities")
                         .HasForeignKey("StateId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -496,6 +493,11 @@ namespace DB.Migrations
             modelBuilder.Entity("DB.Models.Category", b =>
                 {
                     b.Navigation("UserProfiles");
+                });
+
+            modelBuilder.Entity("DB.Models.State", b =>
+                {
+                    b.Navigation("Municipalities");
                 });
 
             modelBuilder.Entity("DB.Models.UserProfile", b =>

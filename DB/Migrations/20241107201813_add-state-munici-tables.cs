@@ -31,7 +31,6 @@ namespace DB.Migrations
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Name = table.Column<string>(type: "nvarchar(350)", maxLength: 350, nullable: false),
                     IsActive = table.Column<bool>(type: "bit", maxLength: 350, nullable: false),
-                    IdState = table.Column<int>(type: "int", nullable: false),
                     StateId = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>

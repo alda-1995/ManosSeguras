@@ -23,8 +23,61 @@
             <div class="circle-button peer-checked:bg-primary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full after:content-['']"></div>
             <span class="ml-4 inline-block font-button font-bold text-neutral">Activo</span>
         </label>
+        <div class="flex flex-col mb-4">
+            <label class="font-button font-bold block mb-2">Municipios</label>
+            <div id="municipalities">
+                @for (int i = 0; i < Model.Municipalities.Count; i++)
+                {
+                    <div id="@(i == 0 ? "municipality-template" : "")" class="flex flex-col mb-2 field-category">
+                        <input type="hidden" asp-for="@Model.Municipalities[i].Id" />
+                        <div class="flex space-x-2 mb-2">
+                            <div class="flex-1 flex flex-col gap-2">
+                                <div class="flex flex-col">
+                                    <input asp-for="@Model.Municipalities[i].Name" class="input-primary" type="text" placeholder="Nombre del municipio" />
+                                    <span asp-validation-for="@Model.Municipalities[i].Name" class="label-required"></span>
+                                </div>
+                                <div class="flex flex-col items-start">
+                                    <label class="radio-parent">
+                                        <input asp-for="@Model.Municipalities[i].IsActive" type="checkbox" class="peer">
+                                        <div class="circle-button peer-checked:bg-primary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full after:content-['']"></div>
+                                        <span class="ml-4 inline-block font-button font-bold text-neutral">Activo</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <a href="#" data-url="@Url.Action("DeleteMuni", "State", new { id = Model.Municipalities[i].Id, idState = Model.Id })" class="btn-secondary toggleOpenModal">Eliminar</a>
+                        </div>
+                    </div>
+                }
+            </div>
+            <button type="button" class="btn-secondary mt-2" id="addMunicipality">Agregar municipio</button>
+        </div>
         <div class="mt-4">
             <button type="submit" class="btn-primary">Guardar</button>
         </div>
     </form>
 </div>
+<!-- Modal confirm -->
+<div class="hidden top-0 left-0 z-20 flex items-center justify-center w-screen h-screen" aria-modal="true" tabindex="-1" role="dialog" id="modalConfirm">
+    <div class="absolute top-0 left-0 h-full w-full bg-slate-300/20 backdrop-blur-sm toggleOpenModal">
+    </div>
+    <!-- Modal -->
+    <div class="relative z-[2] flex max-h-[90vh] max-w-xl flex-col gap-6 overflow-hidden rounded bg-white p-6 text-neutral shadow-xl shadow-slate-700/10 text-center" role="document">
+        <!-- Modal header -->
+        <header id="header-5a" class="flex flex-col items-center gap-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 stroke-pink-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" role="graphics-symbol" aria-labelledby="title-21 desc-21">
+                <title id="title-21">Icon title</title>
+                <desc id="desc-21">
+                    A more detailed description of the icon
+                </desc>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+            <h3 class="flex-1 text-xl font-medium text-slate-700">¿Estas seguro de eliminar <span id="title-confirm"></span>?</h3>
+        </header>
+        <!-- Modal actions -->
+        <div class="flex justify-start gap-2">
+            <button id="confirmModal" type="button" class="btn-primary">Si, estoy seguro</button>
+            <button type="button" class="btn-cancel toggleOpenModal">Cancelar</button>
+        </div>
+    </div>
+</div>
+<!-- Modal confirm -->
