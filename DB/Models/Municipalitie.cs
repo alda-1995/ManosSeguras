@@ -16,6 +16,8 @@ namespace DB.Models
         public string Name { get; set; }
         [MaxLength(350)]
         public bool IsActive { get; set; }
+        [MaxLength(350)]
+        public string Slug { get; set; }
 
         [ForeignKey(nameof(State))]
         public int StateId { get; set; }

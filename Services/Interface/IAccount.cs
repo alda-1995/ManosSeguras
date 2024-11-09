@@ -12,6 +12,6 @@ namespace Services.Interface
         Task<bool> ProfileExists(string idUser);
         Task<List<DetailsProfileUserViewModel>> GetUsersNewWeekend();
         Task<PaginateProfileUsersViewModel> FilterProfilesPaginate(FilterProfilesViewModel filterProfiles, int pageSize);
-        Task<List<DetailsProfileUserViewModel>> FilterProfilesRandom(int total);
+        Task<List<DetailsProfileUserViewModel>> FilterProfilesRandom(int total, string? municipalitieSlug);
     }
 } 

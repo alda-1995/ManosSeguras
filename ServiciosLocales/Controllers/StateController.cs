@@ -111,7 +111,7 @@ namespace ServiciosLocales.Controllers
                 return RedirectToAction("Index", "State");
             }
             ModelState.AddModelError("", "Completa los campos.");
-            return View();
+            return View("Edit", stateView);
         }
     }
 }

@@ -398,3 +398,15 @@ body {
     .password-input.input-show-password .icon-password.eye-hidden {
         @apply hidden;
     }
+
+.link-muni {
+    @apply p-4 rounded-md font-button shadow-md transition-all duration-300 hover:bg-primaryTransparent;
+}
+    .link-menu.active{
+        @apply bg-primary text-white;
+    }
+
+.text-invert-rl {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+}

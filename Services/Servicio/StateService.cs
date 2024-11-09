@@ -36,6 +36,7 @@ namespace Services.Servicio
                     {
                         Name = m.Name,
                         IsActive = true,
+                        Slug = m.Slug
                     }).ToList()
                 };
                 await _bdContext.State.AddAsync(state);
@@ -92,7 +93,8 @@ namespace Services.Servicio
                {
                    Id = m.Id,
                    IsActive = m.IsActive,
-                   Name = m.Name
+                   Name = m.Name,
+                   Slug = m.Slug
                }).ToList()
            })
            .FirstOrDefaultAsync();
@@ -158,6 +160,7 @@ namespace Services.Servicio
                     Name = m.Name,
                     IsActive= m.IsActive,
                     StateId = stateView.Id,
+                    Slug = m.Slug
                 }).ToList();
 
                 var muniListUpdate = stateView.Municipalities.Where(m => m.Id != 0).Select(m => new Municipalitie
@@ -165,7 +168,8 @@ namespace Services.Servicio
                     Id = m.Id,
                     StateId= stateView.Id,
                     Name = m.Name,
-                    IsActive = m.IsActive
+                    IsActive = m.IsActive,
+                    Slug = m.Slug
                 }).ToList();
 
                 _bdContext.State.Update(stateyUpdate);

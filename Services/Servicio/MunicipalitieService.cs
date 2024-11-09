@@ -49,7 +49,8 @@ namespace Services.Servicio
                 {
                     Id = s.Id,
                     Name = s.Name,
-                    IsActive = s.IsActive
+                    IsActive = s.IsActive,
+                    Slug = s.Slug
                 }).ToListAsync();
             }
             catch (Exception ex)

@@ -8,6 +8,7 @@ namespace Services.ViewModels
 {
     public class HomeDataViewModel
     {
+        public List<MunicipalitieViewModel> ListMunicipalitie { get; set; }
         public List<CategoryViewModel> ListCategory { get; set; }
         public List<DetailsProfileUserViewModel> ListProfilesRandom { get; set; }
     }

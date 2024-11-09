@@ -49,7 +49,7 @@ namespace Services.Servicio
             try
             {
                 var query = _bdContext.UserProfiles
-                    .Where(u => u.Category.Slug == filterProfiles.Category);
+                    .Where(u => u.Category.Slug == filterProfiles.Category && u.Municipalitie.Slug == filterProfiles.Municipalitie).AsQueryable();
 
                 if (!string.IsNullOrEmpty(filterProfiles.SearchName))
                 {
@@ -89,11 +89,18 @@ namespace Services.Servicio
             }
         }
 
-        public async Task<List<DetailsProfileUserViewModel>> FilterProfilesRandom(int total)
+        public async Task<List<DetailsProfileUserViewModel>> FilterProfilesRandom(int total, string? municipalitieSlug)
         {
             try
             {
-                var listProfiles = await _bdContext.UserProfiles
+                var query = _bdContext.UserProfiles.AsQueryable();
+
+                if (!string.IsNullOrEmpty(municipalitieSlug))
+                {
+                    query = query.Where(u => u.Municipalitie.Slug == municipalitieSlug);
+                }
+
+                var randomProfiles = await query
                     .Select(u => new DetailsProfileUserViewModel
                     {
                         IdProfile = u.Id,
@@ -103,9 +110,9 @@ namespace Services.Servicio
                         Description = u.Description,
                         UserName = u.User.UserName
                     })
+                    .OrderBy(x => Guid.NewGuid())
+                    .Take(total)
                     .ToListAsync();
-
-                var randomProfiles = listProfiles.OrderBy(x => Guid.NewGuid()).Take(total).ToList();
                 return randomProfiles;
             }
             catch (Exception ex)

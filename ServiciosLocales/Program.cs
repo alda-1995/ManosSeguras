@@ -109,13 +109,7 @@ app.MapControllerRoute(
 
 app.MapControllerRoute(
     name: "FilterByCategory",
-    pattern: "perfiles/categoria/{category}",
-    defaults: new { controller = "Category", action = "ListProfilesByCategory" }
-);
-
-app.MapControllerRoute(
-    name: "FilterByCategory",
-    pattern: "perfiles/categoria/{category}",
+    "perfiles/categoria/{municipalitie}/{category}",
     defaults: new { controller = "Category", action = "ListProfilesByCategory" }
 );
 

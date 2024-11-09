@@ -76,6 +76,14 @@ if (hamburguerMenu) {
     plastMenu.addEventListener("click", toggleMenu);
 }
 
+const modalMenuMuni = document.getElementById("modalMunicipio");
+if (modalMenuMuni) {
+    document.getElementById("open-filter-muni").addEventListener("click", function (e) {
+        e.preventDefault();
+        modalMenuMuni.classList.toggle("hidden");
+    });
+}
+
 /*modal confirm*/
 const modalConfirm = document.getElementById("modalConfirm");
 if (modalConfirm) {
@@ -161,12 +169,18 @@ document.getElementById('addMunicipality').addEventListener('click', function ()
     let inputHidden = template.querySelectorAll('input[type="hidden"]').length;
     template.setAttribute("id", "");
     template.querySelectorAll('input').forEach((inp, idx) => {
-        if (inp.type === 'text') {
-            inp.name = `Municipalities[${municipalityIndex}].Name`;
-            inp.setAttribute("value", ""); // Limpia el campo de texto
-        } else if (inp.type === 'checkbox') {
-            inp.name = `Municipalities[${municipalityIndex}].IsActive`;
-            inp.checked = false; // Limpia el checkbox
+        console.log(inp.name);
+        inp.name = inp.name.replace(/\[\d+\]/, `[${municipalityIndex}]`);
+        switch (inp.type) {
+            case 'text':
+                inp.value = "";
+                break;
+            case 'hidden':
+                inp.value = 0;
+                break;
+            case 'checkbox':
+                inp.checked = false;
+                break;
         }
     });
     if (inputHidden > 0) {

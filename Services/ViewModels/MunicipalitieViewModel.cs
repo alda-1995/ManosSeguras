@@ -13,6 +13,9 @@ namespace Services.ViewModels
         [MaxLength(350)]
         [Required(ErrorMessage = "El nombre del municipio es obligatorio.")]
         public string Name { get; set; }
+        [MaxLength(350)]
+        [Required(ErrorMessage = "El slug del municipio es obligatorio.")]
+        public string Slug { get; set; }
         public bool IsActive { get; set; }
     }
 }
