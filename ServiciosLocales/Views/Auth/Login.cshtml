@@ -1,9 +1,11 @@
 ﻿@using Microsoft.AspNetCore.Identity
 @model Services.ViewModels.UserAuthViewModel;
 @inject SignInManager<DB.Models.ApplicationUser> SignInManager
-
 @{
     Layout = "_Layout";
+}
+@{
+    ViewData["Title"] = "Iniciar Sesión";
 }
 @if (TempData["SuccessMessage"] != null)
 {
