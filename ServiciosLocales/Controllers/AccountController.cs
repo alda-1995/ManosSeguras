@@ -26,8 +26,9 @@ namespace ServiciosLocales.Controllers
             _municipalitie = municipalitie;
         }
 
+        [Route("administrar-cuenta")]
         [HttpGet]
-        public async Task<IActionResult> Profile()
+        public async Task<IActionResult> AccountManage()
         {
             var idUser = User.FindFirstValue(ClaimTypes.NameIdentifier);
             var responseUserProfile = await _auth.GetUserById(idUser);
@@ -45,6 +46,7 @@ namespace ServiciosLocales.Controllers
         }
 
         [HttpGet]
+        [Route("crear-perfil")]
         public async Task<IActionResult> CreateProfile()
         {
             var idUser = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -109,11 +111,13 @@ namespace ServiciosLocales.Controllers
             return View("CreateProfile", profileView);
         }
 
+        [Route("subir-foto-perfil")]
         public IActionResult UploadProfileImage()
         {
             return View();
         }
 
+        [Route("actualizar-foto-perfil")]
         public IActionResult ChangeImageProfile()
         {
             return View();
@@ -140,6 +144,7 @@ namespace ServiciosLocales.Controllers
         }
 
         [HttpGet]
+        [Route("actualizar-perfil")]
         public async Task<IActionResult> UpdateProfile(int? id)
         {
             if (!id.HasValue)
@@ -178,7 +183,7 @@ namespace ServiciosLocales.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> UpdateProfile(ProfileViewModel profileView, int idProfile, string idUser)
+        public async Task<IActionResult> UpdateProfileInfo(ProfileViewModel profileView, int idProfile, string idUser)
         {
             ViewData["Id"] = idProfile;
             ViewData["IdUser"] = idUser;
@@ -197,7 +202,7 @@ namespace ServiciosLocales.Controllers
                     return View("UpdateProfile", profileView);
                 }
                 TempData["SuccessGlobal"] = "Se actualizo tu perfil correctamente.";
-                return RedirectToAction("Profile", "Account");
+                return RedirectToAction("AccountManage", "Account");
             }
             var responseListCategory = await _category.GetAllCategories();
             ViewBag.Categories = new SelectList(responseListCategory, "Id", "Name");
@@ -207,6 +212,7 @@ namespace ServiciosLocales.Controllers
             return View("UpdateProfile", profileView);
         }
 
+        [Route("administrar-redes-sociales")]
         public async Task<IActionResult> SocialsProfile(int? id)
         {
             if (!id.HasValue)
@@ -242,7 +248,7 @@ namespace ServiciosLocales.Controllers
                     return View("SocialsProfile", listSocials);
                 }
                 TempData["SuccessGlobal"] = "Se guardo tus redes sociales correctamente.";
-                return RedirectToAction("Profile", "Account");
+                return RedirectToAction("AccountManage", "Account");
             }
             ModelState.AddModelError("", "Completa los campos requeridos.");
             return View("SocialsProfile", listSocials);

@@ -22,6 +22,7 @@ namespace ServiciosLocales.Controllers
         }
 
         [HttpGet]
+        [Route("iniciar-sesion")]
         public IActionResult Login(string? returnUrl = null)
         {
             ViewData["ReturnUrl"] = returnUrl;
@@ -30,7 +31,7 @@ namespace ServiciosLocales.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Login(UserAuthViewModel userAuth)
+        public async Task<IActionResult> LoginUser(UserAuthViewModel userAuth)
         {
             if (ModelState.IsValid)
             {
@@ -47,6 +48,7 @@ namespace ServiciosLocales.Controllers
             return View("Login", userAuth);
         }
 
+        [Route("registro")]
         public IActionResult Register()
         {
             return View();
@@ -127,6 +129,7 @@ namespace ServiciosLocales.Controllers
         }
 
         [HttpGet]
+        [Route("recuperar-contrasena")]
         public IActionResult ForgotPassword()
         {
             return View();
@@ -134,7 +137,7 @@ namespace ServiciosLocales.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> ForgotPassword(ForgotPasswordViewModel forgotPassword)
+        public async Task<IActionResult> ForgotPasswordToken(ForgotPasswordViewModel forgotPassword)
         {
             if (ModelState.IsValid)
             {
@@ -160,6 +163,7 @@ namespace ServiciosLocales.Controllers
         }
 
         [HttpGet]
+        [Route("restablecer-contrasena")]
         public IActionResult ResetPassword(string? token = null, string? email = null)
         {
             if (token == null)
@@ -172,7 +176,7 @@ namespace ServiciosLocales.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> ResetPassword(ResetPasswordViewModel resetPassword)
+        public async Task<IActionResult> ResetPasswordUser(ResetPasswordViewModel resetPassword)
         {
             if (ModelState.IsValid)
             {
@@ -190,6 +194,7 @@ namespace ServiciosLocales.Controllers
 
         [HttpGet]
         [Authorize]
+        [Route("cambiar-contrasena")]
         public IActionResult ChangePassword()
         {
             return View();
@@ -199,7 +204,7 @@ namespace ServiciosLocales.Controllers
         [HttpPost]
         [Authorize]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> ChangePassword(PasswordChangeViewModel passwordChange)
+        public async Task<IActionResult> ChangePasswordUser(PasswordChangeViewModel passwordChange)
         {
             if (ModelState.IsValid)
             {
@@ -211,7 +216,7 @@ namespace ServiciosLocales.Controllers
                     return View("ChangePassword", passwordChange);
                 }
                 TempData["SuccessMessage"] = "Se cambio correctamente la contraseña.";
-                return RedirectToAction("Profile", "Account");
+                return RedirectToAction("AccountManage", "Account");
             }
             return View("ChangePassword", passwordChange);
         }

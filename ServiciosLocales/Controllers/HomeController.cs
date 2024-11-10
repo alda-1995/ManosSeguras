@@ -56,10 +56,12 @@ namespace ServiciosLocales.Controllers
             return View(responseData);
         }
 
+        [Route("terminos-condiciones")]
         public IActionResult TermsConditions() { 
             return View();
         }
 
+        [Route("aviso-privacidad")]
         public IActionResult PrivacyPolicy() {
             return View();
         }

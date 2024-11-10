@@ -18,6 +18,7 @@ namespace ServiciosLocales.Controllers
         }
 
         [Authorize]
+        [Route("dashboard")]
         public async Task<IActionResult> Index()
         {
             var responseDashboard = new DashboardProfileViewModel();
