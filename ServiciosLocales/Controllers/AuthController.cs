@@ -86,7 +86,7 @@ namespace ServiciosLocales.Controllers
                 ModelState.AddModelError(string.Empty, responseSignInExternal.message);
                 return View(nameof(Login));
             }
-            return LocalRedirect(returnUrl ?? "/Dashboard");
+            return LocalRedirect(returnUrl ?? "/dashboard");
         }
 
         [HttpPost]
@@ -199,7 +199,6 @@ namespace ServiciosLocales.Controllers
         {
             return View();
         }
-
 
         [HttpPost]
         [Authorize]
