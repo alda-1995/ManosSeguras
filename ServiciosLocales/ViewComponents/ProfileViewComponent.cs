@@ -26,7 +26,7 @@ namespace ServiciosLocales.ViewComponents
                 return View("NotFound");
             }
 
-            var detailProfile = await _account.GetProfileByUserId(idUser);
+            var detailProfile = await _account.GetProfileByUserName(responseUserProfile.UserName);
             if (detailProfile != null)
             {
                 responseUserProfile.DetailsProfileUser = detailProfile;

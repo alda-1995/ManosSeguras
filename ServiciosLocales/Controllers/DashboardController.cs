@@ -29,7 +29,7 @@ namespace ServiciosLocales.Controllers
                 return View("NotFound");
             }
             responseDashboard.UserProfile = responseUserProfile;
-            var detailProfile = await account.GetProfileByUserId(idUser);
+            var detailProfile = await account.GetProfileByUserName(responseUserProfile.UserName);
             if (detailProfile != null)
             {
                 responseDashboard.DetailsProfileUser = detailProfile;

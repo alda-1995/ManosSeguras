@@ -120,39 +120,7 @@ namespace Services.Servicio
                 return new List<DetailsProfileUserViewModel>();
             }
         }
-
-        public async Task<DetailsProfileUserViewModel?> GetProfileByUserId(string userId)
-        {
-            try
-            {
-                var getProfileAccount = await _bdContext.UserProfiles.Where(p => p.UserId == userId)
-                    .Select(p => new DetailsProfileUserViewModel
-                    {
-                        IdProfile = p.Id,
-                        Address = p.Address,
-                        CategoryId = p.CategoryId,
-                        PhoneNumber = p.PhoneNumber,
-                        ShowAddressPublicly = p.ShowAddressPublicly,
-                        ShowPhoneNumberPublicly = p.ShowPhoneNumberPublicly,
-                        Description = p.Description,
-                        ImageUrl = p.ProfileImageUrl,
-                        MaxPrice = (p.MaxPrice.HasValue) ? p.MaxPrice.Value.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) : "",
-                        MinPrice = (p.MinPrice.HasValue) ? p.MinPrice.Value.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) : "",
-                        ProfileName = p.User.FullName,
-                        CategoryName = p.Category.Name,
-                        CreatedAt = p.CreatedAt,
-                        IdUser = p.User.Id,
-                        MunicipalitieId = p.MunicipalitieId,
-                        MunicipalitieName = p.Municipalitie.Name
-                    }).FirstOrDefaultAsync();
-                return getProfileAccount;
-            }
-            catch (Exception ex)
-            {
-                return null;
-            }
-        }
-
+        
         public async Task<DetailsProfileUserViewModel?> GetProfileByUserName(string username)
         {
             try
@@ -214,7 +182,8 @@ namespace Services.Servicio
                         MinPrice = (p.MinPrice.HasValue) ? p.MinPrice.Value.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) : "",
                         ProfileName = p.User.FullName,
                         CategoryName = p.Category.Name,
-                        CreatedAt = p.CreatedAt
+                        CreatedAt = p.CreatedAt,
+                        UserName = p.User.UserName
                     }).ToListAsync();
                 return listProfilesNew;
             }

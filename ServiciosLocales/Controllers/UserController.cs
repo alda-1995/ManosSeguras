@@ -35,12 +35,12 @@ namespace ServiciosLocales.Controllers
             return View(userDetail);
         }
 
-        public async Task<IActionResult> DetailProfile(string id)
+        public async Task<IActionResult> DetailProfile(string username)
         {
-            if (id == null) {
+            if (string.IsNullOrEmpty(username)) {
                 return NotFound();
             }
-            var detailProfile = await _account.GetProfileByUserId(id);
+            var detailProfile = await _account.GetProfileByUserName(username);
             if (detailProfile == null)
             {
                 return NotFound();
