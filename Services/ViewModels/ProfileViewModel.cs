@@ -16,9 +16,8 @@ namespace Services.ViewModels
         [StringLength(300, ErrorMessage = "El maximo de caracteres permitidos son 300")]
         public string ProfileName { get; set; }
 
-        [Required(ErrorMessage = "La descripción es obligatoria.")]
         [StringLength(2000, ErrorMessage = "El maximo de caracteres permitidos son 2000")]
-        public string Description { get; set; }
+        public string? Description { get; set; }
         public string? PhoneNumber { get; set; }
         public string? Address { get; set; }
         public bool ShowPhoneNumberPublicly { get; set; }

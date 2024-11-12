@@ -14,7 +14,7 @@ namespace DB.Models
         [Key]
         public int Id { get; set; }
         [MaxLength(4000)]
-        public string Description { get; set; }
+        public string? Description { get; set; }
         [MaxLength(15)]
         public string? PhoneNumber { get; set; }
         [MaxLength (255)]

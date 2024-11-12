@@ -26,8 +26,8 @@ namespace ServiciosLocales.Controllers
             _municipalitie = municipalitie;
         }
 
-        [Route("administrar-cuenta")]
         [HttpGet]
+        [Route("administrar-cuenta")]
         public async Task<IActionResult> AccountManage()
         {
             var idUser = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -64,27 +64,16 @@ namespace ServiciosLocales.Controllers
             return View(profileData);
         }
 
-        [HttpGet]
-        [AllowAnonymous]
-        public async Task<IActionResult> DetailProfile(string? username)
-        {
-            if (string.IsNullOrEmpty(username))
-            {
-                return NotFound();
-            }
-            var detailProfile = await _account.GetProfileByUserName(username);
-            if(detailProfile == null)
-            {
-                return NotFound();
-            }
-
-            return View(detailProfile);
-        }
-
         [HttpPost]
+        [Route("crear-perfil")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> SaveProfile(ProfileViewModel profileView)
+        public async Task<IActionResult> CreateProfile(ProfileViewModel profileView)
         {
+            var responseListCategory = await _category.GetCategoriesByActive(true);
+            ViewBag.Categories = new SelectList(responseListCategory, "Id", "Name");
+            var responseMuni = await _municipalitie.GetAllSMunicipalitiesByActive(true, "pue");
+            ViewBag.Municipalities = new SelectList(responseMuni, "Id", "Name");
+
             if (ModelState.IsValid)
             {
                 var idUser = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -103,12 +92,25 @@ namespace ServiciosLocales.Controllers
                 TempData["SuccessGlobal"] = "Se creo tu perfil correctamente.";
                 return RedirectToAction("UploadProfileImage", "Account");
             }
-            var responseListCategory = await _category.GetCategoriesByActive(true);
-            ViewBag.Categories = new SelectList(responseListCategory, "Id", "Name");
-            var responseMuni = await _municipalitie.GetAllSMunicipalitiesByActive(true, "pue");
-            ViewBag.Municipalities = new SelectList(responseMuni, "Id", "Name");
             ModelState.AddModelError("", "Completa los campos requeridos.");
             return View("CreateProfile", profileView);
+        }
+
+        [HttpGet]
+        [AllowAnonymous]
+        public async Task<IActionResult> DetailProfile(string? username)
+        {
+            if (string.IsNullOrEmpty(username))
+            {
+                return NotFound();
+            }
+            var detailProfile = await _account.GetProfileByUserName(username);
+            if(detailProfile == null)
+            {
+                return NotFound();
+            }
+
+            return View(detailProfile);
         }
 
         [Route("subir-foto-perfil")]
@@ -187,6 +189,10 @@ namespace ServiciosLocales.Controllers
         {
             ViewData["Id"] = idProfile;
             ViewData["IdUser"] = idUser;
+            var responseListCategory = await _category.GetAllCategories();
+            ViewBag.Categories = new SelectList(responseListCategory, "Id", "Name");
+            var responseMuni = await _municipalitie.GetAllSMunicipalitiesByActive(true, "pue");
+            ViewBag.Municipalities = new SelectList(responseMuni, "Id", "Name");
             if (ModelState.IsValid)
             {
                 var response = await _account.UpdateProfileMember(profileView, idProfile);
@@ -204,10 +210,6 @@ namespace ServiciosLocales.Controllers
                 TempData["SuccessGlobal"] = "Se actualizo tu perfil correctamente.";
                 return RedirectToAction("AccountManage", "Account");
             }
-            var responseListCategory = await _category.GetAllCategories();
-            ViewBag.Categories = new SelectList(responseListCategory, "Id", "Name");
-            var responseMuni = await _municipalitie.GetAllSMunicipalitiesByActive(true, "pue");
-            ViewBag.Municipalities = new SelectList(responseMuni, "Id", "Name");
             ModelState.AddModelError("", "Completa los campos requeridos.");
             return View("UpdateProfile", profileView);
         }
