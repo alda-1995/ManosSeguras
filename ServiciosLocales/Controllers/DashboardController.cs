@@ -28,9 +28,7 @@ namespace ServiciosLocales.Controllers
             {
                 return View("NotFound");
             }
-
             responseDashboard.UserProfile = responseUserProfile;
-
             var detailProfile = await account.GetProfileByUserId(idUser);
             if (detailProfile != null)
             {

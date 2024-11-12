@@ -5,7 +5,7 @@ namespace Services.Interface
     public interface IAccount
     {
         Task<(bool result, string message)> AddProfileMember(ProfileViewModel profileView, string idUser);
-        Task<(bool result, string message)> UpdateProfileMember(ProfileViewModel profileView, int idProfile);
+        Task<(bool result, string message)> UpdateProfileMember(ProfileViewModel profileView, string username);
         Task<DetailsProfileUserViewModel?> GetProfileByUserId(string userId);
         Task<DetailsProfileUserViewModel?> GetProfileByUserName(string username);
         Task<(bool result, string message)> UpdateImage(byte[]? imgByte, string idUser);

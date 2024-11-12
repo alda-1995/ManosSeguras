@@ -37,7 +37,7 @@ namespace ServiciosLocales.Controllers
                 return View("NotFound");
             }
 
-            var detailProfile = await _account.GetProfileByUserId(idUser);
+            var detailProfile = await _account.GetProfileByUserName(responseUserProfile.UserName);
             if (detailProfile != null)
             {
                 responseUserProfile.DetailsProfileUser = detailProfile;
@@ -47,14 +47,21 @@ namespace ServiciosLocales.Controllers
 
         [HttpGet]
         [Route("crear-perfil")]
-        public async Task<IActionResult> CreateProfile()
+        public async Task<IActionResult> CreateProfile(string username)
         {
+            if (string.IsNullOrEmpty(username))
+            {
+                return NotFound();
+            }
+
             var idUser = User.FindFirstValue(ClaimTypes.NameIdentifier);
             var responseUserProfile = await _auth.GetUserById(idUser);
             if (responseUserProfile == null)
             {
                 return View("NotFound");
             }
+
+            ViewData["Username"] = username;
             var profileData = new ProfileViewModel();
             profileData.ProfileName = responseUserProfile.FullName;
             var responseListCategory = await _category.GetCategoriesByActive(true);
@@ -67,12 +74,13 @@ namespace ServiciosLocales.Controllers
         [HttpPost]
         [Route("crear-perfil")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> CreateProfile(ProfileViewModel profileView)
+        public async Task<IActionResult> CreateProfile(ProfileViewModel profileView, string username)
         {
             var responseListCategory = await _category.GetCategoriesByActive(true);
             ViewBag.Categories = new SelectList(responseListCategory, "Id", "Name");
             var responseMuni = await _municipalitie.GetAllSMunicipalitiesByActive(true, "pue");
             ViewBag.Municipalities = new SelectList(responseMuni, "Id", "Name");
+            ViewData["Username"] = username;
 
             if (ModelState.IsValid)
             {
@@ -83,7 +91,7 @@ namespace ServiciosLocales.Controllers
                     ModelState.AddModelError("", response.message);
                     return View("CreateProfile", profileView);
                 }
-                var responseUpdateUser = await _auth.UpdateUserInfo(profileView.ProfileName, idUser);
+                var responseUpdateUser = await _auth.UpdateUserInfo(profileView.ProfileName, username);
                 if (!responseUpdateUser.result)
                 {
                     ModelState.AddModelError("", responseUpdateUser.message);
@@ -147,15 +155,14 @@ namespace ServiciosLocales.Controllers
 
         [HttpGet]
         [Route("actualizar-perfil")]
-        public async Task<IActionResult> UpdateProfile(int? id)
+        public async Task<IActionResult> UpdateProfile(string? username)
         {
-            if (!id.HasValue)
+            if (string.IsNullOrEmpty(username))
             {
                 return NotFound();
             }
 
-            var idUser = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            var responseUserProfile = await _account.GetProfileByUserId(idUser);
+            var responseUserProfile = await _account.GetProfileByUserName(username);
             if (responseUserProfile == null)
             {
                 return View("NotFound");
@@ -173,9 +180,7 @@ namespace ServiciosLocales.Controllers
                 ShowPhoneNumberPublicly = responseUserProfile.ShowPhoneNumberPublicly,
                 MunicipalitieId = responseUserProfile.MunicipalitieId
             };
-
-            ViewData["Id"] = id;
-            ViewData["IdUser"] = idUser;
+            ViewData["Username"] = username;
             var responseListCategory = await _category.GetAllCategories();
             ViewBag.Categories = new SelectList(responseListCategory, "Id", "Name");
             var responseMuni = await _municipalitie.GetAllSMunicipalitiesByActive(true, "pue");
@@ -185,23 +190,22 @@ namespace ServiciosLocales.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> UpdateProfileInfo(ProfileViewModel profileView, int idProfile, string idUser)
+        public async Task<IActionResult> UpdateProfileInfo(ProfileViewModel profileView, string username)
         {
-            ViewData["Id"] = idProfile;
-            ViewData["IdUser"] = idUser;
+            ViewData["Username"] = username;
             var responseListCategory = await _category.GetAllCategories();
             ViewBag.Categories = new SelectList(responseListCategory, "Id", "Name");
             var responseMuni = await _municipalitie.GetAllSMunicipalitiesByActive(true, "pue");
             ViewBag.Municipalities = new SelectList(responseMuni, "Id", "Name");
             if (ModelState.IsValid)
             {
-                var response = await _account.UpdateProfileMember(profileView, idProfile);
+                var response = await _account.UpdateProfileMember(profileView, username);
                 if (!response.result)
                 {
                     ModelState.AddModelError("", response.message);
                     return View("UpdateProfile", profileView);
                 }
-                var responseUpdateUser = await _auth.UpdateUserInfo(profileView.ProfileName, idUser);
+                var responseUpdateUser = await _auth.UpdateUserInfo(profileView.ProfileName, username);
                 if (!responseUpdateUser.result)
                 {
                     ModelState.AddModelError("", responseUpdateUser.message);
@@ -228,7 +232,7 @@ namespace ServiciosLocales.Controllers
                 new SocialViewModel { Platform = "Instagram" }
             };
             var listSocials = await _social.GetSocialsProfile(id.Value);
-            if(listSocials.Any())
+            if (listSocials.Any())
             {
                 socialList = listSocials;
             }

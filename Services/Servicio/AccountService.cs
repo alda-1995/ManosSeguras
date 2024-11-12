@@ -173,6 +173,7 @@ namespace Services.Servicio
                         ProfileName = p.User.FullName,
                         CategoryName = p.Category.Name,
                         CreatedAt = p.CreatedAt,
+                        MunicipalitieId = p.MunicipalitieId,
                         IdUser = p.User.Id,
                         Socials = p.SocialProfiles.Select(s => new SocialViewModel
                         {
@@ -256,11 +257,11 @@ namespace Services.Servicio
             }
         }
 
-        public async Task<(bool result, string message)> UpdateProfileMember(ProfileViewModel profileView, int idProfile)
+        public async Task<(bool result, string message)> UpdateProfileMember(ProfileViewModel profileView, string username)
         {
             try
             {
-                var userUpdate = await _bdContext.UserProfiles.Where(u => u.Id == idProfile).FirstOrDefaultAsync();
+                var userUpdate = await _bdContext.UserProfiles.Where(u => u.User.UserName == username).FirstOrDefaultAsync();
                 if (userUpdate == null)
                 {
                     return (false, ConstMessage.NotFound);

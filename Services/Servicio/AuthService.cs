@@ -42,11 +42,11 @@ namespace Services.Servicio
             }
         }
 
-        public async Task<(bool result, string message)> UpdateUserInfo(string fullname, string idUser)
+        public async Task<(bool result, string message)> UpdateUserInfo(string fullname, string username)
         {
             try
             {
-                var userFind = await _userManager.FindByIdAsync(idUser);
+                var userFind = await _userManager.FindByNameAsync(username);
                 userFind.FullName = fullname;
 
                 var result = await _userManager.UpdateAsync(userFind);
@@ -109,7 +109,8 @@ namespace Services.Servicio
                 return new UserProfileViewModel()
                 {
                     Id = user.Id,
-                    FullName = user.FullName
+                    FullName = user.FullName,
+                    UserName = user.UserName
                 };
             }
             catch (Exception)

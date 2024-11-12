@@ -18,7 +18,7 @@
                 <h2 class="size-medium text-accent mb-4">Crear un perfil</h2>
                 <p class="parrafo text-neutral">Para continuar, completa la siguiente información.</p>
                 <div class="mt-4">
-                    <a asp-action="CreateProfile" asp-controller="Account" class="btn-secondary">Comenzar</a>
+                    <a asp-action="CreateProfile" asp-controller="Account" asp-route-username="@Model.UserProfile.UserName" class="btn-secondary">Comenzar</a>
                 </div>
             </div>
         </div>
