@@ -75,7 +75,10 @@
                                     </div>
                                     <p class="size-small text-opacity100">Télefono</p>
                                 </div>
-                                <a href="tel:@Model.PhoneNumber" class="parrafo text-neutral">@Model.PhoneNumber</a>
+                                @{
+                                    var phoneNumberCleaned = System.Text.RegularExpressions.Regex.Replace(Model.PhoneNumber ?? "", @"[\s()-]", "");
+                                }
+                                <a href="tel:@phoneNumberCleaned" class="parrafo text-neutral">@Model.PhoneNumber</a>
                             </div>
                         }
                         @if (!string.IsNullOrEmpty(Model.MinPrice) || !string.IsNullOrEmpty(Model.MaxPrice))

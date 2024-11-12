@@ -91,7 +91,7 @@ namespace ServiciosLocales.Controllers
                     ModelState.AddModelError("", response.message);
                     return View("CreateProfile", profileView);
                 }
-                var responseUpdateUser = await _auth.UpdateUserInfo(profileView.ProfileName, username);
+                var responseUpdateUser = await _auth.UpdateUserInfo(profileView.ProfileName, profileView.PhoneNumber, username);
                 if (!responseUpdateUser.result)
                 {
                     ModelState.AddModelError("", responseUpdateUser.message);
@@ -205,7 +205,7 @@ namespace ServiciosLocales.Controllers
                     ModelState.AddModelError("", response.message);
                     return View("UpdateProfile", profileView);
                 }
-                var responseUpdateUser = await _auth.UpdateUserInfo(profileView.ProfileName, username);
+                var responseUpdateUser = await _auth.UpdateUserInfo(profileView.ProfileName, profileView.PhoneNumber, username);
                 if (!responseUpdateUser.result)
                 {
                     ModelState.AddModelError("", responseUpdateUser.message);

@@ -26,7 +26,6 @@ namespace Services.Servicio
                     Description = profileView.Description,
                     CategoryId = profileView.CategoryId,
                     MunicipalitieId = profileView.MunicipalitieId,
-                    PhoneNumber = profileView.PhoneNumber,
                     ShowAddressPublicly = profileView.ShowAddressPublicly,
                     ShowPhoneNumberPublicly = profileView.ShowPhoneNumberPublicly,
                     MaxPrice = decimal.TryParse(profileView.MaxPrice, System.Globalization.NumberStyles.AllowDecimalPoint, System.Globalization.CultureInfo.InvariantCulture, out var maxPrice) ? (decimal?)Math.Round(maxPrice, 2) : null,
@@ -131,7 +130,6 @@ namespace Services.Servicio
                         IdProfile = p.Id,
                         Address = p.Address,
                         CategoryId = p.CategoryId,
-                        PhoneNumber = p.PhoneNumber,
                         ShowAddressPublicly = p.ShowAddressPublicly,
                         ShowPhoneNumberPublicly = p.ShowPhoneNumberPublicly,
                         Description = p.Description,
@@ -142,6 +140,7 @@ namespace Services.Servicio
                         CategoryName = p.Category.Name,
                         CreatedAt = p.CreatedAt,
                         MunicipalitieId = p.MunicipalitieId,
+                        PhoneNumber = p.User.PhoneNumber,
                         IdUser = p.User.Id,
                         Socials = p.SocialProfiles.Select(s => new SocialViewModel
                         {
@@ -173,7 +172,7 @@ namespace Services.Servicio
                         IdUser = p.User.Id,
                         Address = p.Address,
                         CategoryId = p.CategoryId,
-                        PhoneNumber = p.PhoneNumber,
+                        PhoneNumber = p.User.PhoneNumber,
                         ShowAddressPublicly = p.ShowAddressPublicly,
                         ShowPhoneNumberPublicly = p.ShowPhoneNumberPublicly,
                         Description = p.Description,
@@ -236,9 +235,7 @@ namespace Services.Servicio
                     return (false, ConstMessage.NotFound);
                 }
                 userUpdate.Address = profileView.Address;
-                userUpdate.PhoneNumber = profileView.PhoneNumber;
                 userUpdate.Description = profileView.Description;
-                userUpdate.PhoneNumber = profileView.PhoneNumber;
                 userUpdate.ShowPhoneNumberPublicly = profileView.ShowPhoneNumberPublicly;
                 userUpdate.ShowAddressPublicly = profileView.ShowAddressPublicly;
                 userUpdate.CategoryId = profileView.CategoryId;

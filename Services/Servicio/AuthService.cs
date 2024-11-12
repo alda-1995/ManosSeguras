@@ -42,12 +42,13 @@ namespace Services.Servicio
             }
         }
 
-        public async Task<(bool result, string message)> UpdateUserInfo(string fullname, string username)
+        public async Task<(bool result, string message)> UpdateUserInfo(string fullname, string? phoneNumber, string username)
         {
             try
             {
                 var userFind = await _userManager.FindByNameAsync(username);
                 userFind.FullName = fullname;
+                userFind.PhoneNumber = phoneNumber;
 
                 var result = await _userManager.UpdateAsync(userFind);
                 if (!result.Succeeded)

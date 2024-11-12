@@ -91,7 +91,7 @@
                     <span class="block circle-button peer-checked:bg-primary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full after:content-['']"></span>
                     <span class="ml-4 inline-block font-button font-bold text-neutral">Permitir que mi dirección sea visible públicamente.</span>
                 </label>
-                <div class="flex flex-col mb-4">
+                <div class="flex flex-col mb-4 phoneValidationMark">
                     <label class="font-button font-bold block mb-2">Numero de télefono <span class="label-required">(opcional)</span></label>
                     <input asp-for="PhoneNumber" type="text" class="input-primary" placeholder="escribe tu nombre completo" />
                     <span asp-validation-for="PhoneNumber" class="label-required"></span>

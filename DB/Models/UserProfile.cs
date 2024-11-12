@@ -15,8 +15,6 @@ namespace DB.Models
         public int Id { get; set; }
         [MaxLength(4000)]
         public string? Description { get; set; }
-        [MaxLength(15)]
-        public string? PhoneNumber { get; set; }
         [MaxLength (255)]
         public string? Address { get; set; }
         public bool ShowPhoneNumberPublicly { get; set; }

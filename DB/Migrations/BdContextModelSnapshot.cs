@@ -237,10 +237,6 @@ namespace DB.Migrations
                     b.Property<int>("MunicipalitieId")
                         .HasColumnType("int");
 
-                    b.Property<string>("PhoneNumber")
-                        .HasMaxLength(15)
-                        .HasColumnType("nvarchar(15)");
-
                     b.Property<byte[]>("ProfileImageUrl")
                         .HasColumnType("varbinary(max)");
 

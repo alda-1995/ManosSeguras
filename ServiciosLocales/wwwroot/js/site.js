@@ -163,38 +163,48 @@ if (document.querySelector(".nameGenerateSlug")) {
 }
 
 
-document.getElementById('addMunicipality').addEventListener('click', function () {
-    let municipalityIndex = document.querySelectorAll(".field-category").length;
-    const template = document.getElementById('municipality-template').cloneNode(true);
-    let inputHidden = template.querySelectorAll('input[type="hidden"]').length;
-    template.setAttribute("id", "");
-    template.querySelectorAll('input').forEach((inp, idx) => {
-        console.log(inp.name);
-        inp.name = inp.name.replace(/\[\d+\]/, `[${municipalityIndex}]`);
-        switch (inp.type) {
-            case 'text':
-                inp.value = "";
-                break;
-            case 'hidden':
-                inp.value = 0;
-                break;
-            case 'checkbox':
-                inp.checked = false;
-                break;
+if (document.getElementById('addMunicipality')) {
+    document.getElementById('addMunicipality').addEventListener('click', function () {
+        let municipalityIndex = document.querySelectorAll(".field-category").length;
+        const template = document.getElementById('municipality-template').cloneNode(true);
+        let inputHidden = template.querySelectorAll('input[type="hidden"]').length;
+        template.setAttribute("id", "");
+        template.querySelectorAll('input').forEach((inp, idx) => {
+            inp.name = inp.name.replace(/\[\d+\]/, `[${municipalityIndex}]`);
+            switch (inp.type) {
+                case 'text':
+                    inp.value = "";
+                    break;
+                case 'hidden':
+                    inp.value = 0;
+                    break;
+                case 'checkbox':
+                    inp.checked = false;
+                    break;
+            }
+        });
+        if (inputHidden > 0) {
+            template.querySelector(".toggleOpenModal").classList.add("remove-municipality");
+        }
+        document.getElementById('municipalities').appendChild(template);
+    });
+    document.getElementById('municipalities').addEventListener('click', function (e) {
+        if (e.target.classList.contains('remove-municipality')) {
+            e.preventDefault();
+            const parentCategory = e.target.closest('.field-category');
+            if (parentCategory) {
+                parentCategory.remove();
+            }
         }
     });
-    if (inputHidden > 0) {
-        template.querySelector(".toggleOpenModal").classList.add("remove-municipality");
-    }
-    document.getElementById('municipalities').appendChild(template);
-});
-document.getElementById('municipalities').addEventListener('click', function (e) {
-    if (e.target.classList.contains('remove-municipality')) {
-        e.preventDefault();
-        const parentCategory = e.target.closest('.field-category');
-        if (parentCategory) {
-            console.log(parentCategory);
-            parentCategory.remove();
-        }
-    }
-});
+}
+
+var inputPhones = document.querySelectorAll('.phoneValidationMark input');
+if (inputPhones.length > 0) {
+    inputPhones.forEach(input => {
+        input.addEventListener("input", function (e) {
+            var a = e.target.value.replace(/\D/g, '').match(/(\d{0,3})(\d{0,3})(\d{0,4})/);
+            e.target.value = !a[2] ? a[1] : '(' + a[1] + ') ' + a[2] + (a[3] ? '-' + a[3] : '');
+        });
+    });
+}
