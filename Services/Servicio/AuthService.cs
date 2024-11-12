@@ -111,7 +111,8 @@ namespace Services.Servicio
                 {
                     Id = user.Id,
                     FullName = user.FullName,
-                    UserName = user.UserName
+                    UserName = user.UserName,
+                    Email = user.Email
                 };
             }
             catch (Exception)
