@@ -48,6 +48,7 @@ namespace Services.Servicio
             try
             {
                 var query = _bdContext.UserProfiles
+                    .Where(u => u.IsActive == true)
                     .Where(u => u.Category.Slug == filterProfiles.Category && u.Municipalitie.Slug == filterProfiles.Municipalitie).AsQueryable();
 
                 if (!string.IsNullOrEmpty(filterProfiles.SearchName))
@@ -92,7 +93,7 @@ namespace Services.Servicio
         {
             try
             {
-                var query = _bdContext.UserProfiles.AsQueryable();
+                var query = _bdContext.UserProfiles.Where(u => u.IsActive == true).AsQueryable();
 
                 if (!string.IsNullOrEmpty(municipalitieSlug))
                 {
@@ -142,6 +143,7 @@ namespace Services.Servicio
                         MunicipalitieId = p.MunicipalitieId,
                         PhoneNumber = p.User.PhoneNumber,
                         IdUser = p.User.Id,
+                        IsActive = p.IsActive,
                         Socials = p.SocialProfiles.Select(s => new SocialViewModel
                         {
                             Id = s.Id,
@@ -246,11 +248,33 @@ namespace Services.Servicio
                 _bdContext.UserProfiles.Update(userUpdate);
                 await _bdContext.SaveChangesAsync();
 
-                return (true, ConstMessage.NoUpdated);
+                return (true, "");
             }
             catch (Exception ex)
             {
                 return (false, ConstMessage.NoSaved);
+            }
+        }
+
+        public async Task<(bool result, string message)> UpdateStatusProfile(bool isActive, string username)
+        {
+            try
+            {
+                var userUpdate = await _bdContext.UserProfiles.Where(u => u.User.UserName == username).FirstOrDefaultAsync();
+                if (userUpdate == null)
+                {
+                    return (false, ConstMessage.NoUpdated);
+                }
+                userUpdate.IsActive = isActive;
+
+                _bdContext.UserProfiles.Update(userUpdate);
+                await _bdContext.SaveChangesAsync();
+
+                return (true, "");
+            }
+            catch (Exception ex)
+            {
+                return (false, ConstMessage.NoUpdated);
             }
         }
     }

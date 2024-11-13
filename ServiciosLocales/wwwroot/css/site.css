@@ -142,7 +142,6 @@ body {
 .link-section {
     @apply text-primary pl-4 md:pl-5 py-4 hover:bg-primaryTransparent rounded-md font-bold relative pr-12;
 }
-
     .link-section .icon-section {
         @apply absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none;
     }

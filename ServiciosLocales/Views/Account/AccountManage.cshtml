@@ -55,6 +55,21 @@
                         <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>chevron-right</title><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" /></svg>
                     </div>
                 </a>
+                <form id="formAccountActive" asp-action="DisabledOrActiveAccount" asp-controller="Account" class="flex flex-col block mt-4">
+                    <input type="hidden" name="username" value="@Model.UserName" />
+                    <div class="flex flex-col md:flex-row">
+                        <div class="mb-4 md:flex-shrink-0 max-w-md">
+                            <p class="parrafo font-bold mb-2 text-primary">Desactivar cuenta</p>
+                            <p class="size-small text-opacity100 mb-4">Tienes la opción de desactivar tu perfil temporalmente para que no sea visible para los demás.</p>
+                        </div>
+                        <div class="md:flex-1 md:px-[5%] xl:px-[8%]">
+                            <label class="radio-parent mb-4">
+                                <input type="checkbox" name="isActiveAccount" value="true" @(Model.DetailsProfileUser.IsActive ? "checked" : "") id="isActiveAccount" class="peer">
+                                <span class="block circle-button peer-checked:bg-primary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full after:content-['']"></span>
+                            </label>
+                        </div>
+                    </div>
+                </form>
             </div>
         }
     </div>

@@ -15,7 +15,7 @@ tabs.forEach(tab => {
 
 let alertDisplay = document.querySelector(".alert-control");
 if (alertDisplay) {
-    gsap.delayedCall(2, hideAlert);
+    gsap.delayedCall(5, hideAlert);
 }
 
 function hideAlert() {
@@ -208,3 +208,7 @@ if (inputPhones.length > 0) {
         });
     });
 }
+
+document.getElementById('isActiveAccount').addEventListener('change', function () {
+    document.getElementById('formAccountActive').submit();
+});

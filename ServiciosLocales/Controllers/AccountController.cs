@@ -113,7 +113,7 @@ namespace ServiciosLocales.Controllers
                 return NotFound();
             }
             var detailProfile = await _account.GetProfileByUserName(username);
-            if(detailProfile == null)
+            if (detailProfile == null)
             {
                 return NotFound();
             }
@@ -258,6 +258,26 @@ namespace ServiciosLocales.Controllers
             }
             ModelState.AddModelError("", "Completa los campos requeridos.");
             return View("SocialsProfile", listSocials);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DisabledOrActiveAccount(bool isActiveAccount, string username)
+        {
+            if (string.IsNullOrEmpty(username))
+            {
+                return NotFound();
+            }
+
+            var response = await _account.UpdateStatusProfile(isActiveAccount, username);
+            if (!response.result)
+            {
+                TempData["ErrorGlobal"] = response.message;
+                return RedirectToAction("AccountManage", "Account");
+            }
+            var wordActive = (isActiveAccount) ? "habilito" : "deshabilito";
+            TempData["SuccessGlobal"] = $"Se {wordActive} tu cuenta correctamente.";
+            return RedirectToAction("AccountManage", "Account");
         }
     }
 }

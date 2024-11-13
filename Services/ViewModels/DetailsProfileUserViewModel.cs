@@ -26,7 +26,7 @@ namespace Services.ViewModels
         public string? MinPrice { get; set; }
         public string? MaxPrice { get; set; }
         public DateTime CreatedAt { get; set; }
-
+        public bool IsActive { get; set; }
         public List<SocialViewModel> Socials { get; set; }
     }
 }
