@@ -60,7 +60,7 @@ body {
 }
 
 .btn-secondary {
-    @apply text-neutral inline-flex justify-center items-center transition-all duration-300 hover:text-accent hover:border-accent text-center font-bold text-[1rem] h-[50px] border border-neutral rounded-md py-2 px-8;
+    @apply cursor-pointer text-neutral inline-flex justify-center items-center transition-all duration-300 hover:text-accent hover:border-accent text-center font-bold text-[1rem] h-[50px] border border-neutral rounded-md py-2 px-8;
 }
 
     .btn-secondary.small {
@@ -99,7 +99,7 @@ body {
     @apply underline;
 }
 
-.text-error {
+.text-error, .error, .custom-error {
     @apply text-danger text-[12px] whitespace-nowrap mt-1 block;
 }
 

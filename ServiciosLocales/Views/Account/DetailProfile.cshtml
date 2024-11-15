@@ -20,7 +20,7 @@
                             <div id="menuProfile" class="toggleOptions hidden bg-white absolute w-[200px] z-[50] top-full right-0 bg-white mt-6 rounded-md border border-bordercolor max-h-[400px] py-2 overflow-y-auto">
                                 <ul class="list-filter">
                                     <li>
-                                        <button type="button" class="flex items-center px-4 py-3 w-full text-danger">
+                                        <button type="button" class="flex items-center px-4 py-3 w-full text-danger" data-target-modal="modalDenuncia">
                                             <div class="flex-shrink-0 mr-4">
                                                 <svg class="w-6 h-6 stroke-current" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" />
@@ -115,7 +115,8 @@
                     <div class="parrafo text-neutral wysing-text">
                         @if (!string.IsNullOrEmpty(Model.Description))
                         {
-                            @Html.Raw(@Model.Description);
+                            @Html.Raw(@Model.Description)
+                            ;
                         }
                         else
                         {
@@ -174,3 +175,121 @@
         </div>
     </div>
 </div>
+
+<!-- Modal denuncia -->
+<div class="hidden fixed top-0 left-0 w-screen h-screen z-[100] flex justify-center items-center" aria-modal="true" tabindex="-1" role="dialog" id="modalDenuncia">
+    <div class="absolute top-0 left-0 h-full w-full bg-slate-300/50" data-target-modal="modalDenuncia">
+    </div>
+    <div class="relative z-[2] flex max-h-[90vh] max-w-xl flex-col overflow-hidden rounded bg-white p-8 text-neutral shadow-xl shadow-slate-700/10" role="document">
+        <header class="flex flex-col mb-6">
+            <div class="flex justify-end mb-4">
+                <button data-target-modal="modalDenuncia" class="inline-flex items-center justify-center h-10 gap-2 px-5 text-sm font-medium
+            tracking-wide transition duration-300 rounded-full focus-visible:outline-none justify-self-center whitespace-nowrap
+            bg-primary text-white hover:bg-accent focus:bg-accent" aria-label="close dialog">
+                    <span class="relative only:-mx-5">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" role="graphics-symbol" aria-labelledby="title-79 desc-79">
+                            <title id="title-79">Icon title</title>
+                            <desc id="desc-79">A more detailed description of the icon</desc>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </span>
+                </button>
+            </div>
+            <h3 class="text-primary size-medium mb-2">Cuéntanos cuál fue el problema y cómo impactó tu experiencia.</h3>
+            <p class="text-opacity100 parrafo">Las denuncias son completamente anónimas.</p>
+        </header>
+        <form method="post" id="reportProfileForm" asp-action="SendReportProfile" asp-controller="Account" novalidate>
+            <input type="hidden" name="username" value="@ViewBag.Username" />
+            <div class="flex flex-col mb-4">
+                <label for="email" class="font-button font-bold block mb-2">Correo electrónico <span class="label-required">(requerido)</span></label>
+                <input id="email" name="email" class="input-primary" type="email" placeholder="escribe tu correo" />
+            </div>
+            <div class="flex flex-col mb-4">
+                <label for="reason" class="font-button font-bold block mb-2">Motivo de denuncia <span class="label-required">(requerido)</span></label>
+                <textarea id="reason" name="reason" class="textarea-primary" placeholder="Por favor, explica el motivo de tu denuncia"></textarea>
+            </div>
+            <p class="custom-error hidden"></p>
+            <div class="mt-8 flex gap-4">
+                <button type="submit" class="btn-primary">Enviar</button>
+            </div>
+        </form>
+    </div>
+</div>
+<!-- Modal denuncia -->
+<!-- Modal success -->
+<div class="hidden fixed top-0 left-0 w-screen h-screen z-[999] flex justify-center items-center" aria-modal="true" tabindex="-1" role="dialog" id="modalSuccess">
+    <div class="absolute top-0 left-0 h-full w-full bg-slate-300/50" data-target-modal="modalSuccess">
+    </div>
+    <div class="relative z-[2] max-h-[90vh] max-w-lg overflow-hidden rounded bg-white p-8 text-neutral shadow-xl shadow-slate-700/10" role="document">
+        <div class="flex justify-end mb-4">
+            <button data-target-modal="modalSuccess" class="inline-flex items-center justify-center h-10 gap-2 px-5 text-sm font-medium
+            tracking-wide transition duration-300 rounded-full focus-visible:outline-none justify-self-center whitespace-nowrap
+            bg-primary text-white hover:bg-accent focus:bg-accent" aria-label="close dialog">
+                <span class="relative only:-mx-5">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" role="graphics-symbol" aria-labelledby="title-79 desc-79">
+                        <title id="title-79">Icon title</title>
+                        <desc id="desc-79">A more detailed description of the icon</desc>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </span>
+            </button>
+        </div>
+        <div class="flex flex-col text-center items-center">
+            <div class="w-12 h-12 rounded-full bg-green-100 p-2 flex items-center justify-center mx-auto mb-3.5">
+                <svg aria-hidden="true" class="w-8 h-8 text-green-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                <span class="sr-only">Success</span>
+            </div>
+            <h3 class="text-neutral size-medium mb-6 md:mb-8">¡Gracias por tu denuncia! <br /> Estamos revisando el perfil denunciado.</h3>
+            <button type="button" data-target-modal="modalSuccess" class="btn-primary">Continuar</button>
+        </div>
+    </div>
+</div>
+<!-- Modal success -->
+<!-- Modal error -->
+<div class="hidden fixed top-0 left-0 w-screen h-screen z-[999] flex justify-center items-center" aria-modal="true" tabindex="-1" role="dialog" id="modalError">
+    <div class="absolute top-0 left-0 h-full w-full bg-slate-300/50" data-target-modal="modalError">
+    </div>
+    <div class="relative z-[2] max-h-[90vh] max-w-lg overflow-hidden rounded bg-white p-8 text-neutral shadow-xl shadow-slate-700/10" role="document">
+        <div class="flex justify-end mb-4">
+            <button data-target-modal="modalError" class="inline-flex items-center justify-center h-10 gap-2 px-5 text-sm font-medium
+            tracking-wide transition duration-300 rounded-full focus-visible:outline-none justify-self-center whitespace-nowrap
+            bg-primary text-white hover:bg-accent focus:bg-accent" aria-label="close dialog">
+                <span class="relative only:-mx-5">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" role="graphics-symbol" aria-labelledby="title-79 desc-79">
+                        <title id="title-79">Icon title</title>
+                        <desc id="desc-79">A more detailed description of the icon</desc>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </span>
+            </button>
+        </div>
+        <div class="flex flex-col text-center items-center">
+            <div class="w-12 h-12 rounded-full bg-danger p-2 flex items-center justify-center mx-auto mb-3.5">
+                <svg class="w-8 h-8 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" />
+                </svg>
+                <span class="sr-only">Error</span>
+            </div>
+            <h3 class="text-neutral size-medium mb-6 md:mb-8">Hubo un error al enviar tu denuncia. Por favor, inténtalo de nuevo más tarde.</h3>
+        </div>
+    </div>
+</div>
+<!-- Modal error -->
+
+<div class="hidden fixed top-0 left-0 w-screen h-screen z-[200] flex justify-center items-center" id="loaderReport">
+    <div class="absolute top-0 left-0 h-full w-full bg-slate-300/50">
+    </div>
+    <div class="relative z-[2] max-h-[90vh] max-w-lg min- overflow-hidden rounded bg-white p-8 text-neutral shadow-xl shadow-slate-700/10" role="document">
+        <div class="flex flex-col items-center justify-center text-center min-[200px] md:min-h-[300px]">
+            <div class="animate-spin inline-block h-[4rem] w-[4rem] border-[3px] border-current border-t-transparent text-primary rounded-full" role="status" aria-label="loading">
+                <span class="sr-only">Cargando...</span>
+            </div>
+            <p class="size-secondary text-accent mt-6">Estamos procesando tu denuncia..</p>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

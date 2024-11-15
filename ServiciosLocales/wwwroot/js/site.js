@@ -43,9 +43,19 @@ if (document.querySelector(".drawer-menu")) {
     });
 }
 
+const letToggleModal = document.querySelectorAll('[data-target-modal]');
+if (letToggleModal.length > 0) {
+    letToggleModal.forEach(element => {
+        let target = element.getAttribute("data-target-modal");
+        element.addEventListener("click", function (e) {
+            e.preventDefault();
+            document.getElementById(target).classList.toggle("hidden");
+        });
+    });
+}
+
 document.querySelectorAll('.password-input').forEach((p) => {
     let inputPassword = p.querySelector("input");
-    console.log(inputPassword);
     const eyesBtn = p.querySelectorAll(".icon-password");
 
     const toggleInputPassword = () => {
@@ -131,7 +141,6 @@ if (btnToggles.length > 0) {
         if (!isClickInside) {
             toggleOptions.forEach(option => {
                 if (!option.classList.contains("hidden")) {
-                    console.log("entraaqui");
                     option.classList.toggle("hidden");
                 }
             });
@@ -144,8 +153,6 @@ if (btnToggles.length > 0) {
 if (document.querySelector(".nameGenerateSlug")) {
     document.querySelector(".nameGenerateSlug").addEventListener("input", function (e) {
         var value = e.target.value;
-        console.log(value);
-
         const slug = value
             .toLowerCase()
             .trim()
@@ -209,6 +216,67 @@ if (inputPhones.length > 0) {
     });
 }
 
-document.getElementById('isActiveAccount').addEventListener('change', function () {
-    document.getElementById('formAccountActive').submit();
+if (document.getElementById('isActiveAccount')) {
+    document.getElementById('isActiveAccount').addEventListener('change', function () {
+        document.getElementById('formAccountActive').submit();
+    });
+}
+
+$("#reportProfileForm").validate({
+    rules: {
+        email: {
+            required: true,
+            email: true
+        },
+        reason: {
+            required: true,
+            minlength: 50,
+            maxlength: 1000
+        }
+    },
+    messages: {
+        email: {
+            required: "El correo es obligatorio.",
+            email: "Por favor, introduce un correo válido."
+        },
+        reason: {
+            required: "Por favor, proporciona un motivo.",
+            minlength: "El motivo debe tener al menos 50 caracteres.",
+            maxlength: "El motivo debe tener máximo 1000 caracteres."
+        }
+    },
+    submitHandler: function (form, event) {
+        event.preventDefault();
+        sendReportProfile(form);
+    },
 });
+
+function sendReportProfile(form) {
+    $('#loaderReport').removeClass("hidden");
+    $('.custom-error').add("hidden");
+    gsap.delayedCall(1, ajaxSendProfileReport, [form]);
+}
+
+function ajaxSendProfileReport(form) {
+    var formData = $(form).serialize();
+    $.ajax({
+        url: form.action,
+        type: "POST",
+        data: formData,
+        success: function (response) {
+            $('#loaderReport').addClass("hidden");
+            if (!response.success) {
+                $('.custom-error').remove("hidden");
+                $('.custom-error').text(response.message);
+                return;
+            }
+            $("#reportProfileForm")[0].reset();
+            $('#modalDenuncia').addClass("hidden");
+            $('#modalSuccess').removeClass("hidden");
+        },
+        error: function () {
+            $('#loaderReport').addClass("hidden");
+            $('#modalError').removeClass("hidden");
+        }
+    });
+}

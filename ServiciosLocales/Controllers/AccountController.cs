@@ -16,14 +16,16 @@ namespace ServiciosLocales.Controllers
         private readonly ICategory _category;
         private readonly ISocial _social;
         private readonly IMunicipalitie _municipalitie;
+        private readonly IEmailSender _emailSender;
 
-        public AccountController(IAccount account, ICategory category, IAuth auth, ISocial social, IMunicipalitie municipalitie)
+        public AccountController(IAccount account, ICategory category, IAuth auth, ISocial social, IMunicipalitie municipalitie, IEmailSender emailSender)
         {
             _account = account;
             _category = category;
             _auth = auth;
             _social = social;
             _municipalitie = municipalitie;
+            _emailSender = emailSender;
         }
 
         [HttpGet]
@@ -117,7 +119,7 @@ namespace ServiciosLocales.Controllers
             {
                 return NotFound();
             }
-
+            ViewBag.Username = username;
             return View(detailProfile);
         }
 
@@ -278,6 +280,26 @@ namespace ServiciosLocales.Controllers
             var wordActive = (isActiveAccount) ? "habilito" : "deshabilito";
             TempData["SuccessGlobal"] = $"Se {wordActive} tu cuenta correctamente.";
             return RedirectToAction("AccountManage", "Account");
+        }
+
+
+        [HttpPost]
+        [AllowAnonymous]
+        [ValidateAntiForgeryToken]
+        public async Task<JsonResult> SendReportProfile(ReportProfileViewModel reportProfileView)
+        {
+            if (!ModelState.IsValid)
+            {
+                return Json(new { success = false, message = "Por favor verifica tus datos." });
+            }
+            const string AdminEmail = "aldairreyess04@gmail.com";
+            var textMessage = $"Usuario: {reportProfileView.Username}, Correo: {reportProfileView.Email}, Comentario: {reportProfileView.Reason}";
+            var responseEmailSend = await _emailSender.SendEmailAsync(AdminEmail, "Denuncia | Manos expertas", textMessage);
+            if (!responseEmailSend.result)
+            {
+                return Json(new { success = false, message = "Error al enviar la denuncia." });
+            }
+            return Json(new { success = true, message = "El reporte se envió correctamente." });
         }
     }
 }
