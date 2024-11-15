@@ -1,5 +1,6 @@
 using DB;
 using DB.Models;
+using Microsoft.AspNetCore.Authentication.OAuth;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -58,6 +59,16 @@ builder.Services.AddAuthentication().AddGoogle(googleOptions =>
 {
     googleOptions.ClientId = builder.Configuration["Authentication:Google:ClientId"];
     googleOptions.ClientSecret = builder.Configuration["Authentication:Google:ClientSecret"];
+    googleOptions.Events = new OAuthEvents
+    {
+        OnRemoteFailure = context =>
+        {
+            // Redirigir a una página de error o de autenticación cancelada
+            context.Response.Redirect("/iniciar-sesion?error=cancelled");
+            context.HandleResponse();
+            return Task.CompletedTask;
+        }
+    };
 }).AddFacebook(facebookOptions => {
     facebookOptions.AppId = builder.Configuration["Authentication:Facebook:AppId"];
     facebookOptions.AppSecret = builder.Configuration["Authentication:Facebook:AppSecret"];

@@ -22,8 +22,12 @@ namespace ServiciosLocales.Controllers
 
         [HttpGet]
         [Route("iniciar-sesion")]
-        public IActionResult Login(string? returnUrl = null)
+        public IActionResult Login(string? returnUrl = null, string error = null)
         {
+            if (error == "cancelled")
+            {
+                TempData["ErrorGlobal"] = "El proceso de inicio de sesión fue cancelado.";
+            }
             ViewData["ReturnUrl"] = returnUrl;
             return View();
         }
