@@ -23,7 +23,7 @@ module.exports = {
                 red: '#f20000',
                 primary: '#1295b7',
                 accent: '#22577a',
-                neutral: "#4c4c4c",
+                neutral: "#273E47",
                 primaryTransparent: "#f5f4f1",
                 bordercolor: "#edeae9",
                 base100: "#fbf7c2",

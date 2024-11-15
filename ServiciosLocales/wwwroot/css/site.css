@@ -21,7 +21,7 @@ body {
 
 .font-big {
     line-height: 1.2;
-    @apply text-[52px] font-medium md:text-[58px];
+    @apply text-[52px] font-bold md:text-[58px];
 }
 
 .font-menu-link {
