@@ -60,7 +60,7 @@ body {
 }
 
 .btn-secondary {
-    @apply cursor-pointer text-neutral inline-flex justify-center items-center transition-all duration-300 hover:text-accent hover:border-accent text-center font-bold text-[1rem] h-[50px] border border-neutral rounded-md py-2 px-8;
+    @apply cursor-pointer text-neutral inline-flex justify-center items-center transition-all duration-300 hover:text-white hover:border-base100 hover:bg-base100 text-center font-bold text-[1rem] h-[50px] border border-neutral rounded-md py-2 px-8;
 }
 
     .btn-secondary.small {
@@ -163,15 +163,15 @@ body {
 }
 
     .card-beneficiet:nth-child(1) {
-        @apply bg-base100;
+        @apply bg-yellow100;
     }
 
     .card-beneficiet:nth-child(2) {
-        @apply bg-base200;
+        @apply bg-brown100;
     }
 
     .card-beneficiet:nth-child(3) {
-        @apply bg-base300;
+        @apply bg-red100;
     }
 
 .label-required {
@@ -291,7 +291,7 @@ body {
 }
 
 .text-gradient-primary {
-    background: linear-gradient(to right, #1295B7 0%, #E0C7AB 100%);
+    background: linear-gradient(to right, #574AE2 0%, #E0C7AB 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     @apply bg-primary;

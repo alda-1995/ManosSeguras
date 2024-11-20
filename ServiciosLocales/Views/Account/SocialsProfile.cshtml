@@ -25,7 +25,7 @@
 <div class="flex flex-col max-w-xl">
     <p class="size-medium font-bold mb-2 text-primary">Redes personales</p>
     <p class="size-small text-opacity100 mb-4">Te invitamos a compartir tus redes sociales para que el público pueda encontrarte y contactarte fácilmente.</p>
-    <form asp-action="UpdateSocialsAccount" asp-controller="Account" method="post" novalidate>
+    <form asp-action="SocialsProfile" asp-controller="Account" method="post" novalidate>
         <input type="hidden" name="idProfile" value="@ViewData["Id"]" />
         @for (var i = 0; i < Model.Count; i++)
         {

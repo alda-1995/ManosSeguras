@@ -191,8 +191,9 @@ namespace ServiciosLocales.Controllers
         }
 
         [HttpPost]
+        [Route("actualizar-perfil")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> UpdateProfileInfo(ProfileViewModel profileView, string username)
+        public async Task<IActionResult> UpdateProfile(ProfileViewModel profileView, string username)
         {
             ViewData["Username"] = username;
             var responseListCategory = await _category.GetAllCategories();
@@ -243,8 +244,9 @@ namespace ServiciosLocales.Controllers
         }
 
         [HttpPost]
+        [Route("administrar-redes-sociales")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> UpdateSocialsAccount(List<SocialViewModel> listSocials, int idProfile)
+        public async Task<IActionResult> SocialsProfile(List<SocialViewModel> listSocials, int idProfile)
         {
             ViewData["Id"] = idProfile;
             if (ModelState.IsValid)

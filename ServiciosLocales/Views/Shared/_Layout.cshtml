@@ -16,6 +16,12 @@
     <meta property="og:image" content="@Url.Content("~/img/opengraph.png")" />
     <meta property="og:url" content="" />
     <meta property="og:type" content="website" />
+    <link rel="icon" type="image/png" href="@Url.Content("~/img/favicon/favicon-96x96.png")" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="@Url.Content("~/img/favicon/favicon.svg")" />
+    <link rel="shortcut icon" href="@Url.Content("~/img/favicon/favicon.ico")" />
+    <link rel="apple-touch-icon" sizes="180x180" href="@Url.Content("~/img/favicon/apple-touch-icon.png")" />
+    <meta name="apple-mobile-web-app-title" content="MyWebSite" />
+    <link rel="manifest" href="@Url.Content("~/img/favicon/site.webmanifest")" />
 </head>
 <body>
     @if (TempData["ErrorGlobal"] != null)

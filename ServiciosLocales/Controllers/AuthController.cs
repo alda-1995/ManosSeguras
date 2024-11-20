@@ -33,8 +33,9 @@ namespace ServiciosLocales.Controllers
         }
 
         [HttpPost]
+        [Route("iniciar-sesion")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> LoginUser(UserAuthViewModel userAuth)
+        public async Task<IActionResult> Login(UserAuthViewModel userAuth)
         {
             if (ModelState.IsValid)
             {
@@ -55,6 +56,36 @@ namespace ServiciosLocales.Controllers
         public IActionResult Register()
         {
             return View();
+        }
+
+        [HttpPost]
+        [Route("registro")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Register(RegisterAuthViewModel registerAuth)
+        {
+            if (ModelState.IsValid)
+            {
+                if (!registerAuth.AcceptTerms)
+                {
+                    ModelState.AddModelError("", "Por favor acepta los términos y condiciones.");
+                    return View("Register", registerAuth);
+                }
+                if (!registerAuth.IsOver18Confirmed)
+                {
+                    ModelState.AddModelError("", "Para registrarte, es necesario que seas mayor de edad.");
+                    return View("Register", registerAuth);
+                }
+                var result = await auth.RegisterUser(registerAuth);
+                if (!result.result)
+                {
+                    ModelState.AddModelError("", result.message);
+                    return View("Register", registerAuth);
+                }
+                TempData["SuccessMessage"] = "Registro exitoso. Ahora puedes iniciar sesión.";
+                return RedirectToAction("Login", "Auth");
+            }
+            ModelState.AddModelError("", "Lo campos son inválidos.");
+            return View("Register", registerAuth);
         }
 
         [HttpPost]
@@ -90,36 +121,7 @@ namespace ServiciosLocales.Controllers
                 return View(nameof(Login));
             }
             return LocalRedirect(returnUrl ?? "/dashboard");
-        }
-
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> RegisterUser(RegisterAuthViewModel registerAuth)
-        {
-            if (ModelState.IsValid)
-            {
-                if (!registerAuth.AcceptTerms)
-                {
-                    ModelState.AddModelError("", "Por favor acepta los términos y condiciones.");
-                    return View("Register", registerAuth);
-                }
-                if (!registerAuth.IsOver18Confirmed)
-                {
-                    ModelState.AddModelError("", "Para registrarte, es necesario que seas mayor de edad.");
-                    return View("Register", registerAuth);
-                }
-                var result = await auth.RegisterUser(registerAuth);
-                if (!result.result)
-                {
-                    ModelState.AddModelError("", result.message);
-                    return View("Register", registerAuth);
-                }
-                TempData["SuccessMessage"] = "Registro exitoso. Ahora puedes iniciar sesión.";
-                return RedirectToAction("Login", "Auth");
-            }
-            ModelState.AddModelError("", "Lo campos son inválidos.");
-            return View("Register", registerAuth);
-        }
+        }     
 
         public async Task<IActionResult> SignOutUser()
         {
@@ -139,8 +141,9 @@ namespace ServiciosLocales.Controllers
         }
 
         [HttpPost]
+        [Route("recuperar-contrasena")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> ForgotPasswordToken(ForgotPasswordViewModel forgotPassword)
+        public async Task<IActionResult> ForgotPassword(ForgotPasswordViewModel forgotPassword)
         {
             if (ModelState.IsValid)
             {
@@ -178,8 +181,9 @@ namespace ServiciosLocales.Controllers
         }
 
         [HttpPost]
+        [Route("restablecer-contrasena")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> ResetPasswordUser(ResetPasswordViewModel resetPassword)
+        public async Task<IActionResult> ResetPassword(ResetPasswordViewModel resetPassword)
         {
             if (ModelState.IsValid)
             {
@@ -205,8 +209,9 @@ namespace ServiciosLocales.Controllers
 
         [HttpPost]
         [Authorize]
+        [Route("cambiar-contrasena")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> ChangePasswordUser(PasswordChangeViewModel passwordChange)
+        public async Task<IActionResult> ChangePassword(PasswordChangeViewModel passwordChange)
         {
             if (ModelState.IsValid)
             {
