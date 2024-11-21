@@ -58,6 +58,10 @@
                                 </div>
                             </div>
                             <div class="size-small text-opacity100 wysing-text-small line-clamp-3 flex-1">@Html.Raw(profile.Description)</div>
+                            @if (!string.IsNullOrEmpty(profile.Locality))
+                            {
+                                <p class="size-small text-opacity100 mt-2">Localidad: @profile.Locality</p>
+                            }
                             <div class="mt-4">
                                 <div class="btn-secondary small">Conocer más</div>
                             </div>

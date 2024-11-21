@@ -228,6 +228,10 @@ namespace DB.Migrations
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
+                    b.Property<string>("Locality")
+                        .HasMaxLength(350)
+                        .HasColumnType("nvarchar(350)");
+
                     b.Property<decimal?>("MaxPrice")
                         .HasColumnType("decimal(18,2)");
 

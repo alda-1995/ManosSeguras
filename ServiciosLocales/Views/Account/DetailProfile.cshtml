@@ -42,6 +42,10 @@
                         <div class="flex-1 flex flex-col">
                             <p class="size-secondary text-primary mb-2">@Model.ProfileName</p>
                             <p class="size-medium text-accent">@Model.CategoryName</p>
+                            @if (!string.IsNullOrEmpty(Model.Locality))
+                            {
+                                <p class="font-button text-opacity100 mt-2">@Model.Locality</p>
+                            }
                         </div>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 mt-6 mt-8 gap-4 lg:gap-8 2xl:gap-12">
@@ -55,7 +59,7 @@
                                 </div>
                                 <p class="size-small text-opacity100">Dirección</p>
                             </div>
-                            @if (Model.ShowAddressPublicly)
+                            @if (Model.ShowAddressPublicly && !string.IsNullOrEmpty(Model.Address))
                             {
                                 <p class="parrafo text-black">@Model.Address</p>
                             }

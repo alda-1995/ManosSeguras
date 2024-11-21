@@ -18,7 +18,12 @@ namespace Services.ViewModels
 
         [StringLength(2000, ErrorMessage = "El maximo de caracteres permitidos son 2000")]
         public string? Description { get; set; }
+
+        [StringLength(350, ErrorMessage = "El maximo de caracteres permitidos son 350")]
+        public string? Locality { get; set; }
+        [StringLength(50, ErrorMessage = "El maximo de caracteres permitidos son 50")]
         public string? PhoneNumber { get; set; }
+        [StringLength(250, ErrorMessage = "El maximo de caracteres permitidos son 250")]
         public string? Address { get; set; }
         public bool ShowPhoneNumberPublicly { get; set; }
         public bool ShowAddressPublicly { get; set; }

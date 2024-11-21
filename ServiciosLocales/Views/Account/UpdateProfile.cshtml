@@ -50,6 +50,11 @@
                     <span asp-validation-for="MunicipalitieId" class="label-required"></span>
                 </div>
                 <div class="flex flex-col mb-4">
+                    <label class="font-button font-bold block mb-2">Localidad <span class="label-required">(opcional)</span></label>
+                    <input asp-for="Locality" class="input-primary" type="text" placeholder="escribe tu localidad" />
+                    <span asp-validation-for="Locality" class="label-required"></span>
+                </div>
+                <div class="flex flex-col mb-4">
                     <label class="font-button font-bold block mb-2">Categoria <span class="label-required">(requerido)</span></label>
                     <div class="relative">
                         <select class="select-primary" asp-for="CategoryId" asp-items="ViewBag.Categories">

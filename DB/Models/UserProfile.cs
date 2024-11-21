@@ -17,6 +17,8 @@ namespace DB.Models
         public string? Description { get; set; }
         [MaxLength (255)]
         public string? Address { get; set; }
+        [MaxLength(350)]
+        public string? Locality { get; set; }
         public bool ShowPhoneNumberPublicly { get; set; }
         public bool ShowAddressPublicly { get; set; }
         public DateTime CreatedAt { get; set; } = DateTime.Now;

@@ -175,6 +175,7 @@ namespace ServiciosLocales.Controllers
                 Address = responseUserProfile.Address,
                 CategoryId = responseUserProfile.CategoryId,
                 Description = responseUserProfile.Description,
+                Locality = responseUserProfile.Locality,
                 MaxPrice = responseUserProfile.MaxPrice,
                 MinPrice = responseUserProfile.MinPrice,
                 PhoneNumber = responseUserProfile.PhoneNumber,

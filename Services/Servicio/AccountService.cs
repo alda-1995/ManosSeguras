@@ -24,6 +24,7 @@ namespace Services.Servicio
                 {
                     Address = profileView.Address,
                     Description = profileView.Description,
+                    Locality = profileView.Locality,
                     CategoryId = profileView.CategoryId,
                     MunicipalitieId = profileView.MunicipalitieId,
                     ShowAddressPublicly = profileView.ShowAddressPublicly,
@@ -72,7 +73,8 @@ namespace Services.Servicio
                     ImageUrl = u.ProfileImageUrl,
                     CategoryName = u.Category.Name,
                     Description = u.Description,
-                    UserName = u.User.UserName
+                    UserName = u.User.UserName,
+                    Locality = u.Locality
                 })
                 .ToListAsync();
 
@@ -108,7 +110,8 @@ namespace Services.Servicio
                         ImageUrl = u.ProfileImageUrl,
                         CategoryName = u.Category.Name,
                         Description = u.Description,
-                        UserName = u.User.UserName
+                        UserName = u.User.UserName,
+                        Locality = u.Locality
                     })
                     .OrderBy(x => Guid.NewGuid())
                     .Take(total)
@@ -139,6 +142,7 @@ namespace Services.Servicio
                         MinPrice = (p.MinPrice.HasValue) ? p.MinPrice.Value.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) : "",
                         ProfileName = p.User.FullName,
                         CategoryName = p.Category.Name,
+                        Locality = p.Locality,
                         CreatedAt = p.CreatedAt,
                         MunicipalitieId = p.MunicipalitieId,
                         PhoneNumber = p.User.PhoneNumber,
@@ -236,6 +240,7 @@ namespace Services.Servicio
                 {
                     return (false, ConstMessage.NotFound);
                 }
+                userUpdate.Locality = profileView.Locality;
                 userUpdate.Address = profileView.Address;
                 userUpdate.Description = profileView.Description;
                 userUpdate.ShowPhoneNumberPublicly = profileView.ShowPhoneNumberPublicly;

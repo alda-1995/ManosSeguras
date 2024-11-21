@@ -14,6 +14,7 @@ namespace Services.ViewModels
         public string ProfileName { get; set; }
         public string UserName { get; set; }
         public string? Description { get; set; }
+        public string? Locality { get; set; }
         public byte[]? ImageUrl { get; set; }
         public string? PhoneNumber { get; set; }
         public string? Address { get; set; }
