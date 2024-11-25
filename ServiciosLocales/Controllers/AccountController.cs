@@ -297,7 +297,7 @@ namespace ServiciosLocales.Controllers
             }
             const string AdminEmail = "aldairreyess04@gmail.com";
             var textMessage = $"Usuario: {reportProfileView.Username}, Correo: {reportProfileView.Email}, Comentario: {reportProfileView.Reason}";
-            var responseEmailSend = await _emailSender.SendEmailAsync(AdminEmail, "Denuncia | Manos expertas", textMessage);
+            var responseEmailSend = await _emailSender.SendEmailAsync(AdminEmail, "Denuncia | Manos Comprometidas", textMessage);
             if (!responseEmailSend.result)
             {
                 return Json(new { success = false, message = "Error al enviar la denuncia." });

@@ -155,7 +155,7 @@ namespace ServiciosLocales.Controllers
                 }
                 var callbackUrl = Url.Action("ResetPassword", "Auth", new { tokenResponse.token, email = forgotPassword.Email }, protocol: HttpContext.Request.Scheme);
                 var textMessage = $"Por favor restablezca su contraseña haciendo <a href='{callbackUrl}'>clic aquí</a>.";
-                var responseEmailSend = await emailSender.SendEmailAsync(forgotPassword.Email, "Restablecer contraseña | Manos expertas", textMessage);
+                var responseEmailSend = await emailSender.SendEmailAsync(forgotPassword.Email, "Restablecer contraseña | Manos comprometidas", textMessage);
                 if (!responseEmailSend.result)
                 {
                     ModelState.AddModelError("", responseEmailSend.message);
