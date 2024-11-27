@@ -54,24 +54,24 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.SlidingExpiration = true;
 });
 
-builder.Services.AddAuthentication().AddGoogle(googleOptions =>
-{
-    googleOptions.ClientId = builder.Configuration["Authentication:Google:ClientId"];
-    googleOptions.ClientSecret = builder.Configuration["Authentication:Google:ClientSecret"];
-    googleOptions.Events = new OAuthEvents
-    {
-        OnRemoteFailure = context =>
-        {
-            // Redirigir a una página de error o de autenticación cancelada
-            context.Response.Redirect("/iniciar-sesion?error=cancelled");
-            context.HandleResponse();
-            return Task.CompletedTask;
-        }
-    };
-}).AddFacebook(facebookOptions => {
-    facebookOptions.AppId = builder.Configuration["Authentication:Facebook:AppId"];
-    facebookOptions.AppSecret = builder.Configuration["Authentication:Facebook:AppSecret"];
-});
+//builder.Services.AddAuthentication().AddGoogle(googleOptions =>
+//{
+//    googleOptions.ClientId = builder.Configuration["Authentication:Google:ClientId"];
+//    googleOptions.ClientSecret = builder.Configuration["Authentication:Google:ClientSecret"];
+//    googleOptions.Events = new OAuthEvents
+//    {
+//        OnRemoteFailure = context =>
+//        {
+//            // Redirigir a una página de error o de autenticación cancelada
+//            context.Response.Redirect("/iniciar-sesion?error=cancelled");
+//            context.HandleResponse();
+//            return Task.CompletedTask;
+//        }
+//    };
+//}).AddFacebook(facebookOptions => {
+//    facebookOptions.AppId = builder.Configuration["Authentication:Facebook:AppId"];
+//    facebookOptions.AppSecret = builder.Configuration["Authentication:Facebook:AppSecret"];
+//});
 
 var app = builder.Build();
 
