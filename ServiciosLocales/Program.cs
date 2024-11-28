@@ -70,11 +70,12 @@ builder.Services.AddAuthentication().AddGoogle(googleOptions =>
             return Task.CompletedTask;
         }
     };
-}).AddFacebook(facebookOptions =>
-{
-    facebookOptions.AppId = builder.Configuration["Authentication:Facebook:AppId"];
-    facebookOptions.AppSecret = builder.Configuration["Authentication:Facebook:AppSecret"];
 });
+//    .AddFacebook(facebookOptions =>
+//{
+//    facebookOptions.AppId = builder.Configuration["Authentication:Facebook:AppId"];
+//    facebookOptions.AppSecret = builder.Configuration["Authentication:Facebook:AppSecret"];
+//});
 
 var app = builder.Build();
 
