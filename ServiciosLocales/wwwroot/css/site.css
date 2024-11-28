@@ -21,7 +21,7 @@ body {
 
 .font-big {
     line-height: 1.2;
-    @apply text-[52px] font-bold md:text-[58px];
+    @apply text-[42px] lg:text-[52px] font-bold md:text-[58px];
 }
 
 .font-menu-link {
@@ -29,7 +29,7 @@ body {
 }
 
 .container-space-main {
-    @apply py-24 md:py-32;
+    @apply pt-28 pb-24 md:py-32;
 }
 
 .content-main-dashboard {
@@ -259,7 +259,7 @@ body {
 }
 
 .social-auth-btn {
-    @apply px-4 md:px-6 h-[48px] rounded-lg flex items-center justify-center border border-bordercolor;
+    @apply px-4 md:px-6 h-[48px] rounded-lg flex items-center justify-center border border-bordercolor hover:shadow-md;
 }
 
     .social-auth-btn span {
@@ -310,7 +310,7 @@ body {
 }
 
 .list-filter {
-    @apply list-none;
+    @apply list-none flex flex-col space-y-1;
 }
 
     .list-filter a {

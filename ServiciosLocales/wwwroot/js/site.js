@@ -15,7 +15,7 @@ tabs.forEach(tab => {
 
 let alertDisplay = document.querySelector(".alert-control");
 if (alertDisplay) {
-    gsap.delayedCall(5, hideAlert);
+    gsap.delayedCall(3, hideAlert);
 }
 
 function hideAlert() {

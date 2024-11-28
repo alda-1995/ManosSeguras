@@ -70,7 +70,7 @@ module.exports = {
                     lineHeight: 1.2
                 },
                 '.font-menu': {
-                    fontSize: "calc(14px + (15 - 14) * ((100vw - 300px) / (2300 - 300)))",
+                    fontSize: "calc(16px + (15 - 16) * ((100vw - 300px) / (2300 - 300)))",
                     fontWeight: 300,
                     lineHeight: 1.2
                 },

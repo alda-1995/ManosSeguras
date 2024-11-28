@@ -39,7 +39,7 @@
     </div>
 }
 
-<section class="pt-[100px] md:pt-[120px] pb-24 relative">
+<section class="pt-[116px] md:pt-[120px] pb-24 relative">
     <div class="container">
         <div class="max-w-2xl">
             <div class="flex flex-col">
@@ -129,8 +129,13 @@
                         </span>
                         Categoría
                     </button>
-                    <div id="menuFilter" class="toggleOptions hidden bg-white absolute w-[200px] z-[50] top-full left-0 bg-white mt-6 rounded-md border border-bordercolor p-4 max-h-[400px] overflow-y-auto">
+                    <div id="menuFilter" class="toggleOptions hidden absolute w-[200px] z-[50] top-full left-0 bg-white mt-6 rounded-md border border-bordercolor p-4 max-h-[400px] overflow-y-auto">
                         <ul class="list-filter">
+                            <li>
+                                <a asp-action="ListProfilesByCategory" asp-controller="Category" asp-route-category="aleatorio" class="active-filter">
+                                    Aleatorio
+                                </a>
+                            </li>
                             @foreach (var cat in Model.ListCategory)
                             {
                                 <li>

@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Services.Interface;
 using Services.Servicio;
+using ServiciosLocales.Identity;
 using System.Globalization;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -16,6 +17,7 @@ CultureInfo.DefaultThreadCurrentUICulture = new CultureInfo("es-MX");
 builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<BdContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("conexion")));
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options => options.SignIn.RequireConfirmedAccount = false)
+    .AddErrorDescriber<SpanishIdentityErrorDescriber>()
     .AddEntityFrameworkStores<BdContext>().AddDefaultTokenProviders();
 builder.Services.AddScoped<IAuth, AuthService>();
 builder.Services.AddScoped<ICategory, CategoryService>();
@@ -43,12 +45,12 @@ builder.Services.Configure<IdentityOptions>(options =>
 });
 
 builder.Services.Configure<DataProtectionTokenProviderOptions>(o =>
-       o.TokenLifespan = TimeSpan.FromHours(1));
+       o.TokenLifespan = TimeSpan.FromDays(1));
 
 builder.Services.ConfigureApplicationCookie(options =>
 {
     options.Cookie.HttpOnly = true;
-    options.ExpireTimeSpan = TimeSpan.FromHours(1);
+    options.ExpireTimeSpan = TimeSpan.FromDays(1);
     options.LoginPath = "/Auth/Login";
     options.AccessDeniedPath = "/Home/Denied";
     options.SlidingExpiration = true;

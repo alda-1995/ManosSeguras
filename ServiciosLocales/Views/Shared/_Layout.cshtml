@@ -22,6 +22,15 @@
     <link rel="apple-touch-icon" sizes="180x180" href="@Url.Content("~/img/favicon/apple-touch-icon.png")" />
     <meta name="apple-mobile-web-app-title" content="MyWebSite" />
     <link rel="manifest" href="@Url.Content("~/img/favicon/site.webmanifest")" />
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RMLXLC16CJ"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-RMLXLC16CJ');
+    </script>
 </head>
 <body>
     @if (TempData["ErrorGlobal"] != null)
