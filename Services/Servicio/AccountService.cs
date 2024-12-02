@@ -20,6 +20,11 @@ namespace Services.Servicio
         {
             try
             {
+                var existAccount = await _bdContext.UserProfiles.Where(u => u.UserId == idUser).AnyAsync();
+                if (existAccount) {
+                    return (false, "Ya tienes un perfil creado");
+                }
+
                 var profileNew = new UserProfile()
                 {
                     Address = profileView.Address,
