@@ -1,0 +1,9 @@
+services:
+  servicioslocales:
+    image: ${DOCKER_REGISTRY-}servicioslocales
+    build:
+      context: .
+      dockerfile: ServiciosLocales/Dockerfile
+    ports:
+      - "80:80"
+      - "443:443"
