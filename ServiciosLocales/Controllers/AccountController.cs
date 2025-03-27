@@ -149,7 +149,7 @@ namespace ServiciosLocales.Controllers
                     ModelState.AddModelError("", response.message);
                     return View("UploadProfileImage", profileImage);
                 }
-                TempData["SuccessGlobal"] = "Se subiò tu imagen del perfil correctamente.";
+                TempData["SuccessGlobal"] = "Se subió tu imagen del perfil correctamente.";
                 return RedirectToAction("Index", "Dashboard");
             }
             return View("UploadProfileImage", profileImage);

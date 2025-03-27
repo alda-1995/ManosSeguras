@@ -21,11 +21,11 @@ body {
 
 .font-big {
     line-height: 1.2;
-    @apply text-[52px] font-bold md:text-[58px];
+    @apply text-[38px] md:text-[52px] font-bold;
 }
 
 .font-menu-link {
-    @apply text-[20px] font-bold md:text-[16px];
+    @apply text-[18px] font-bold md:text-[16px];
 }
 
 .container-space-main {

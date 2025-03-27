@@ -1,7 +1,7 @@
 ﻿<nav class="bg-white fixed top-0 left-0 w-full border-b z-[50]">
     <div class="container">
         <div class="flex items-center justify-between h-[80px]">
-            <a asp-action="Index" asp-controller="Home" class="max-w-[180px] md:max-w-[200px]">
+            <a asp-action="Index" asp-controller="Home" class="max-w-[140px] md:max-w-[200px]">
                 <img src="~/img/logo.png" alt="logo manos comprometidas" />
             </a>
             @if (User.Identity != null && User.Identity.IsAuthenticated)
@@ -16,12 +16,43 @@
                 </div>
                 <div class="md:hidden">
                     <div class="relative">
-                        <button data-target-toggle="menuLogin" type="button" class="h-[50px] w-[50px] flex items-center justify-center rounded-md border-primary border">
-                            <svg class="stroke-primary w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 9h16.5m-16.5 6.75h16.5" />
-                            </svg>
+                        <button data-target-toggle="menuLogin" type="button" class="h-[50px] p-2 gap-x-2 size-small flex items-center justify-center rounded-md border-primary border">
+                            MI CUENTA
+                            <span>
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                </svg>
+                            </span>
                         </button>
-                        <div id="menuLogin" class="toggleOptions hidden fixed md:absolute w-full md:w-[300px] top-[82px] md:top-full right-0 bg-white md:mt-6">
+                        <div id="menuLogin" class="hidden flex fixed top-0 left-0 w-screen h-screen z-[100] justify-center items-center" aria-modal="true" tabindex="-1" role="dialog">
+                            <div class="absolute top-0 left-0 h-full w-full bg-slate-300/50" data-target-modal="menuLogin">
+                            </div>
+                            <div class="relative z-[2] max-h-[90vh] max-w-lg overflow-hidden rounded bg-white px-12 pt-16 pb-8 text-neutral shadow-xl shadow-slate-700/10">
+                                <div class="flex justify-end absolute top-4 right-4">
+                                    <button data-target-modal="menuLogin" class="inline-flex items-center justify-center h-10 gap-2 px-5 text-sm font-medium
+                                    tracking-wide transition duration-300 rounded-full focus-visible:outline-none justify-self-center whitespace-nowrap
+                                    bg-primary text-white hover:bg-accent focus:bg-accent" aria-label="close dialog">
+                                        <span class="relative only:-mx-5">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" role="graphics-symbol" aria-labelledby="title-79 desc-79">
+                                                <title id="title-79">Icon title</title>
+                                                <desc id="desc-79">A more detailed description of the icon</desc>
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                                            </svg>
+                                        </span>
+                                    </button>
+                                </div>
+                                <ul class="list-none flex flex-col gap-4">
+                                    <li>
+                                        <a asp-action="Login" asp-controller="Auth" class="font-menu-link btn-primary">Inicio de sesión</a>
+                                    </li>
+                                    <li>
+                                        <a asp-action="Register" asp-controller="Auth" class="w-full font-menu-link btn-secondary">Registrarse</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        @* <div id="menuLogin" class="toggleOptions hidden bg-white fixed md:absolute w-full md:w-[300px] top-[82px] md:top-full right-0 md:mt-6">
+    </div>
                             <div class="p-8 md:p-6 border-b border-b-bordercolor md:border md:border-bordercolor md:rounded-md">
                                 <ul class="list-none flex flex-col">
                                     <li>
@@ -32,7 +63,7 @@
                                     </li>
                                 </ul>
                             </div>
-                        </div>
+                        </div> *@
                     </div>
                 </div>
             }
